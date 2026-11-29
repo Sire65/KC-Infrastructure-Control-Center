@@ -1,6 +1,19 @@
 # Konzept: Tagesabschluss per QR-Code – einfach an der Kasse, gezählt beim Kassenwart
 
-Feature-ID: **KC-KASSE-ABSCHLUSS-QR** · Stand 29.11.2026 · Status: **Konzept – wartet auf „Ja bauen“**
+Feature-ID: **KC-KASSE-ABSCHLUSS-QR** · Stand 29.11.2026 · Status: **Stufe 1 gebaut** (Kasse, Zweig `claude/abschluss-qr`), Stufe 2–3 offen
+
+**Entscheidungen Hansi 29.11.2026:** „Ja bauen, eine Karte für alle, Vorschläge so übernehmen. Punkt 5 nicht, keine Meldung. Alles
+bedienerfreundlich, logisch teilweise ausgegraut wenn nicht relevant, alles ordentlich untereinander, übersichtlich.“
+→ F1 eine Karte · F2 ohne PIN · F3 alle vier Arten, „Beim Kassenwart“ vorgewählt · F4 vorhandene Abschluss-Berichte erweitern · F5 keine Meldung.
+
+**Umsetzung Stufe 1:** Karte heißt `CMD-TAGESABSCHLUSS` (gleiches Muster wie der heutige Kassenfunktionen-QR `CMD-KASSENFUNKTIONEN`, statt des
+oben skizzierten `KCDAY1:`). Der Kassenfunktionen-QR mit PIN (KC-KASSE-KASSENFUNKTIONEN-QR, ebenfalls 29.11.) bleibt unverändert.
+
+**Befund für Stufe 2–3:** Die Edge Function `kc-finance-bridge` (nur im Supabase-Projekt, Quelle nicht in Kasse/Club-App/KICC) nimmt
+`closing_report_upsert` nur mit Ist-Betrag und Differenz an und gibt `closing_report_list` nur Admins heraus; die KC Verwaltung importiert
+diese Berichte. Offene Abschlüsse dort abzulegen braucht also eine Änderung an der produktiven Edge Function und eine Prüfung der KC Verwaltung
+(Regel 10: Analyse → Auswirkung → Recovery-Punkt → Autorisierung). Bis dahin läuft der heutige Weg weiter: Abschluss über den Mini-PC an den
+PC-Manager, der Kassenwart zählt im Money Butler.
 Betrifft: Repository `Kasse` (POS, PC-Manager, Money Butler). Nur Konzept, noch kein Code.
 
 Wunsch Hansi 29.11.2026: „Der Ablauf scheint mir zu kompliziert zu sein. Erst lange drücken, viele Funktionen. Besser einen
