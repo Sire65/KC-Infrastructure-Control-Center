@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Entwurf Kasse – Training, Mülleimer, Bon-Wächter</title>
+<style>
+body{margin:0;padding:24px;background:#e2e8f0;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#0f172a}
+h1{margin:0 0 4px;font-size:24px}p.sub{margin:0 0 20px;color:#475569}
+.reihe{display:flex;gap:24px;align-items:flex-start}
+.karte{background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);width:380px;flex:none}
+.karte h2{margin:0 0 10px;font-size:17px}.karte .nr{display:inline-block;background:#0f3e75;color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;margin-right:6px}
+/* 1 Warenkorb Training */
+.wk{position:relative;height:420px;border-radius:12px;background:#f5efff;overflow:hidden;animation:puls 2.4s ease-in-out infinite;border:3px solid #7c3aed}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,.0)}50%{box-shadow:0 0 0 8px rgba(124,58,237,.35),0 0 26px 8px rgba(124,58,237,.35)}}
+.wk::after{content:"TRAINING";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-30deg);font:1000 74px system-ui;color:#7c3aed;opacity:.14;letter-spacing:.06em;pointer-events:none}
+.zeile{display:flex;align-items:center;gap:8px;background:#fff;margin:8px;border-radius:10px;padding:8px;border:1px solid #ddd6fe;position:relative;z-index:1}
+.zeile b{flex:1}.pm{display:flex;gap:4px;align-items:center}.pm span{border:1px solid #cbd5e1;border-radius:7px;padding:2px 9px;font-weight:900}
+.mull{width:34px;height:34px;border-radius:8px;background:#fef2f2;border:2px solid #fca5a5;display:flex;align-items:center;justify-content:center}
+.mull svg{width:20px;height:20px}
+.ges{position:absolute;bottom:0;left:0;right:0;z-index:1;background:#ede9fe;padding:10px;display:flex;justify-content:space-between;font-weight:900;font-size:20px}
+.bar{background:linear-gradient(#a855f7,#7c2fd6);color:#fff;border-radius:10px;padding:6px 16px}
+.flag{font-size:12px;background:#ede9fe;border:2px solid #7c3aed;color:#5b21b6;border-radius:999px;padding:2px 8px}
+/* 2 Mengenfenster */
+.mf{border:3px solid #7c3aed;border-radius:16px;padding:10px;position:relative;overflow:hidden}
+.mf::after{content:"TRAINING";position:absolute;right:-8px;top:46%;transform:rotate(-30deg);font:1000 40px system-ui;color:#7c3aed;opacity:.12;pointer-events:none}
+.kopf{display:flex;align-items:center;gap:10px}.bild{width:56px;height:56px;border-radius:12px;background:#fde68a}
+.kopf .n{flex:1;font-weight:900;font-size:20px}.kopf small{display:block;font-size:12px;color:#475569;font-weight:600}
+.tuer{width:52px;height:52px;border-radius:12px;background:#b91c1c;border:3px solid #fff;box-shadow:0 0 0 2px #7f1d1d}
+.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.zahlen div{border:2px solid #cbd5e1;border-radius:14px;background:#f8fafc;font:900 34px system-ui;text-align:center;padding:10px 0}
+.zahlen .g{background:#16a34a;color:#fff;border-color:#14532d}
+.fuss{display:flex;align-items:center;gap:8px}
+.fbtn{width:64px;height:52px;border-radius:12px;border:2px solid #cbd5e1;background:#f1f5f9;font:900 28px system-ui;display:flex;align-items:center;justify-content:center}
+.fbtn.del{background:#dc2626;border-color:#7f1d1d}.fbtn.del svg{width:30px;height:30px}
+.summe{flex:1;text-align:center;font-weight:900;color:#15803d;font-size:17px}
+.zeit{height:10px;background:#fee2e2;border-radius:5px;margin-top:10px;overflow:hidden}.zeit i{display:block;height:100%;width:55%;background:#dc2626}
+.toast{margin-top:12px;background:#1e293b;color:#fff;border-radius:10px;padding:10px 12px;font-weight:700;display:flex;justify-content:space-between}
+.toast u{color:#fde047;text-decoration:none;font-weight:900}
+.hinweis{font-size:13px;color:#475569;margin-top:10px;line-height:1.4}
+/* 3 Bon-Wächter */
+.bw{border-radius:16px;background:#fff7ed;border:5px solid #f59e0b;padding:16px;text-align:center}
+.bw.rot{background:#fef2f2;border-color:#dc2626;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{border-color:#fca5a5}}
+.bw h3{margin:0;font-size:24px;color:#b45309}.bw.rot h3{color:#b91c1c}
+.bw .seit{color:#475569;font-weight:700;margin:4px 0 10px}
+.bw .betrag{font-size:30px;font-weight:1000;margin:6px 0}
+.bw .liste{font-size:13px;color:#475569}
+.lauf{display:flex;align-items:center;gap:10px;margin:14px 0}
+.lauf .b{flex:1;height:22px;background:#fde68a;border-radius:11px;overflow:hidden}.lauf .b i{display:block;height:100%;width:60%;background:#f59e0b}
+.bw.rot .lauf .b{background:#fecaca}.bw.rot .lauf .b i{width:0}
+.lauf .s{font:1000 26px system-ui;min-width:96px}
+.knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.knoepfe div{border-radius:12px;padding:14px 6px;font-weight:900;font-size:16px}
+.k1{background:#16a34a;color:#fff;grid-column:1/3;font-size:20px!important}.k2{background:#e2e8f0}.k3{background:#fef2f2;color:#b91c1c;border:2px solid #fca5a5}
+</style></head><body>
+<h1>Entwurf: Kasse – Training, Mülleimer im Mengenfenster, Bon-Wächter</h1>
+<p class="sub">Nur Bild-Entwurf zur Abstimmung · Konzept: docs/KONZEPT-KASSE-TRAINING-MENGENFENSTER-BONWAECHTER.md</p>
+<div class="reihe">
+
+<div class="karte"><h2><span class="nr">1</span>Warenkorb im Trainingsmodus</h2>
+<div class="wk">
+ <div class="zeile"><b>Glühwein</b><div class="pm"><span>−</span>2<span>+</span></div>9,00 €<div class="mull"><svg viewBox="0 0 24 24"><path fill="#dc2626" d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm2.4 0v8H14v-8h-1.6z"/></svg></div></div>
+ <div class="zeile"><b>Bratwurst</b><div class="pm"><span>−</span>2<span>+</span></div>7,00 €<div class="mull"><svg viewBox="0 0 24 24"><path fill="#dc2626" d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm2.4 0v8H14v-8h-1.6z"/></svg></div></div>
+ <div class="zeile"><b>Kinderpunsch</b><div class="pm"><span>−</span>1<span>+</span></div>2,50 €<div class="mull"><svg viewBox="0 0 24 24"><path fill="#dc2626" d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm2.4 0v8H14v-8h-1.6z"/></svg></div></div>
+ <div class="ges"><span>GESAMT 18,50 € <span class="flag">TRAINING</span></span><span class="bar">BAR</span></div>
+</div>
+<p class="hinweis">Violetter Rand pulsiert langsam · Schriftzug „TRAINING“ schräg als Wasserzeichen hinter den Zeilen · alles bleibt bedienbar.</p>
+</div>
+
+<div class="karte"><h2><span class="nr">2</span>Mengenfenster mit Mülleimer</h2>
+<div class="mf">
+ <div class="kopf"><div class="bild"></div><div class="n">Glühwein<small>4,50 € je Stück (inkl. Pfand)</small></div><div class="tuer"></div></div>
+ <div class="zahlen"><div>1</div><div class="g">2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>
+ <div class="fuss"><div class="fbtn del"><svg viewBox="0 0 24 24"><path fill="#fff" d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm2.4 0v8H14v-8h-1.6z"/></svg></div><div class="fbtn">−</div><div class="summe">2 × Glühwein = 9,00 €</div><div class="fbtn">+</div></div>
+ <div class="zeit"><i></i></div>
+</div>
+<div class="toast">🗑 Kinderpunsch gelöscht <u>RÜCKGÄNGIG</u></div>
+<p class="hinweis">Mülleimer antippen → Zeile weg → Fenster zeigt den Artikel davor. Letzter Artikel gelöscht → Fenster zu, zurück zum Warenkorb. (Ob Minus bleibt: Entscheidung E1.)</p>
+</div>
+
+<div class="karte"><h2><span class="nr">3</span>Bon-Wächter</h2>
+<div class="bw">
+ <h3>⚠ BON NOCH NICHT KASSIERT!</h3><div class="seit">Seit 1:12 min keine Eingabe</div>
+ <div class="betrag">18,50 €</div><div class="liste">3 Positionen · 5 Stück · Glühwein ×2, Bratwurst ×2, Kinderpunsch ×1</div>
+ <div class="lauf"><div class="b"><i></i></div><div class="s">noch 18 s</div></div>
+ <div class="knoepfe"><div class="k1">💶 BAR KASSIEREN</div><div class="k2">✏️ WEITER BEARBEITEN</div><div class="k3">🗑 BON VERWERFEN</div></div>
+</div>
+<div class="bw rot" style="margin-top:14px;padding:10px">
+ <h3 style="font-size:19px">⚠ Bitte jetzt entscheiden!</h3>
+ <div class="lauf" style="margin:8px 0"><div class="b"><i></i></div><div class="s">0 s</div></div>
+ <div class="liste">Balken abgelaufen: rot + Ton · Kacheln gesperrt · <b>nichts</b> wird automatisch gebucht oder gelöscht</div>
+</div>
+</div>
+
+</div></body></html>
