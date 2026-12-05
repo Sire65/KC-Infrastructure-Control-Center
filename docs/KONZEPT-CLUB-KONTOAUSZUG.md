@@ -111,7 +111,7 @@ In **Mein Stundenkonto**, neben „📄 Als PDF / Drucken“:
 Antippen → Auswahlfenster (über `druckStarten("kontoauszug")`):
 
 - **Zeitraum:** übernimmt den aktuellen Filter (Monat/Jahr/Veranstaltung), änderbar über Von/Bis; Schnellknöpfe „Diese Veranstaltung“, „Dieser Monat“, „Dieses Jahr“.
-- **Spalten:** Kompakt (Vorgabe am Handy) / Alle Abweichungen.
+- **Spalten:** Alle Abweichungen (Vorgabe, wie DP2) / Kompakt.
 - **Tage:** Nur Tage mit Eintrag (Vorgabe) / alle Kalendertage.
 - **Grafikseite mitdrucken** (Haken, Vorgabe **an** – Entscheidung 4).
 
@@ -190,3 +190,17 @@ Keine neuen Abhängigkeiten. PDF über das vorhandene `druckPdfBlob`, Teilen üb
 2. **Ablegen bei anderen: im Ordner des Mitglieds** (siehe 3.3, Server-Aktion `kontoauszug_ablegen`).
 3. **Stufen: A + B zusammen** – dp3 wird im selben Zug angepasst (V2-Veröffentlichung).
 4. **Grafikseite: standardmäßig an.**
+
+## 9. Umsetzung (05.12.2026, Arbeitszweig `ccr-ca4078c6-xplr2i`, noch nicht eingespielt)
+
+| Repo | Stand | Inhalt |
+|---|---|---|
+| dp3 | Build 340 RC | `konto-publish.js` 0.2.0: Tageszeilen V2 aus `buildRows`, eigener Takt, Fehler sichtbar in `state.lastTageError`; `supabase-provider.js` `publishKontoTage`; `person-account-print.js` gibt Beschriftungs-Helfer frei. Test `tools/test-konto-publish.mjs` erweitert. |
+| KC-Clubapp | 4.12.0 | Migration `20261205_kc_dp_konto_tage_published.sql`; Server `kontoauszug`, `kontoauszug_ablegen`, Kern `archivEingangLegen` (aus `archiv_eingang_senden` herausgelöst, Verhalten gleich); `teile/stundenkonto.js` Knopf 🧾 Kontoauszug + Druckart `kontoauszug`; `druckAblegen` mit `ablegen.fuer`. Test `tests/kontoauszug.test.mjs`. |
+
+Abweichungen vom Konzept:
+- **Ablage beim Mitglied** läuft über den vorhandenen **Eingangskorb** (Status „zur Prüfung“): das Mitglied übernimmt den Auszug selbst in seinen Ordner. So bleibt der persönliche Ordner privat (Kern KC-CLUB-EINGANGSKORB, AGENTS 3). Fehlt der Ordner des Jahres, wird er angelegt; liegt er im Papierkorb, gibt es eine Fehlermeldung.
+- Register: persönliche Ordner haben kein Register „Stundenkonto“ – der Auszug landet in „Sonstiges“.
+- Grafiken in den DP2-Farben (Wunsch hellgrün, Soll blau, Ist grün, fehlt rot schraffiert), damit Club-Auszug und DP2-Auszug gleich aussehen; Kopf/Fuß im Club-CD.
+
+Einspielen: Migration und Server/App der Club-App zum nächsten Termin (12 Uhr / 23:50 Uhr), dp3 Build 340 danach oder zeitgleich. Reihenfolge egal: ohne Migration meldet DP2 den Fehler nur für V2, ohne DP2 340 zeigt die Club-App den Rückfall V1.
