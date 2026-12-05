@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Feature-ID | **KICC-F-115** · Club-App `KC-CLUB-KONTOAUSZUG` · DP2 `DP2-F-KONTO-02` |
-| Stand | Konzept, 05.12.2026 (Wunsch Hansi) |
+| Stand | Konzept, 05.12.2026 (Wunsch Hansi) · Entscheidungen 05.12.2026 eingearbeitet (Abschnitt 8) |
 | Betroffen | `KC-Clubapp` (Stundenkonto, Druck-System, kc-club-Server), `dp3` (Kontoauszug-Kern, Veröffentlichung), KICC (Dokumentation, Datenvertrag) |
 | Baut auf | KICC-F-113 (Stundenkonto, `kc_dp_konto_published`, Vertrag `KC_DP_KONTO_V1`) |
 
@@ -113,7 +113,7 @@ Antippen → Auswahlfenster (über `druckStarten("kontoauszug")`):
 - **Zeitraum:** übernimmt den aktuellen Filter (Monat/Jahr/Veranstaltung), änderbar über Von/Bis; Schnellknöpfe „Diese Veranstaltung“, „Dieser Monat“, „Dieses Jahr“.
 - **Spalten:** Kompakt (Vorgabe am Handy) / Alle Abweichungen.
 - **Tage:** Nur Tage mit Eintrag (Vorgabe) / alle Kalendertage.
-- **Grafikseite mitdrucken** (Haken, Vorgabe an).
+- **Grafikseite mitdrucken** (Haken, Vorgabe **an** – Entscheidung 4).
 
 Dann **Vorschau** (A4 quer) mit den vorhandenen Knöpfen:
 
@@ -123,6 +123,9 @@ Dann **Vorschau** (A4 quer) mit den vorhandenen Knöpfen:
 | 📄 PDF speichern / teilen | echtes A4-PDF auf dem Handy, Teilen an WhatsApp/Mail/Dateien | vorhanden |
 | 💬 In der Club-App senden | PDF als Anlage in „Neue Nachricht“ | vorhanden |
 | 🗄️ In meinem Ordner ablegen | PDF in den eigenen Archiv-Ordner des Jahres | vorhanden, wird für `kontoauszug` eingeschaltet |
+
+**Ablegen bei anderen (Entscheidung 2):** Erstellt Clubleitung/Planer den Auszug eines Mitglieds, landet das PDF im **Ordner des Mitglieds** (Jahresordner, Register „Stundenkonto“), nicht im eigenen.
+Dafür neue Server-Aktion `kontoauszug_ablegen` (`person`, PDF): prüft dieselben Rechte wie `kontoauszug`, sucht den persönlichen Ordner des Mitglieds (Jahr des Zeitraums, sonst aktuelles Jahr), legt dort ab und protokolliert (`kontoauszug_abgelegt`, wer/für wen/Zeitraum). Fehlt der Ordner oder liegt er im Papierkorb, gibt es eine klare Meldung und nichts wird anderswo abgelegt. Das Mitglied bekommt einen kurzen Hinweis „🧾 Dein Kontoauszug liegt in deinem Ordner“. Beim eigenen Auszug bleibt es beim vorhandenen `druckAblegen` (eigener Ordner). Der Knopf heißt dann „🗄️ Im Ordner von ‹Vorname› ablegen“.
 
 Ablage-Einstellung der Druckart:
 `ablegen: { register: ["Stundenkonto", "Sonstiges"], stichworte: "Kontoauszug, Stundenkonto, ‹Veranstaltung›" }`
@@ -147,7 +150,7 @@ Wie dp3 (Abschnitt 2.1), angepasst an das Club-Druck-System:
 | **B – gleiche Zahlen wie dp3** | dp3 veröffentlicht V2-Tageszeilen (3.1), Migration im Club-App-Repo, Server-Aktion `kontoauszug` liest V2. Alle Spalten, Marker und Summen wie dp3. | 1 : 1 wie dp3 |
 | **C – Ausbau** (optional) | Kontoauszug für mehrere Mitglieder auf einmal (Clubleitung), Ablage im Ordner des Mitglieds, QR-Code | nach Rückmeldung |
 
-Empfehlung: **A und B zusammen** liefern, wenn dp3 im selben Zug angepasst werden darf; sonst A zuerst.
+**Entschieden (3): A und B werden zusammen geliefert.** Die Platzhalter aus Stufe A („folgt mit DP2-Update“) bleiben nur als Rückfall, falls für einen Zeitraum noch keine V2-Zeilen veröffentlicht sind (dann sichtbar markiert). Die Ablage im Ordner des Mitglieds ist aus Stufe C in den Lieferumfang gewandert (Entscheidung 2); offen in C bleiben Sammeldruck mehrerer Mitglieder und QR-Code.
 
 ## 4. Sicherheit und Datenschutz
 
@@ -168,20 +171,22 @@ Keine neuen Abhängigkeiten. PDF über das vorhandene `druckPdfBlob`, Teilen üb
 | Veröffentlichungsfunktion: nur Planungsrolle, Prüfsumme, weiches Entfernen | Club-App Migrationstest |
 | Server `kontoauszug`: nur eigene Daten, andere nur mit Recht + Protokoll, „⏳ noch nicht geprüft“-Tage zählen nicht | Club-App `tests/` |
 | Gleichheit: dieselben Beispieldaten ergeben in dp3 und Club-App dieselbe Gesamtsumme Ist | Club-App + dp3 (gemeinsame Testdatei) |
-| Druckart `kontoauszug`: hat `ablegen`, Dateiname, 12 Zeilen je Blatt, Summenblock nur auf dem letzten Blatt | Club-App `tests/stundenkonto.test.mjs` |
+| Druckart `kontoauszug`: hat `ablegen`, Dateiname, 12 Zeilen je Blatt, Summenblock nur auf dem letzten Blatt, Grafikseite standardmäßig an | Club-App `tests/stundenkonto.test.mjs` |
+| `kontoauszug_ablegen`: Mitglied darf nur in den eigenen Ordner, Clubleitung/Planer in den Ordner des Mitglieds, Protokoll + Hinweis an das Mitglied, kein Ordner → Fehler statt Ersatzablage | Club-App `tests/` |
 | Visual-TÜV: Vorschau hell/dunkel, A4 quer, Handy schmal | Playwright-Screenshots |
 
 ## 7. Definition of Done
 
 - [ ] Knopf 🧾 Kontoauszug in Mein Stundenkonto (eigenes Konto; Clubleitung/Planer auch für andere).
-- [ ] Vorschau im Aufbau wie dp3; Drucken, PDF teilen, In Club-App senden, Im Ordner ablegen funktionieren auf Android, iPhone und PC.
-- [ ] Stufe B: Summe „Gesamtstunden Ist“ in Club-App und dp3 für dieselbe Person und denselben Zeitraum gleich.
+- [ ] Auszug für ein Mitglied durch Clubleitung/Planer liegt im Ordner des Mitglieds (protokolliert, Mitglied informiert).
+- [ ] Vorschau im Aufbau wie dp3 inkl. Wunsch-Spalten und Grafikseite (Vorgabe an); Drucken, PDF teilen, In Club-App senden, Im Ordner ablegen funktionieren auf Android, iPhone und PC.
+- [ ] Summe „Gesamtstunden Ist“ in Club-App und dp3 für dieselbe Person und denselben Zeitraum gleich.
 - [ ] Veraltete Daten (> 7 Tage) und ungeprüfte Tage sichtbar markiert.
 - [ ] Tests grün, Zero-Cost-Check, Security-Review, Versionen erhöht (Club-App 4.12.0, dp3 nächster Build), CHANGELOGs, Hilfetext „Kontoauszug“ in der Club-App.
 
-## 8. Offene Fragen an Hansi
+## 8. Entscheidungen (Hansi, 05.12.2026)
 
-1. **Wunsch-Spalte:** Soll der Club-Auszug wie dp3 Wunsch und die Abweichungen zum Wunsch zeigen, oder reicht Soll → Ist?
-2. **Ablegen bei anderen:** Wenn Clubleitung den Auszug eines Mitglieds macht – in den eigenen Ordner oder in den Ordner des Mitglieds?
-3. **Stufen:** Darf dp3 im selben Zug angepasst werden (A + B zusammen) oder zuerst nur die Club-App (A)?
-4. **Grafikseite** standardmäßig an oder aus?
+1. **Wunsch-Spalte: ja** – wie dp3 mit Wunsch, Δ W→S und Δ W→I (bei „Alle Abweichungen“; in „Kompakt“ wie dp3 nur Δ S→I).
+2. **Ablegen bei anderen: im Ordner des Mitglieds** (siehe 3.3, Server-Aktion `kontoauszug_ablegen`).
+3. **Stufen: A + B zusammen** – dp3 wird im selben Zug angepasst (V2-Veröffentlichung).
+4. **Grafikseite: standardmäßig an.**
