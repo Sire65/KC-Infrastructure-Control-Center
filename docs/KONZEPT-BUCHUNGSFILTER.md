@@ -1,6 +1,6 @@
 # Konzept: Erweiterte Filter für „Buchungen und Meldungen“
 
-Feature-ID: **KC-CLUB-KASSEN-ARTFILTER** · Status: Konzept v2 (DEV) · Stand: 2026-12-06
+Feature-ID: **KC-CLUB-KASSEN-ARTFILTER** · Status: umgesetzt in Club-App 4.19.0 (eingespielt 06.12.2026, ohne Abschnitt 7) · Stand: 2026-12-06
 Zielprogramm: **Club-App**, Register Admin → 🧾 Kassen live, Datei `teile/kassenlive.js` (Repo `kc-clubapp`, Stand 4.13.0).
 Datenquelle: Server `kassen_live` (Stand-Brücke des Mini-PCs, Repo `Kasse`). Es wird nur gelesen.
 
