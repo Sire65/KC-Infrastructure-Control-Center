@@ -19,3 +19,6 @@ Prefer counts, timings, identifiers/hashes and health metadata. Business payload
 
 ## Audit
 Security-sensitive configuration, approvals, releases, restore/failover, user/role changes and destructive actions generate immutable audit events according to retention policy.
+
+## Row Level Security fuer neue Tabellen (KICC-F-117)
+Jede Tabelle in `public` und in Schemas `kc_*` hat RLS eingeschaltet – auch Sicherungskopien, Test- und Hilfstabellen. Die Datenbank erzwingt das selbst: Der Event-Trigger `kc_neue_tabellen_rls_an` schaltet RLS bei jedem `CREATE TABLE`, `CREATE TABLE AS` und `SELECT INTO` sofort ein (fail-closed: ohne Policy nur service_role/Eigentuemer). Wer bewusst Client-Zugriff braucht, legt eine passende Policy an – RLS wird nie ausgeschaltet. Quelle und Pruefabfrage: `database/sql/kicc-neue-tabellen-rls.sql`.
