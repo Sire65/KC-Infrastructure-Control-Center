@@ -1,6 +1,6 @@
 # Konzept: Club-App „Still-Modus“ (KC-CLUB-STILL)
 
-**Stand:** 06.12.2026 · **Status:** Konzept, noch nicht gebaut · **Betrifft:** `Sire65/KC-Clubapp` (Club-Server `supabase/functions/kc-club`, `app.js`)
+**Stand:** 06.12.2026 · **Status:** gebaut als Club-App 4.17.0 „Meldungen ankreuzen“ (KC-CLUB-MELDUNGEN, Zweig `meldungen-ankreuzen`), noch nicht eingespielt – die offenen Punkte unten entscheidet Hansi jetzt selbst per Haken in der Tabelle · **Betrifft:** `Sire65/KC-Clubapp` (Club-Server `supabase/functions/kc-club`, `app.js`)
 
 ## Anlass
 
