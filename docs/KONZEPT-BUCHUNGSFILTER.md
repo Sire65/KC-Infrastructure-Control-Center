@@ -1,106 +1,136 @@
 # Konzept: Erweiterte Filter für „Buchungen und Meldungen“
 
-Feature-ID: **KASSE-BUCHUNGSFILTER** · Status: Konzept (DEV) · Stand: 2026-12-06
-Zielprogramm: KC PC Manager / KC Bilderkasse (Repo `Kasse`), **nicht** KICC.
+Feature-ID: **KC-CLUB-KASSEN-ARTFILTER** · Status: Konzept v2 (DEV) · Stand: 2026-12-06
+Zielprogramm: **Club-App**, Register Admin → 🧾 Kassen live, Datei `teile/kassenlive.js` (Repo `kc-clubapp`, Stand 4.13.0).
+Datenquelle: Server `kassen_live` (Stand-Brücke des Mini-PCs, Repo `Kasse`). Es wird nur gelesen.
 
-## 1. Ausgangslage
+## 1. Was es heute schon gibt (bleibt unverändert, Regel 1)
 
-Heute gibt es drei Filter: **Alle**, **Verkäufe**, **Auffällig (n)**.
-In der Liste stehen aber noch weitere Buchungsarten: Pfandrückgabe, Helfer-Buchung und
-Personal-Buchung. Dazu kommen Angaben wie Kasse, Bediener-Pseudonym (z. B. „Maus“, „Team“) und Zahlart.
-Danach kann man bisher nicht filtern.
+- Die Art-Filter **Alle · 🧾 Verkäufe · ⚠️ Auffällig (n)** (`KL.filter`).
+- Die Filter **Zeitraum** (vom Server, `KL.zeitraum`) und **Kasse** (`KL.kasse`) aus 4.13.0 KC-CLUB-KASSEN-FILTER.
+  Diese Filter werden weiterverwendet. Es kommt **kein zweiter** Zeitraum- oder Kassen-Filter dazu (Regel 3).
 
-## 2. Ziel
+## 2. Buchungsarten, die die Kasse wirklich meldet
 
-Mit einem Tipp sehen, was gesucht wird, z. B.:
-- „Alle Pfandrückgaben an Kasse 2“
-- „Was hat ‚Maus‘ heute gebucht?“
-- „Alle Helfer- und Personal-Buchungen der letzten Stunde“
+Die Angaben unten stammen aus dem Code von Kasse und Club-App, nicht aus Annahmen.
 
-Die Summen-Karte (Gesamt) rechnet dabei immer mit, was gerade gefiltert ist.
+| Art | Erkennung im Ereignis | Heute angezeigt als |
+|---|---|---|
+| Verkauf | `art:"sale"`, sonst nichts Besonderes | 🧾 Verkauf |
+| Pfandrückgabe | `sorte:"pfand"` | ♻️ Pfandrückgabe |
+| Helfer | `typ:"helfer"` / Zahlweg `internal-helfer` | 🤝 Helfer |
+| Personal | `typ:"personal"` / Zahlweg `internal-personal` | 🧑‍🍳 Personal |
+| Storno (Gegenbon) | `sorte:"storno"` oder `storno` | ↩️ Storno |
+| Reklamation | `sorte:"reklamation"` / `complaint-refund` | ↩️ Reklamation |
+| Pfand als Trinkgeld / gespendet / behalten / verrechnet | Zahlweg `pfand-trinkgeld`, `pfand-spende`, `pfand-behalten`, `pfand-rab` | ♻️ Pfand + Zahlweg |
+| Auf Konto | Zahlweg `account`, `account-charge` | Zahlweg „auf Konto“ |
+| Kommen/Gehen | `art:"staff"` | 🟢/⚪ |
+| Ausverkauft / wieder da | `art:"sold_out_changed"` | 🚫/✅ |
+| Verbindung weg / wieder da | `connection_lost` / `connection_regained` | 🔴/🟢 |
+| Bildschirm aus/an | `screen_off` / `screen_on` | 🌙/☀️ |
+| Kasse gestartet | `kasse_start` | ▶️ |
+| Abschluss | `abschluss_status` | 📒 / ⚠️ fehlt |
 
-## 3. Filter-Dimensionen
+Die Kasse kennt noch mehr, schickt das aber bisher **nicht** an `kassen_live`:
+Trinkgeld (aufrunden, stimmt so, Wechselgeld), Spende, Gutscheine, Happy Hour und Geldübergaben.
+→ Die zugehörigen Filter erscheinen erst, wenn die Kasse diese Ereignisse meldet (siehe Abschnitt 7).
 
-| Dimension | Werte | Quelle | Auswahl |
-|---|---|---|---|
-| **Art** | Verkauf · Pfand · Helfer · Personal · Storno/Korrektur* · Auffällig | Buchungstyp im Datensatz | Chips, Mehrfachauswahl |
-| **Kasse** | Kasse 1, Kasse 2, … | automatisch aus den vorhandenen Buchungen | Chips |
-| **Bediener (Pseudonym)** | Maus, Team, … | automatisch aus den vorhandenen Buchungen | Liste mit Häkchen |
-| **Zahlart** | bar · Karte* · Helfer · Personal | Feld Zahlart | Chips |
-| **Zeitraum** | 15 min · 1 h · heute · eigener Zeitraum | Zeitstempel | Einzelauswahl |
-| **Suche** | Bonnummer | Eingabe nur für Ziffern | Feld |
+## 3. Neue Filterleiste „Art“
 
-\* Nur anzeigen, wenn diese Art in den Daten vorkommt. Leere Filter werden ausgeblendet, nicht ausgegraut.
-
-Regel 4 und 13 (AGENTS.md): Keine Liste fest eingebaut. Arten, Kassen und Pseudonyme werden aus den Daten
-oder aus der Registry erkannt. Kommt eine neue Kasse oder ein neues Pseudonym dazu, erscheint der Filter von selbst.
-
-**Unbekannt:** Buchungen ohne erkennbare Art landen im Chip **„Unbekannt“**. Sie erscheinen
-nie still unter „Verkauf“ (Regel 11).
-
-## 4. Verknüpfung
-
-- **Innerhalb** einer Dimension: ODER (Pfand **oder** Helfer).
-- **Zwischen** Dimensionen: UND (Pfand **und** Kasse 2 **und** Maus).
-- „Alle“ setzt nur die Dimension **Art** zurück. „Zurücksetzen“ setzt alles zurück.
-
-## 5. Bedienung (Handy zuerst)
+Eine Zeile Chips mit Anzahl. Am Handy lässt sie sich waagerecht wischen und bricht nicht um.
+Mehrfachauswahl ist möglich, innerhalb der Zeile gilt **ODER**.
 
 ```
-Gesamt (gefiltert)  412,50 €   · 38 Buchungen · Pfand −96,00 €
-──────────────────────────────────────────────
-[Alle] [🧾 Verkauf 120] [♻️ Pfand 62] [🤝 Helfer 9] [👤 Personal 7] [⚠️ Auffällig 2]   ← waagerecht wischen
-[⚙ Filter (3)]   Kasse 2 ✕   Maus ✕   Letzte Stunde ✕   [Zurücksetzen]
-──────────────────────────────────────────────
-16:16:33  Kasse 2 · Maus   ♻️ Pfandrückgabe −4,00 € …
+[Alle] [🧾 Verkauf 118] [♻️ Pfand 62] [🤝 Helfer 9] [🧑‍🍳 Personal 7] [↩️ Storno 2] [🕒 Kommen/Gehen 6] [📡 Technik 14] [⚠️ Auffällig 2] [❓ Unbekannt 0]
 ```
 
-- **Zeile 1:** Art-Chips mit Anzahl (wie heute „Auffällig (2)“), waagerecht wischbar, damit nichts umbricht.
-- **Zeile 2:** Knopf **Filter** öffnet ein Fenster von unten (Bottom-Sheet) mit Kasse, Bediener,
-  Zahlart, Zeitraum und Bonsuche. Aktive Filter stehen als Chips mit ✕ darunter.
-- **Tipp auf einen Eintrag:** Kasse oder Pseudonym in der Zeile antippen setzt sofort diesen Filter
-  (z. B. auf „Maus“ tippen → nur Maus).
-- **Summen-Karte:** zeigt „Gesamt (gefiltert)“ und die Werte aufgeteilt nach Art:
-  Umsatz, Pfand, Helfer und Personal getrennt.
-- **Leere Liste:** „Keine Buchungen für diese Filter“ und ein Knopf „Filter zurücksetzen“.
+- **Verkauf** zeigt nur echte Verkäufe, also **ohne** Helfer, Personal, Pfand und Storno.
+  Bisher steckten Helfer- und Personal-Buchungen mit drin.
+- **Storno** fasst Storno und Reklamation zusammen.
+- **Technik** fasst Verbindung, Bildschirm, Kasse gestartet, Ausverkauft und Abschluss zusammen.
+- **Unbekannt**: Ereignisse mit unbekannter `art`. Sie zählen nie als Verkauf (Regel 11).
+- Chips mit 0 Treffern werden ausgeblendet. Ausnahme: „Auffällig“ bleibt immer sichtbar.
+- Zur Platzersparnis (Wunsch 05.12.) bleibt alles in **einer** Zeile.
 
-## 6. Merken und Live-Daten
+Weitere Filter in derselben Zeile wie Zeitraum und Kasse, als Auswahlliste:
+- **Bediener** (Pseudonym, z. B. Maus, Team): wird automatisch aus `e.bediener` erkannt.
+- **Zahlweg**: bar, Karte, auf Konto, Helfer, Personal, Pfand-Varianten, aus `KL_ZAHLART`.
 
-- Die Filter bleiben beim Neuladen erhalten (sessionStorage, nur Filterwerte, keine Daten, keine Secrets).
-- Neue Buchungen kommen live dazu. Passen sie nicht zum Filter, steigt nur die Zahl im Chip.
-  Die Liste springt dabei nicht.
-- Veraltete Daten (keine Verbindung) bekommen einen sichtbaren Hinweis „Stand hh:mm“ (Regel 11).
+Zwischen den Filtern gilt **UND**: Art ∧ Zeitraum ∧ Kasse ∧ Bediener ∧ Zahlweg.
+Ein Tipp auf „Kasse 2“ oder „Maus“ in einer Zeile setzt diesen Filter sofort.
 
-## 7. Technik (Vorschlag)
+## 4. „Auffällig“ mit Unterarten (Antwort 2: ja)
 
-- Die Filterlogik kommt in **eine** reine Funktion: `filterBookings(list, state)` und `summarize(list)`.
-  Kein zweiter Kern neben der bestehenden Liste (Regel 3).
-- Die Art einer Buchung wird an **einer** Stelle bestimmt: `bookingKind(b)` → `sale|deposit|helper|staff|storno|unknown`.
-  Liste, Chips und Summen nutzen alle diese Funktion.
-- Gefiltert wird im Browser auf den schon geladenen Buchungen. Es gibt keine neue Abfrage
-  und keine kostenpflichtige Abhängigkeit (Regel 6).
-- Wenn nötig, wird später nach „heute“ serverseitig gefiltert. Das gilt nur für ältere Zeiträume.
+Tippt man auf „Auffällig“, erscheint eine zweite, kleine Chip-Zeile:
+
+| Unterart | Regel |
+|---|---|
+| ↩️ Storno/Reklamation | `klStorno(e)` (wie heute) |
+| 🔴 Verbindung weg | `connection_lost` (wie heute) |
+| 📒 Abschluss fehlt | `abschluss_status = noch_nicht_gemacht` (wie heute) |
+| 💬 Fehlermeldung | `e.meldung` (wie heute) |
+| ❓ Unbekannte Art | `!KL_ART[e.art]` (wie heute) |
+| 💶 Hoher Betrag *(neu)* | Betrag ≥ Schwelle, Vorschlag 100 € |
+| ♻️ Pfand gehäuft *(neu)* | ≥ 5 Pfandrückgaben derselben Kasse in 10 Min. |
+| 🧑‍🍳 Personal/Helfer gehäuft *(neu)* | ≥ 3 Buchungen desselben Bedieners in 30 Min. |
+
+Die Schwellen stehen als Konstanten an **einer** Stelle (`KL_AUFF_GRENZEN`), nicht verstreut im Code.
+Die bisherige Regel `klAuffaellig` bleibt erhalten. Sie wird nur um die neuen Unterarten erweitert.
+
+## 5. Eigene Summen für Helfer und Personal (Antwort 3: ja)
+
+Die Gesamt-Kachel und die Kassen-Kacheln bekommen getrennte Werte:
+
+```
+Gesamt                         2.016,50 €
+180 Verkäufe
+🤝 9× Helfer          40,50 €
+🧑‍🍳 7× Personal       31,00 €
+♻️ 62× Pfand        −246,00 €
+↩️ 2× Storno
+```
+
+- In `klZaehlen` kommen `helfer`, `helferSumme`, `personal` und `personalSumme` dazu.
+- **Wichtig:** Dieselbe Regel steht auch auf dem Server (`klZaehlen` in kc-club). Sie steht außerdem
+  im Kasse-Repo als Gleichheitstest (`shared/kc-kassen-statistik.js`, `tests/fixtures/clubapp-kassenlive-kst.js`).
+  Alle drei Stellen müssen **gleichzeitig** angepasst werden, sonst schlägt der Gleichheitstest fehl.
+- Bleiben Helfer und Personal im Umsatz „Gesamt“? **Vorschlag:** Ja. Der Umsatz bleibt wie bisher,
+  Helfer und Personal werden zusätzlich ausgewiesen. Dann ändert sich keine bekannte Zahl still (Regel 1).
+  Wer will, bekommt zusätzlich die Zeile „davon Kundenumsatz“.
+- Alle Summen folgen dem aktiven Filter (wie 4.13.0: „Die Beträge müssen nach Filter anzeigen“).
+
+## 6. Technik
+
+- Die Art einer Buchung wird an **einer** Stelle bestimmt: `klArtGruppe(e)`, Ergebnis `verkauf|pfand|helfer|personal|storno|staff|technik|unbekannt`.
+  Liste, Chips, Zeilentext (`klZeileHtml`) und Summen verwenden alle diese Funktion.
+- `KL.filter` wird zu einer Menge, z. B. `KL.arten = new Set()`. Leer bedeutet „Alle“.
+  Dazu kommen `KL.bediener`, `KL.zahlweg` und `KL.auffArt`. Beim Schließen wird alles zurückgesetzt,
+  wie heute in Zeile 251.
+- Gefiltert wird nur in der App, auf den schon geladenen Daten (`KL.liste`, max. 600).
+  Es gibt **keine** zusätzliche Server-Abfrage. Das ist wichtig für das Datenbank-Kontingent (KC-DB-SPARSAM).
+- Die Club-App-Regeln gelten weiter: Neuerungen werden gebündelt um 12:00 oder 23:50 Uhr eingespielt.
+
+## 7. Spätere Stufe (Kasse → Server): weitere Arten melden
+
+Damit auch Trinkgeld, Spende, Gutschein (verkauft/eingelöst), Happy Hour und Geldübergabe gefiltert
+werden können, muss die Kasse sie an `kassen_live` schicken. Im Manager sind dafür heute nur
+`sale, void, closing, time_clock, voucher, cash_transfer_confirmed` erlaubt.
+Die passenden Chips kommen dann von selbst dazu (🎁 Gutschein, 💝 Spende, 🪙 Trinkgeld, 💱 Geldübergabe).
 
 ## 8. Tests
 
-1. `bookingKind` ordnet jede Beispielbuchung richtig zu. Unbekannte Daten ergeben `unknown`.
-2. ODER innerhalb einer Dimension und UND zwischen Dimensionen liefern die erwartete Liste.
-3. Die Summen der gefilterten Liste stimmen. Pfand wird negativ gezählt, Helfer und Personal getrennt.
-4. Chip-Zahlen stimmen mit der Liste überein.
-5. Neues Pseudonym oder neue Kasse in den Daten erzeugt automatisch einen Filter.
-6. Filter bleiben nach Neuladen erhalten. „Zurücksetzen“ leert alles.
-7. Visual-Test: 360 px Breite, die Chip-Zeile bricht nicht um, das Bottom-Sheet ist bedienbar.
+1. `klArtGruppe` ordnet jede Beispielbuchung aus Abschnitt 2 richtig zu. Unbekannte Arten ergeben `unbekannt`.
+2. „Verkauf“ enthält kein Helfer, Personal, Pfand oder Storno mehr.
+3. Mehrfachauswahl liefert ODER, die Kombination mit Kasse, Zeitraum und Bediener liefert UND.
+4. Helfer- und Personal-Summen stimmen. Der Gesamtumsatz bleibt gleich wie vorher.
+5. Der Gleichheitstest im Kasse-Repo ist grün, nachdem Club-App, Server und `kc-kassen-statistik.js` gemeinsam angepasst wurden.
+6. Die neuen Unterarten von „Auffällig“ greifen an den Schwellen (99,99 € nein, 100 € ja).
+7. Visual-Test bei 360 px: Die Chip-Zeile bricht nicht um, nichts ist abgeschnitten.
 
 ## 9. Definition of Done
 
-- Alle Filter aus Abschnitt 3 funktionieren einzeln und kombiniert.
-- Die Summen-Karte zeigt gefilterte Werte und benennt das auch.
-- „Unbekannt“ wird nie als Verkauf gezählt.
-- Die bisherigen Filter **Alle, Verkäufe, Auffällig** funktionieren wie vorher (Regel 1).
-- Die Tests 1–7 sind grün und die Version ist erhöht (Regel 8).
-
-## 10. Offene Fragen an den Betreiber
-
-1. Gibt es außer Pfand, Helfer und Personal noch Buchungsarten, z. B. Storno, Gutschein, Spende oder Wechselgeld?
-2. Soll „Auffällig“ Unterarten bekommen, z. B. hoher Betrag, viele Pfandrückgaben in kurzer Zeit oder Storno?
-3. Brauchen Personal- und Helfer-Buchungen eine eigene Summe in der Gesamt-Karte?
+- Die Art-Chips, Bediener- und Zahlweg-Filter funktionieren einzeln und kombiniert.
+- Helfer und Personal haben eine eigene Summe in der Gesamt-Kachel und in jeder Kassen-Kachel.
+- „Auffällig“ hat Unterarten. Die bisherigen Regeln bleiben unverändert.
+- Alle, Zeitraum und Kasse funktionieren wie vorher.
+- Die Tests 1–7 sind grün und die Version der Club-App ist erhöht.
