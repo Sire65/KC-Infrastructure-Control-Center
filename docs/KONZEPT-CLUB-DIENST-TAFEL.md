@@ -1,6 +1,6 @@
 # Konzept: Anwesenheitstafel „Wer ist am Stand?“ (Club-App)
 
-Feature-ID: **KC-CLUB-DIENST-TAFEL** · Stand 07.12.2026 · Stufe: Konzept (noch nichts gebaut)
+Feature-ID: **KC-CLUB-DIENST-TAFEL** · Stand 07.12.2026 · Stufe: Konzept, Entscheidungen Hansi eingetragen (noch nichts gebaut)
 Ziel-Repository: `Sire65/KC-Clubapp` (aktuell 4.26.0). Dieses Dokument liegt nur zur Abstimmung im KICC.
 
 ## 1. Worum geht es?
@@ -11,7 +11,9 @@ Eine Tafel in der Club-App, die auf einen Blick zeigt, **wer gerade am Stand im 
 - Abgleich mit dem **Dienstplan**: Wer fehlt, wer ist früh, wer ist über der Zeit.
 - Pro Person ein **Zeitbalken**, der während des Dienstes langsam abläuft: **grün → gelb → rot**.
 - Dazu ein **Lämpchen (LED)** in denselben drei Farben.
-- **Komplett rot**, wenn die Dienstzeit abgelaufen ist und die Person immer noch da ist (Überzeit). Siehe offene Frage 1.
+- **LED grau**, wenn die Person abwesend ist.
+- **Komplett rot** (Balken und LED), wenn die geplante Zeit abgelaufen ist und die Person immer noch da ist (Überzeit).
+- Ein **Laufbalken bis zur nächsten Ankunft**: Wie lange dauert es noch, bis der Nächste laut Plan kommt (Ablöse)?
 - Sichtbar, **wie** jemand da ist: über die **Stechuhr** (QR an der Kasse), über **„Dienst anmelden“ in der App** oder **nur laut Dienstplan** (nicht gestempelt).
 
 ## 2. Was es schon gibt (darauf bauen wir auf, kein zweiter Kern)
@@ -39,7 +41,11 @@ Wichtig: Die vorhandene **„📋 Anwesenheitstafel“** bei 👥 Mitglieder (KC
 ◌ Wilfried    🗓️ nur Plan   –           Plan 14–18   [┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄] nicht gestempelt
 ● Maria       ✋ spontan    seit 14:05  ohne Plan    [               ] ohne Balken
 ❗ Peter       fehlt         –           Plan 14–18   seit 14:00 erwartet (32 Min.)
-▸ Schon gegangen (3) · ▸ Kommt noch heute (2)
+───────────────────────────────────────────────────────────────────────────
+⏳ Als Nächstes kommt:
+○ Sabine      Plan 15–19    [████████░░░░░░░] noch 28 Min.   löst Klaus ab
+○ Tom         Plan 16–20    [██░░░░░░░░░░░░░] noch 1 Std. 28
+▸ Schon gegangen (3)
 ```
 
 ### 3.1 Zeilen-Arten (Reihenfolge von oben nach unten)
@@ -47,11 +53,11 @@ Wichtig: Die vorhandene **„📋 Anwesenheitstafel“** bei 👥 Mitglieder (KC
 | Art | LED | Balken | Wann |
 |---|---|---|---|
 | **Über der Zeit** | 🔴 rot, blinkt langsam | **komplett rot** | gestempelt, Dienstende vorbei, noch kein Gehen |
-| **Fehlt** | ❗ rot, hohl | kein Balken | Plan begonnen + 15 Min., kein Kommen (wie heutige Ampel „rot“) |
+| **Fehlt** | ❗ grau + Warnzeichen | kein Balken | Plan begonnen + 15 Min., kein Kommen (wie heutige Ampel „rot“) |
 | **Anwesend** | 🟢 / 🟡 / 🔴 nach Restzeit | läuft ab | gestempelt (Stechuhr oder App) |
 | **Spontan** | 🟢 | kein Balken (kein Plan) | Kommen mit `spontan = true` |
 | **Nur laut Plan** | ◌ grau, hohl | gestrichelt, **nie grün** | Dienst läuft, aber keine Buchung – nicht bestätigt |
-| **Kommt noch** | – | – | Dienst beginnt in den nächsten 2 Std. (eingeklappt) |
+| **Kommt noch** | ○ grau | Ankunfts-Balken (siehe 3.6) | nächste Dienstbeginne heute, immer sichtbar |
 | **Gegangen** | – | – | heute Kommen + Gehen vorhanden (eingeklappt, mit Zeiten) |
 
 Regel aus dem KC-Vertrag (Punkt 11): **„Nur laut Plan“ ist nie grün.** Wer nicht gestempelt hat, gilt als *unbestätigt*, nicht als anwesend.
@@ -79,7 +85,9 @@ Der Balken zeigt die **verbleibende Dienstzeit** laut Plan (Beginn bis Ende des 
 | Dienstende vorbei, noch da | 🔴 **komplett rot**, LED blinkt langsam, Text „+32 Min. über der Zeit“ |
 | vor Dienstbeginn gestempelt | 🟢 voller Balken, Text „früh da, Dienst ab 13:00“ |
 
-Die Farbe geht **fließend** über (Farbverlauf), damit man das Ablaufen sieht. Die Grenzen 50 % / 20 % sind Vorschläge (offene Frage 4).
+Die Farbe geht **fließend** über (Farbverlauf), damit man das Ablaufen sieht. Grenzen 50 % / 20 % – **so entschieden (Hansi, 07.12.2026)**.
+
+**LED-Regel (Hansi, 07.12.2026):** anwesend → LED in Balkenfarbe (grün/gelb/rot) · abwesend → **grau** · über der geplanten Zeit → **rot** (dauerhaft, blinkt langsam).
 
 Der Balken ist **reine Uhr-Rechnung**, keine Datenleitung. Er sagt nichts über „Verkehr“ aus (Vertrag Punkt 5).
 
@@ -92,7 +100,17 @@ Pro Zeile:
 - **Mehrere Dienste** am Tag → der laufende bzw. nächste Dienst (`dsDienstJetzt`).
 - Dienst über Mitternacht → wie heute über `dsDienstJetzt` (Kommen bis 24 Std. zurück).
 
-### 3.5 Aktualität (Vertrag Punkt 11)
+### 3.5 Laufbalken „Wie lange noch, bis der Nächste kommt?“ (Wunsch Hansi, 07.12.2026)
+
+Unter den Anwesenden steht der Block **„⏳ Als Nächstes kommt“** – die nächsten Dienstbeginne von heute (bis zu 3, Rest eingeklappt):
+
+- Pro Person ein **Ankunfts-Balken**, der sich **füllt**, je näher der Dienstbeginn rückt (Zeitraum: die letzten 2 Std. vor Beginn; ist es weiter weg, nur Uhrzeit ohne Balken).
+- Text „noch 28 Min.“, ab Beginn wechselt die Zeile nach oben: gestempelt → **Anwesend**, nicht gestempelt → **nur Plan**, nach 15 Min. → **fehlt**.
+- **Ablöse:** Endet bei einer anwesenden Person der Dienst und beginnt im selben Bereich (`area`/`zone`) ein neuer, steht dort „löst Klaus ab“ – und bei Klaus im Balken „Ablöse: Sabine in 28 Min.“. Ohne passenden Bereich steht nur die Ankunftszeit.
+- **Lücke:** Endet ein Dienst und kommt danach in diesem Bereich niemand mehr, zeigt die Tafel „⚠️ ab 17:00 niemand eingeplant“.
+- Auch dieser Balken rechnet nur mit der Uhr der App – keine zusätzliche Abfrage.
+
+### 3.6 Aktualität (Vertrag Punkt 11)
 
 - Oben steht immer **„Stand 14:32 (vor 1 Min.)“**.
 - Älter als 5 Min. → Hinweis **„⚠️ veraltet – 🔄 neu laden“**, LEDs werden blass.
@@ -110,7 +128,8 @@ Pro Zeile:
   - `stand` (Serverzeit der Abfrage)
 - Die Einordnung `art` kommt als **reine Funktion** in `dienst-stempel.js`: `dsTafelZeile(stand, dienst, t)` → gleich prüfbar im Test.
 - Die heutige Ampel (`rot/gelb/gruen/grau`) bleibt für die bisherige Admin-Ansicht erhalten (Vertrag Punkt 1).
-- Für Nicht-Admins (falls freigegeben, Frage 2) eine schlanke Variante ohne `grund` und ohne Paare.
+- Neues Feld `naechste`: kommende Dienstbeginne heute (Person, Beginn, Bereich, `loestAb` = Person, deren Dienst im selben Bereich endet).
+- **Wer darf sehen (Hansi, 07.12.2026): nur Admin, mit Freigabe für weitere Personen.** Wie bei `dienst_stempel_wer`: Konfig-Eintrag `dienst_tafel_wer` in `kc_club_konfig` (Personen und Gruppen anhaken), Admin-Aktionen `dienst_tafel_wer` / `dienst_tafel_wer_setzen`, Protokoll-Eintrag bei jeder Änderung. Freigegebene Personen bekommen eine schlanke Variante ohne `grund` und ohne Paare.
 
 ### 4.2 App
 
@@ -118,7 +137,7 @@ Pro Zeile:
 - Die Balken rechnet die App aus `planStart`/`planEnde` und der Uhr – **eine** Server-Abfrage beim Öffnen, danach höchstens **alle 2 Min.**, nur solange die Tafel offen und sichtbar ist.
 - **Kein Realtime** auf `kc_dp_stempel` (`realtime_allowed = false` bleibt).
 - Hilfe-Eintrag in `teile/hilfe.js`, Farben barrierearm (LED hat zusätzlich Symbol/Text, nicht nur Farbe).
-- Optional (Frage 3): **Tafel-Modus** für ein Tablet am Stand – Vollbild, große Schrift, bleibt an.
+- **Vollbild-Modus für ein Tablet am Stand (Hansi, 07.12.2026: ja):** Knopf ⛶ auf der Tafel → Vollbild (Fullscreen-API), große Schrift, Bildschirm bleibt an (Wake-Lock, wenn das Gerät es kann), dunkler Hintergrund. Beenden mit ✕ oder Zurück. Läuft das Tablet stundenlang, gilt weiter: Abfrage höchstens alle 2 Min., bei ausgeschaltetem Bildschirm keine.
 
 ### 4.3 Datenbank
 
@@ -132,8 +151,8 @@ Pro Zeile:
 
 ## 5. Einführung
 
-1. Freigabe `dienst_tafel` zuerst nur **Admin** → an einem Markttag ausprobieren.
-2. Danach je nach Antwort auf Frage 2 weiter freigeben.
+1. Freigabe `dienst_tafel` nur **Admin** → an einem Markttag ausprobieren.
+2. Danach gibt der Admin einzelne Personen/Gruppen frei (`dienst_tafel_wer`).
 3. Eingespielt zum nächsten Bündel-Termin (12:00 oder 23:50 Uhr), eine Version, ein CHANGELOG-Eintrag.
 
 ## 6. Tests und Definition of Done
@@ -149,14 +168,21 @@ Pro Zeile:
 - stornierte Buchungen zählen nicht
 - Diensttausch: übernommener Dienst erscheint bei der neuen Person
 - Daten älter als 5 Min. → `veraltet`
+- abwesend → LED grau; Überzeit → LED rot
+- Ankunfts-Balken: 2 Std. vor Beginn 0 %, bei Beginn 100 %, weiter weg kein Balken
+- Ablöse nur im selben Bereich; Lücke ohne Nachfolger wird gemeldet
+- nicht freigegebene Person bekommt keine Tafel; freigegebene ohne `grund`
+- Vollbild: Abfrage-Takt bleibt 2 Min., bei verstecktem Bildschirm keine Abfrage
 - `dienst_heute` liefert die alten Felder unverändert weiter
 
 Fertig, wenn: Tests grün · Hilfe-Eintrag da · Version erhöht · CHANGELOG · am Handy und Tablet geprüft (hell/dunkel) · Admin hat es an einem Markttag gesehen.
 
-## 7. Offene Fragen an Hansi
+## 7. Entscheidungen Hansi (07.12.2026)
 
-1. **„Komplett rot, wenn anwesend“** – gemeint ist: *Dienstzeit ist um, aber die Person ist noch da (Überzeit)*? Oder: *steht im Plan, ist aber **nicht** da*? (Im Konzept: Überzeit = komplett rot, Fehlen = eigenes ❗.)
-2. **Wer darf die Tafel sehen?** Nur Admin/Planer · alle, die heute Dienst haben · alle Mitglieder?
-3. **Tablet am Stand** im Vollbild als feste Anzeige – ja oder nein?
-4. **Farbgrenzen** 50 % / 20 % in Ordnung, oder lieber feste Minuten (z. B. gelb ab 60 Min., rot ab 15 Min. vor Ende)?
-5. **„Nur laut Plan“** anzeigen oder ausblenden? (Vorschlag: anzeigen, grau – damit man sieht, wer sich noch nicht gestempelt hat.)
+1. LED: anwesend → Balkenfarbe, **abwesend → grau**, **über der geplanten Zeit → rot** (Balken komplett rot).
+2. Sehen: **nur Admin**, mit Freigabe für weitere Personen.
+3. **Vollbild-Modus** fürs Tablet am Stand: ja.
+4. Farbgrenzen **50 % / 20 %**: gut.
+5. Neu: **Laufbalken bis zur nächsten Ankunft** (Abschnitt 3.5).
+
+Noch offen: „Nur laut Plan“ (Dienst läuft, nicht gestempelt) – Vorschlag bleibt: grau anzeigen, nie grün.
