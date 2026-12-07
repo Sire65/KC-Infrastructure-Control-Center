@@ -1,6 +1,6 @@
 # Konzept: Anwesenheitstafel „Wer ist am Stand?“ (Club-App)
 
-Feature-ID: **KC-CLUB-DIENST-TAFEL** · Stand 07.12.2026 · Stufe: Konzept, Entscheidungen Hansi eingetragen (noch nichts gebaut)
+Feature-ID: **KC-CLUB-DIENST-TAFEL** · Stand 07.12.2026 · Stufe: **gebaut, Club-App 4.27.0** (eingespielt 07.12.2026 auf Wunsch Hansi „sofort“)
 Ziel-Repository: `Sire65/KC-Clubapp` (aktuell 4.26.0). Dieses Dokument liegt nur zur Abstimmung im KICC.
 
 ## 1. Worum geht es?
@@ -186,3 +186,11 @@ Fertig, wenn: Tests grün · Hilfe-Eintrag da · Version erhöht · CHANGELOG ·
 5. Neu: **Laufbalken bis zur nächsten Ankunft** (Abschnitt 3.5).
 
 Noch offen: „Nur laut Plan“ (Dienst läuft, nicht gestempelt) – Vorschlag bleibt: grau anzeigen, nie grün.
+
+## 8. Umsetzung (Club-App 4.27.0, 07.12.2026)
+
+- Programmteil `teile/diensttafel.js`, Server-Aktionen `dienst_tafel`, `dienst_tafel_wer`, `dienst_tafel_freigabe`, Startfeld `dienstTafelDarf`, Test `tests/dienst-tafel.test.mjs`.
+- Abweichungen vom Konzept:
+  - „Fehlt“ ist keine eigene Zeile: „nur Plan“ bleibt grau, ab 15 Min. nach Beginn mit ❗ „seit … erwartet“.
+  - Kein Hilfe-Eintrag, weil Admin-Funktionen nach Hansis Regel vom 26.11.2026 nicht in die allgemeine Hilfe gehören. Die Erklärung steht auf der Tafel unter „Was bedeuten die Farben?“.
+  - Freigabe nur für einzelne Personen, nicht für Gruppen (wie bei „Kassen live“).
