@@ -194,3 +194,13 @@ Noch offen: „Nur laut Plan“ (Dienst läuft, nicht gestempelt) – Vorschlag 
   - „Fehlt“ ist keine eigene Zeile: „nur Plan“ bleibt grau, ab 15 Min. nach Beginn mit ❗ „seit … erwartet“.
   - Kein Hilfe-Eintrag, weil Admin-Funktionen nach Hansis Regel vom 26.11.2026 nicht in die allgemeine Hilfe gehören. Die Erklärung steht auf der Tafel unter „Was bedeuten die Farben?“.
   - Freigabe nur für einzelne Personen, nicht für Gruppen (wie bei „Kassen live“).
+
+## 9. Nachträge (07.12.2026)
+
+- **Club-App 4.28.0:** Ein offenes Kommen ohne Gehen, das älter als die längste Schicht ist (12 Std.) oder vom Vortag stammt, gilt nicht mehr als „spontan anwesend“. Die Tafel zeigt es als „Gehen fehlt“ (Anlass: offenes Kommen vom 06.12., 11:00 Uhr). Stempel werden dabei nicht verändert, das Nachtragen bleibt im Dienstplan.
+- **Kasse (Repo Kasse, main `3626f6b`):** Im Dienstplan-Fenster der Kasse gibt es den Knopf „🧑‍🍳 Wer ist da?“, sichtbar für alle, live und in der Schulung.
+  - Gleiche Einordnung wie in der Club-App. Statt „spontan“ heißt es dort „ohne Plan“.
+  - Daten nur von der Kasse: der Dienstplan aus `KCDienstplanKasse` und die Stempel aus `KCTeamPraesenz` (PC-Manager, sonst nur die Stempel dieser Kasse mit Warnhinweis). Kein eigener Netzabruf, funktioniert ohne Internet.
+  - Stempel aus der Club-App sind an der Kasse nicht sichtbar.
+  - Dateien `pos/kc-wer-ist-da.js` und `.css`, Test `tests/kasse-wer-ist-da.test.cjs`. Beide Dateien sind im Stand-Paket.
+  - Auf die Kassen-PCs kommt das Update wegen der Marktsperre bis 14.12.2026 erst nach Freigabe im PC-Manager.
