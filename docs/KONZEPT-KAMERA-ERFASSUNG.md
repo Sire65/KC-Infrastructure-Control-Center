@@ -1,6 +1,6 @@
 # Konzept: Kamera-Erfassung an der Theke
 
-Status: **Konzept / Entscheidungsvorlage** · Stand 2026-12-14 (Rev. 3) · Betrifft: KC Bilderkasse (Erfassung), KICC (Überwachung)
+Status: **Konzept / Entscheidungsvorlage** · Stand 2026-12-14 (Rev. 4) · Betrifft: KC Bilderkasse (Erfassung), KICC (Überwachung)
 
 ## 1. Ausgangslage
 
@@ -12,6 +12,24 @@ Status: **Konzept / Entscheidungsvorlage** · Stand 2026-12-14 (Rev. 3) · Betri
 - Idee: Kamera über der Theke erkennt, was ausgegeben wird, und legt es automatisch in den Warenkorb der Bilderkasse.
 
 Ziel: **Kein Gerät in der Hand, nichts scannen.** Glas/Teller hinstellen → Warenkorb füllt sich → bestätigen.
+
+### 1.1 Erkenntnis aus der Rückmeldung (Rev. 4)
+
+Grund für die Ablehnung des Ring-Scanners: **zu klobig und unhandlich am Finger.** Die Thekenkräfte möchten **lieber auf dem Touchscreen antippen**.
+
+Folgerung für die Priorität:
+1. **Zuerst die Touch-Bedienung der Bilderkasse an der Ausgabe optimieren** (Abschnitt 1.2). Das ist das, was die Nutzer selbst wollen, kostet fast nichts und ist sofort einsetzbar.
+2. Die Kamera-Erfassung (Abschnitte 2–8) ist erst sinnvoll, wenn es darüber hinaus ein konkretes Problem gibt, z. B. zu langsam bei Andrang, vergessene Buchungen oder häufige Falschbuchungen. Bis dahin bleibt sie als Ausbauoption beschrieben.
+
+### 1.2 Touch-Optimierung an der Ausgabe (Empfehlung Stufe 0)
+
+- **Großer Touchscreen direkt an der Ausgabe**, in Griffhöhe, so dass beim Hinstellen getippt werden kann, ohne Weg.
+- **Eine Taste je Artikel inkl. Variante**: „Grünkohl mit Wurst“ und „Grünkohl ohne Wurst“ als eigene große Bildtasten statt Untermenü – ein Tipp pro Artikel.
+- **Feste Anordnung nach Theke**: Getränke links, Essen rechts, Reihenfolge wie die Kessel stehen. Tasten in der Getränkefarbe (Eierpunsch gelb, Glühwein rot, Kinderpunsch mit deutlichem „alkoholfrei“-Kennzeichen).
+- **Mehrfach tippen = Menge** („3× Glühwein“ durch dreimal tippen), sichtbarer Zähler auf der Taste, Minus-Taste daneben.
+- **Bedienbar mit nassen/fettigen Fingern und Handschuhen** (kapazitiver Bildschirm mit Handschuhmodus oder Stifte an der Kette); abwischbare Schutzfolie.
+- **Großer „Fertig“-Knopf**, Warenkorb immer sichtbar.
+- Diese Punkte betreffen die Ausgabe-Ansicht der Bilderkasse und werden dort als eigene Feature-IDs geführt.
 
 ## 2. Einschätzung
 
