@@ -1,136 +1,163 @@
 # Konzept: Kamera-Erfassung an der Theke
 
-Status: **Konzept / Entscheidungsvorlage** · Stand 2026-12-14 · Betrifft: KC Bilderkasse (Erfassung), KICC (Überwachung)
+Status: **Konzept / Entscheidungsvorlage** · Stand 2026-12-14 (Rev. 2) · Betrifft: KC Bilderkasse (Erfassung), KICC (Überwachung)
 
 ## 1. Ausgangslage
 
-Die Erfassung über Finger-Barcode-Reader hat sich nicht bewährt: Die Mitglieder nutzen ihn nicht.
-Idee: Eine Kamera über der Theke erkennt, welche Artikel abgelegt sind, und legt sie automatisch in den Warenkorb der Bilderkasse.
+- Bisher: Ring-/Finger-Barcode-Reader. Die Barcode-Etiketten hingen **am Kessel oder an der Wand**, nicht am Artikel. Der Reader wurde nicht angenommen.
+- Artikel:
+  - **Getränke**: verschiedene Sorten, alle in **gleichen Gläsern**, nur an der **Farbe** unterscheidbar.
+  - **Essen**: z. B. Grünkohl mit / ohne Wurst, Sauerkraut mit / ohne Wurst – auf gleichen Tellern bzw. Schalen.
+  - **An keinem Artikel ist ein Code**, und es soll auch keiner angebracht werden müssen.
+- Idee: Kamera über der Theke erkennt, was ausgegeben wird, und legt es automatisch in den Warenkorb der Bilderkasse.
 
-Ziel: **Kein Gerät mehr in der Hand der Mitglieder.** Artikel hinlegen → Warenkorb füllt sich → bestätigen.
+Ziel: **Kein Gerät in der Hand, nichts scannen.** Glas/Teller hinstellen → Warenkorb füllt sich → bestätigen.
 
-## 2. Ehrliche Einschätzung vorab
+## 2. Einschätzung
 
-Kamera-Erfassung ist machbar, aber die Art der Erkennung entscheidet über Erfolg oder Frust:
+Ohne Codes bleibt nur **Bilderkennung am Aussehen**. Das ist für diese Artikel grundsätzlich machbar – Farbe und Inhalt von oben gesehen sind gut auswertbar –, hat aber klare Grenzen:
 
-| Verfahren | Wie | Zuverlässigkeit | Aufwand |
-|---|---|---|---|
-| **A. Reine Bilderkennung (KI)** | Kamera erkennt den Artikel am Aussehen | Gut bei klar unterschiedlichen Verpackungen. **Schlecht** bei gleichen Dosen/Tüten mit nur anderem Etikett, bei Stapeln, Verdeckung durch Hände, wechselndem Licht | Hoch: eigene Trainingsfotos je Artikel, Nachtraining bei jedem neuen Artikel |
-| **B. Kamera liest Markierung** | Jeder Artikel trägt oben einen großen Code (AprilTag/QR, ca. 3–4 cm). Die Kamera liest **alle Codes im Bild gleichzeitig** | Sehr hoch (> 99 % erreichbar), unabhängig vom Aussehen | Gering: Etikett drucken, einmal einrichten |
-| **C. Kombination B + A** | Code ist führend, Bilderkennung prüft nur auf Plausibilität („Code sagt Artikel X, sieht aber aus wie Y“) | Am höchsten | Mittel, in Stufe 2 |
+| Unterscheidung | Erwartung | Risiko |
+|---|---|---|
+| Grünkohl ↔ Sauerkraut | **Sehr gut** (dunkelgrün ↔ hellgelb) | gering |
+| mit Wurst ↔ ohne Wurst | **Gut**, solange die Wurst **sichtbar obenauf** liegt | Wurst unter Kohl verdeckt, Teller halb verdeckt durch Hand |
+| Getränke mit deutlich anderer Farbe (z. B. rot ↔ gelb ↔ braun) | **Gut** | Licht, Spiegelung, Dampf |
+| Getränke mit **ähnlicher** Farbe (z. B. zwei rote Sorten) | **Unsicher bis unmöglich** | Verwechslung |
+| Mehrere gleiche Gläser nebeneinander zählen | Gut | Gläser berühren/verdecken sich |
 
-**Empfehlung: mit B starten, A nur als spätere Ergänzung.** Für das Mitglied fühlt sich B genauso an wie „die Kamera erkennt es“ – es muss nichts scannen, nur hinlegen.
+**Folgerung:** Die Kamera wird als **Vorschlag mit Bestätigung** gebaut, nie als automatische Buchung. Wo zwei Artikel optisch zu ähnlich sind, braucht es ein kleines **Hilfsmerkmal** (Abschnitt 3.3) – sonst kann keine Kamera sie sicher trennen.
 
-Ergänzend sinnvoll: eine **Waage in der Ablagezone**. Sie prüft, ob das erkannte Gesamtgewicht passt (fehlt ein Artikel, liegt einer doppelt?). Wird lose Ware abgewogen, liefert sie ohnehin den Wert.
+## 3. Lösung
 
-## 3. Ablauf an der Theke
+### 3.1 Ablauf an der Theke
 
-1. Auf der Theke ist eine **markierte Ablagezone** (Matte, ca. 40 × 30 cm). Nur was dort liegt, zählt.
-2. Artikel werden in die Zone gelegt (Etikett nach oben).
-3. Die Kamera erkennt die Artikel; nach ca. 1 s ruhigem Bild erscheinen sie in der Bilderkasse als **Vorschlag** (z. B. gelb markiert).
-4. Wird ein Artikel entfernt, verschwindet er wieder aus dem Vorschlag.
-5. Mitglied oder Thekenpersonal prüft und tippt **„Bestätigen“** → erst jetzt wird gebucht.
-6. Nicht erkannte Gegenstände: Hinweis „1 Gegenstand nicht erkannt – bitte manuell wählen“. Manuelles Antippen in der Bilderkasse bleibt **immer** möglich.
+1. Auf der Theke ist eine **markierte Ausgabezone** (helle, einfarbige Matte, ca. 50 × 35 cm).
+2. Die Thekenkraft stellt Gläser/Teller dort ab, bevor sie übergeben werden.
+3. Nach ca. 1 s ruhigem Bild erscheinen die erkannten Artikel in der Bilderkasse als **Vorschlag** (gelb markiert), mit Anzahl.
+4. Unsichere Erkennung wird angezeigt („Glühwein oder Kinderpunsch?“ → zwei große Tasten zur Auswahl) statt geraten.
+5. **„Bestätigen“** tippen → erst jetzt wird gebucht. Korrektur jederzeit per Antippen der Bilderkasse.
 
-Grundsatz: **Die Kamera schlägt vor, ein Mensch bestätigt.** Es wird nie ohne Bestätigung gebucht.
+Grundsatz: **Die Kamera schlägt vor, ein Mensch bestätigt.** Die Bilderkasse funktioniert ohne Kamera unverändert weiter.
 
-Die Kamera identifiziert **keine Mitglieder**. Die Mitgliedsanmeldung bleibt wie bisher. Gesichtserkennung ist ausdrücklich ausgeschlossen.
+### 3.2 Erkennung
+
+Zwei Schritte, beide lokal:
+
+1. **Finden**: Wo stehen Gläser und Teller in der Zone? (Objekterkennung, trainiert auf „Glas“, „Teller“, „Schale“.)
+2. **Bestimmen**: Was ist drin? Für jedes gefundene Gefäß wird nur die Innenfläche ausgewertet:
+   - Getränke: Farbe der Flüssigkeitsoberfläche (Farbwert unter fester Beleuchtung, gegen Weißabgleich-Referenz auf der Matte).
+   - Essen: kleiner Bildklassifikator „Grünkohl / Grünkohl+Wurst / Sauerkraut / Sauerkraut+Wurst / …“.
+
+Jedes Ergebnis hat eine **Sicherheit**. Unter einer einstellbaren Schwelle → Rückfrage statt Vorschlag.
+
+Training: Pro Artikel ca. 100–200 Fotos **auf der Matte, ohne Personen**, bei der ersten Veranstaltung aufgenommen. Neue Artikel (neue Sorte) brauchen neue Fotos – die Bilderkasse bekommt dafür einen einfachen **Anlernmodus** („Artikel wählen → 30 Fotos aufnehmen“).
+
+### 3.3 Hilfsmerkmale für nicht unterscheidbare Artikel
+
+Nur dort, wo der Test (Stufe 0) zeigt, dass Artikel optisch zu ähnlich sind:
+
+| Problem | Hilfsmerkmal (günstig, nichts am Artikel kleben) |
+|---|---|
+| Zwei Getränke gleicher Farbe | farbiger **Glasmarker-Ring** (Silikon, wiederverwendbar) oder farbiger **Untersetzer** für eine der Sorten |
+| Wurst nicht sicher sichtbar | Arbeitsregel „Wurst obenauf“ **oder** Variante mit Wurst auf Teller mit **farbigem Rand** / anderer Schalenfarbe |
+| Alkoholisch ↔ alkoholfrei gleicher Farbe | zwingend Hilfsmerkmal (Verwechslung hier nicht akzeptabel), z. B. andere Tassen-/Glasform für alkoholfrei |
+
+Das ist die eigentliche Stellschraube: Mit einem einzigen unterscheidbaren Merkmal pro Artikel wird die Erkennung von „unsicher“ zu „zuverlässig“.
 
 ## 4. Architektur
 
 ```
-[Kamera über Theke] --USB/RTSP--> [Lokaler Erkennungsdienst auf Kassen-PC / Mini-PC]
-                                         |  nur Ergebnis: {artikelId, menge, sicherheit}
-                                         v
-                              [KC Bilderkasse: Warenkorb-Vorschlag] --Bestätigen--> Buchung (Supabase)
-                                         |
-                       Heartbeat (technisch) v
-                                      [KICC]
+[Kamera über Ausgabezone] --USB--> [Lokaler Erkennungsdienst auf Kassen-PC / Mini-PC]
+                                        |  nur Ergebnis: {artikelId, menge, sicherheit}
+                                        v
+                             [KC Bilderkasse: Warenkorb-Vorschlag] --Bestätigen--> Buchung
+                                        |
+                      Heartbeat (technisch) v
+                                     [KICC]
 ```
 
-- **Alles läuft lokal** an der Theke. Kein Cloud-Dienst, keine Bilder verlassen den Rechner.
-- Der Erkennungsdienst schickt der Bilderkasse **nur Artikel-IDs**, keine Bilder (lokaler WebSocket).
-- **Adapter-Prinzip** (Entwicklervertrag Regel 4/18): In der Bilderkasse gibt es eine Schnittstelle „Erfassungsquelle“ mit austauschbaren Adaptern:
-  - `touch` (bestehend, manuell)
-  - `barcode-hand` (bestehend, Finger-Reader – bleibt erhalten, Regel 1)
-  - `kamera-marker` (neu, Verfahren B)
-  - `kamera-vision` (später, Verfahren A)
-  - `waage` (optional, Plausibilität)
-  Jeder Adapter meldet seine Fähigkeiten (Capabilities) und welche Artikel er erkennt. Welche Adapter an welcher Theke aktiv sind, wird konfiguriert, nicht hart codiert.
-- **Kein Single Point of Failure** (Regel 12): Fällt Kamera oder Dienst aus, arbeitet die Bilderkasse per Touch normal weiter. Die Kasse zeigt dann „Kamera-Erfassung nicht verfügbar“.
-- **KICC** überwacht den Kamera-Knoten als Gerät: Heartbeat, Bildalter, Bildrate, Erkennungsquote. Kein Signal = **UNKNOWN** (nie OK), veraltete Werte werden markiert (Regel 11). KICC erhält nur technische Zustände, keine Bilder und keine Kassendaten.
+- **Alles läuft lokal**. Kein Cloud-Dienst, keine Bilder verlassen den Rechner. Der Dienst gibt nur Artikel-IDs weiter (lokaler WebSocket).
+- **Adapter-Prinzip** (Entwicklervertrag Regel 4/18): Schnittstelle „Erfassungsquelle“ in der Bilderkasse mit austauschbaren Adaptern:
+  - `touch` (bestehend)
+  - `barcode-ring` (bestehend – bleibt erhalten, Regel 1)
+  - `kamera-vision` (neu)
+  - `waage` (optional, später)
+  Zuordnung „Erkennungsklasse → Artikel“ kommt aus dem Artikelstamm, nicht aus dem Code.
+- **Kein Single Point of Failure** (Regel 12): Fällt Kamera oder Dienst aus, läuft die Kasse per Touch weiter, Hinweis „Kamera-Erfassung nicht verfügbar“.
+- **KICC** überwacht den Kamera-Knoten als Gerät: Heartbeat, Bildalter, Bildrate, Anteil unsicherer Erkennungen. Kein Signal = **UNKNOWN** (nie OK), veraltete Werte markiert (Regel 11). KICC erhält keine Bilder und keine Kassendaten.
 
-## 5. Technik (kostenfrei, Open Source)
+## 5. Technik
 
-Software (Zero-Cost-Check, Regel 6 – keine kostenpflichtigen APIs):
+Software (Zero-Cost-Check, Regel 6):
 
 | Zweck | Kandidat | Lizenz |
 |---|---|---|
-| Kamerabild, Bildverarbeitung | OpenCV | Apache-2.0 |
-| Marker lesen (Verfahren B) | AprilTag 3 (oder OpenCV ArUco) | BSD-2 / Apache-2.0 |
-| QR-Alternative | ZXing-C++ | Apache-2.0 |
-| Bilderkennung (Verfahren A, später) | YOLOX oder RT-DETR, Ausführung mit ONNX Runtime | Apache-2.0 / MIT |
+| Kamerabild, Farbauswertung | OpenCV | Apache-2.0 |
+| Gefäße finden | YOLOX oder RT-DETR, Ausführung mit ONNX Runtime | Apache-2.0 / MIT |
+| Inhalt klassifizieren | kleines MobileNet/EfficientNet-Modell, ONNX Runtime | Apache-2.0 |
+| Training | PyTorch (einmalig auf normalem PC, keine GPU zwingend bei kleinen Modellen) | BSD |
 
-Hinweis: Die verbreitete „Ultralytics YOLO“-Familie steht unter **AGPL-3.0** bzw. kommerzieller Lizenz – vor Einsatz rechtlich prüfen oder Apache-lizenzierte Alternative nehmen.
+Hinweis: „Ultralytics YOLO“ steht unter **AGPL-3.0** bzw. kommerzieller Lizenz – nicht ungeprüft verwenden.
 
-Hardware (einmalig, grobe Richtwerte):
+Hardware (einmalig, Richtwerte):
 
 | Teil | Hinweis | ca. Kosten |
 |---|---|---|
-| Kamera | USB-UVC, 4K (oder min. 1080p bei kleiner Zone), feste Brennweite, **ohne Cloud-Zwang** | 80–150 € |
-| Beleuchtung | LED-Flächenleuchte, blendfrei, direkt neben der Kamera – **wichtigster Faktor für Zuverlässigkeit** | 30–60 € |
-| Halterung | Deckenarm / Galgen, ca. 80–120 cm über der Zone | 20–50 € |
-| Rechner | Vorhandener Kassen-PC reicht für Verfahren B; für A ggf. Mini-PC | 0–300 € |
-| Etiketten | Vorhandener Etikettendrucker, wetter-/abriebfest | laufend gering |
-| Waage (optional) | mit USB/seriell-Schnittstelle | 60–200 € |
+| Kamera | USB-UVC, 1080p–4K, **manuell fixierbarer Weißabgleich und Belichtung** (wichtig für Farberkennung), ohne Cloud-Zwang | 60–150 € |
+| Beleuchtung | blendfreie LED-Fläche, feste Farbtemperatur – **wichtigster Faktor** | 30–60 € |
+| Halterung | Galgen ca. 80–100 cm über der Zone, **seitlich versetzt von Kesseln** (Dampf beschlägt sonst die Linse) | 20–50 € |
+| Matte | hell, matt, einfarbig, mit Farbreferenzfeld | 10–20 € |
+| Rechner | vorhandener Kassen-PC prüfen; sonst Mini-PC | 0–300 € |
+| Hilfsmerkmale | Glasmarker-Ringe / farbige Untersetzer, nur falls nötig | 10–30 € |
 
 ## 6. Datenschutz
 
-Eine Kamera an der Theke erfasst zwangsläufig Hände und ggf. Personen. Deshalb:
-
-- **Bildausschnitt nur Ablagezone** (Kamera senkrecht nach unten, alles außerhalb wird softwareseitig geschwärzt).
-- **Keine Speicherung** von Bildern oder Video im Betrieb. Verarbeitung nur im Arbeitsspeicher, nur Erkennungsergebnis wird weitergegeben.
-- **Keine Gesichtserkennung, keine Personenerkennung.**
-- Hinweisschild an der Theke (Art. 13 DSGVO), Eintrag ins Verarbeitungsverzeichnis, Prüfung ob eine Datenschutz-Folgenabschätzung nötig ist – mit dem Vorstand / Datenschutzbeauftragten klären.
-- Trainingsfotos (nur für Verfahren A) werden gezielt **ohne Personen** aufgenommen (nur Artikel auf leerer Matte).
-- Keine Zugangsdaten oder Schlüssel im Browsercode (Regel 15).
+- Kamera senkrecht nach unten, **Bildausschnitt nur Ausgabezone**, alles außerhalb softwareseitig geschwärzt.
+- **Keine Speicherung** von Bildern/Video im Betrieb, nur das Erkennungsergebnis.
+- **Keine Gesichts- oder Personenerkennung.** Die Kamera identifiziert niemanden.
+- Trainings- und Anlernfotos nur von Artikeln auf leerer Matte, ohne Personen.
+- Hinweisschild (Art. 13 DSGVO), Verarbeitungsverzeichnis, Bedarf einer Datenschutz-Folgenabschätzung mit Vorstand/Datenschutzbeauftragtem klären.
 
 ## 7. Stufenplan
 
-| Stufe | Inhalt | Dauer (grob) | Ergebnis |
+| Stufe | Inhalt | Dauer | Ergebnis |
 |---|---|---|---|
-| **0 – Machbarkeitstest** | Handy/Webcam über die Theke, 10 Artikel mit Testetiketten, Prototyp-Skript | 1–2 Wochen | Erkennungsquote, Lichtprobleme, Etikettgröße bekannt |
-| **1 – Pilot Verfahren B** | Feste Kamera + Licht, Adapter `kamera-marker` in Bilderkasse (Vorschlag + Bestätigen), KICC-Heartbeat | 3–4 Wochen | Eine Theke im Echtbetrieb, Touch als Rückfall |
-| **2 – Ausbau** | Waage-Plausibilität, ggf. Bilderkennung als Gegenprüfung, weitere Theken | nach Pilot | Entscheidung anhand Pilotzahlen |
+| **0 – Fototest** | Handy/Webcam fest über einer Matte, alle Artikel je ~50× fotografieren (auch mehrere nebeneinander, mit Hand im Bild), einfacher Prototyp | 1–2 Wochen | Welche Artikel sicher unterscheidbar sind, wo Hilfsmerkmale nötig sind |
+| **1 – Pilot** | Feste Kamera + Licht + Matte, Adapter `kamera-vision` mit Vorschlag/Rückfrage/Bestätigen, Anlernmodus, KICC-Heartbeat | 4–6 Wochen | Eine Theke im Echtbetrieb, Touch als Rückfall |
+| **2 – Ausbau** | weitere Theken, ggf. Waage | nach Pilot | Entscheidung anhand Pilotzahlen |
 
-Abnahmekriterien Pilot (Vorschlag):
-- ≥ 99 % korrekte Warenkörbe ohne manuelle Korrektur
-- Erfassung ≤ 2 s nach Ablegen
-- Keine Fehlbuchung (dank Bestätigung)
-- Kassenbetrieb bei Kameraausfall ohne Unterbrechung
-- Rückmeldung Mitglieder/Thekenpersonal positiv
+Abnahmekriterien Pilot:
+- ≥ 95 % der Artikel ohne Korrektur richtig vorgeschlagen, Rest per Rückfrage aufgelöst
+- **0 Fehlbuchungen** (Bestätigung)
+- Vorschlag ≤ 2 s nach Abstellen
+- Kasse läuft bei Kameraausfall ohne Unterbrechung weiter
+- Thekenpersonal empfindet es als schneller als Antippen
 
 ## 8. Feature-IDs (Vorschlag)
 
 | ID | Inhalt | Repo |
 |---|---|---|
-| KICC-F-118 | Kamera-Erfassungsknoten als überwachtes Gerät (Heartbeat, Bildalter, Erkennungsquote, UNKNOWN/veraltet) | KICC |
+| KICC-F-118 | Kamera-Erfassungsknoten als überwachtes Gerät | KICC |
 | KASSE-KAM-01 | Erfassungsquellen-Schnittstelle + Adapter-Registry | Bilderkasse |
-| KASSE-KAM-02 | Adapter `kamera-marker` mit Warenkorb-Vorschlag und Bestätigen | Bilderkasse |
-| KASSE-KAM-03 | Etikettendruck mit Artikelcode aus Artikelstamm | Bilderkasse |
-| KASSE-KAM-04 | Adapter `waage` (Plausibilität) | Bilderkasse |
+| KASSE-KAM-02 | Adapter `kamera-vision` mit Vorschlag, Rückfrage, Bestätigen | Bilderkasse |
+| KASSE-KAM-03 | Anlernmodus (Fotos je Artikel, Zuordnung Klasse → Artikel) | Bilderkasse |
+| KASSE-KAM-04 | Adapter `waage` (optional) | Bilderkasse |
 
-Jede ID erhält bei Umsetzung Tests und Definition-of-Done (Regel 7). Die Präfixe der Bilderkasse sind Platzhalter, bis dort das Schema feststeht.
+Bilderkassen-Präfixe sind Platzhalter. Jede ID erhält bei Umsetzung Tests und Definition-of-Done (Regel 7).
 
-## 9. Günstige Alternative zum Vergleich
+## 9. Alternativen zum Vergleich
 
-Falls die Mitglieder vor allem das **Halten eines Geräts** gestört hat: Ein fest montierter **Präsentationsscanner** (wie an Selbstbedienungskassen, ca. 80–150 €) liest die vorhandenen Barcodes, wenn der Artikel kurz darunter gehalten wird. Kein Gerät in der Hand, keine Software-Neuentwicklung, sofort einsetzbar. Lohnt sich als Vergleich in Stufe 0.
+| Alternative | Pro | Contra |
+|---|---|---|
+| **Große Bildtasten in der Bilderkasse** (vorhanden), ggf. auf großem Touchscreen direkt an der Ausgabe | keine neue Technik, sofort | Thekenkraft muss tippen (hat ggf. Hände voll) |
+| **Fußtaster / Tastenleiste** pro Kessel (USB-Tastatur-Emulation) | Hände frei, sehr robust, billig (< 50 €) | ein Taster je Artikel, Einbau am Kessel |
+| **Spracheingabe lokal** („zwei Glühwein, einmal Grünkohl mit Wurst“), z. B. Vosk/Whisper | Hände frei | laute Umgebung, Fehlerquote |
+| **Kamera am Kessel statt an der Theke** (erkennt, an welchem Kessel ausgeschenkt wird) | Getränkefarbe egal, Kessel = Artikel | eine Kamera/Zone je Kessel, mit/ohne Wurst nicht erkennbar |
 
 ## 10. Offene Fragen
 
-1. Warum genau wurde der Finger-Reader abgelehnt? (Hygiene, Umständlichkeit, Technik-Scheu, Geschwindigkeit?)
-2. Wie viele verschiedene Artikel gibt es, und sehen sich Verpackungen ähnlich (gleiche Dosen/Tüten)? → Entscheidet, ob Verfahren A überhaupt infrage kommt.
-3. Sind die Artikel vorverpackt mit festem Inhalt, oder wird an der Theke abgewogen?
-4. Wer legt die Artikel hin – Mitglied oder Thekenpersonal?
-5. Wie viele Theken/Kassenplätze sollen ausgestattet werden?
-6. Läuft die Bilderkasse an der Theke auf einem PC (USB-Kamera möglich) oder auf einem Tablet?
+1. Welche Getränke genau, und welche haben ähnliche Farben? (Insbesondere alkoholisch ↔ alkoholfrei.)
+2. Wer bedient – Mitglieder als Thekenkräfte? Was genau hat am Ring-Scanner gestört (Hygiene, Tempo, Ring tragen, Weg zur Wand)?
+3. Werden Glas/Teller vor der Übergabe ohnehin auf der Theke abgestellt, oder direkt über die Theke gereicht?
+4. Wie viele Ausgabestellen/Theken? Drinnen oder draußen (Licht)?
+5. Läuft die Bilderkasse dort auf PC oder Tablet?
