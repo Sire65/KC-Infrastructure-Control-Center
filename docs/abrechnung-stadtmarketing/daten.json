@@ -1,0 +1,40 @@
+{
+  "_hinweis": "Positionen aus dem Kundenkonto ACC-STADTMARKETING der Kassen KASSE-01/KASSE-02 eintragen (Datum, Uhrzeit, Artikel-ID, Menge). Preise kommen aus 'artikel' (Kassen-Stammdaten, Stand 13.12.2026).",
+  "belegnummer": "WM2026-STM-01",
+  "belegdatum": "2026-12-14",
+  "veranstaltung": "Weihnachtsmarkt Werne 2026 (4.–13. Dezember 2026)",
+  "konto": "ACC-STADTMARKETING",
+  "zahlungsziel_tage": 14,
+  "absender": {
+    "name": "Köcheclub Werne",
+    "zeilen": ["ADRESSE KÖCHECLUB EINTRAGEN", "59368 Werne"],
+    "kassenwart": "Kassenwart",
+    "bank": "IBAN EINTRAGEN"
+  },
+  "empfaenger": {
+    "name": "Werne Marketing GmbH",
+    "zusatz": "Stadtmarketing Werne",
+    "zeilen": ["ADRESSE PRÜFEN", "59368 Werne"]
+  },
+  "artikel": {
+    "grot": ["Glühwein rot", 3.5],
+    "gweiss": ["Glühwein weiß", 3.5],
+    "hh-grot": ["Happy Hour Glühwein rot", 4.95],
+    "hh-gweiss": ["Happy Hour Glühwein weiß", 4.95],
+    "eier": ["Eierlikörpunsch", 4.5],
+    "roterfeger": ["Roter Feger", 2.5],
+    "apfel": ["Apfelpunsch", 2.5],
+    "feuer": ["Feuerzangenbowle", 5.0],
+    "schussrum": ["Schuss Rum", 1.0],
+    "schussamaretto": ["Schuss Amaretto", 1.0],
+    "sauerkraut": ["Sauerkrauteintopf", 5.5],
+    "sauerkrautmett": ["Sauerkrauteintopf + Mettwurst", 7.0],
+    "gruenkohl": ["Grünkohl", 5.5],
+    "gruenkohlmett": ["Grünkohl + Mettwurst", 7.0],
+    "mettwurst": ["Mettwurst", 1.5],
+    "hering": ["Kartoffel mit Hering", 4.5],
+    "knirpsecreme": ["Kartoffel mit Kartoffelcreme", 3.5],
+    "wertmarke": ["Wertmarke", 5.0]
+  },
+  "positionen": []
+}
