@@ -1,6 +1,6 @@
 # Konzept: Kamera-Erfassung an der Theke
 
-Status: **Konzept / Entscheidungsvorlage** · Stand 2026-12-14 (Rev. 2) · Betrifft: KC Bilderkasse (Erfassung), KICC (Überwachung)
+Status: **Konzept / Entscheidungsvorlage** · Stand 2026-12-14 (Rev. 3) · Betrifft: KC Bilderkasse (Erfassung), KICC (Überwachung)
 
 ## 1. Ausgangslage
 
@@ -63,6 +63,29 @@ Nur dort, wo der Test (Stufe 0) zeigt, dass Artikel optisch zu ähnlich sind:
 | Alkoholisch ↔ alkoholfrei gleicher Farbe | zwingend Hilfsmerkmal (Verwechslung hier nicht akzeptabel), z. B. andere Tassen-/Glasform für alkoholfrei |
 
 Das ist die eigentliche Stellschraube: Mit einem einzigen unterscheidbaren Merkmal pro Artikel wird die Erkennung von „unsicher“ zu „zuverlässig“.
+
+### 3.4 Getränkesortiment (Stand 2026-12-14)
+
+| Getränk | Aussehen von oben | Erkennung | Maßnahme |
+|---|---|---|---|
+| Eierpunsch | gelb, deckend/cremig | gut | keine |
+| Glühwein rot | dunkelrot, klar | **nicht trennbar von Kinderpunsch** | Kinderpunsch bekommt Merkmal |
+| Kinderpunsch (alkoholfrei) | rot, klar | **nicht trennbar von Glühwein rot** | **eigenes Gefäß** (s. u.) |
+| Glühwein weiß | hellgelb/golden, **klar** | im Fototest prüfen | ggf. Muster-Matte (s. u.) |
+| Apfelpunsch naturtrüb | hellgelb/bernstein, **trüb** | im Fototest prüfen | ggf. Muster-Matte (s. u.) |
+
+**Merkmal für Kinderpunsch – Empfehlung: eigene Tasse statt Glas**, farbig (z. B. grün oder blau) und mit Henkel.
+- Von oben eindeutig: andere Randfarbe, andere Form, Henkel sichtbar.
+- Kein zusätzlicher Handgriff und nichts, das verloren geht (anders als Glasmarker-Ringe oder Untersetzer).
+- Spülmaschinenfest, Kosten ca. 2–4 € je Tasse.
+- Nutzen über die Kasse hinaus: Auch das Thekenpersonal und Eltern sehen sofort, welches Getränk **alkoholfrei** ist – das senkt das Risiko, dass ein Kind versehentlich Glühwein bekommt (Jugendschutz).
+- Warum das alkoholfreie Getränk markieren und nicht den Glühwein: Es ist das schutzbedürftige Getränk, und es wird in kleinerer Menge ausgegeben (weniger Tassen nötig).
+
+Erkennungsregel: Tasse mit Merkmal + rot → Kinderpunsch. Glas + rot → Glühwein rot. Rotes Getränk in falschem Gefäß oder unklar → Rückfrage in der Kasse.
+
+Rückfall, falls keine eigenen Tassen gewünscht: farbiger Silikon-Glasmarker **oben am Rand** (von oben sichtbar) für Kinderpunsch.
+
+**Glühwein weiß ↔ Apfelpunsch:** Farbton ähnlich, Unterschied ist klar ↔ trüb. Idee für den Fototest: Matte unter der Zone mit **feinem Raster/Muster**. Durch klaren Glühwein scheint das Muster durch, durch naturtrüben Apfelpunsch nicht. Reicht das nicht, bekommt auch eines dieser beiden ein Gefäßmerkmal.
 
 ## 4. Architektur
 
@@ -156,7 +179,7 @@ Bilderkassen-Präfixe sind Platzhalter. Jede ID erhält bei Umsetzung Tests und 
 
 ## 10. Offene Fragen
 
-1. Welche Getränke genau, und welche haben ähnliche Farben? (Insbesondere alkoholisch ↔ alkoholfrei.)
+1. ~~Welche Getränke, welche ähnlich?~~ Geklärt, siehe 3.4. Offen: Tasse oder Glasmarker für Kinderpunsch?
 2. Wer bedient – Mitglieder als Thekenkräfte? Was genau hat am Ring-Scanner gestört (Hygiene, Tempo, Ring tragen, Weg zur Wand)?
 3. Werden Glas/Teller vor der Übergabe ohnehin auf der Theke abgestellt, oder direkt über die Theke gereicht?
 4. Wie viele Ausgabestellen/Theken? Drinnen oder draußen (Licht)?
