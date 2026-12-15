@@ -65,14 +65,18 @@ logo = base64.b64encode((HIER / "logo-kochmuetze-weiss.webp").read_bytes()).deco
 
 
 def tabelle_einzeln():
-    out, letzter = [], None
-    for i, (d, t, name, m, pr, b) in enumerate(zeilen):
-        tag = dat(d) if d != letzter else ""
-        letzter = d
-        out.append(f"<tr><td>{tag}</td><td>{esc(t)}</td><td>{esc(name)}</td>"
-                   f"<td class=r>{m}</td><td class=r>{eur(pr) if pr is not None else '–'}</td><td class=r>{eur(b)}</td></tr>")
-        if i + 1 == len(zeilen) or zeilen[i + 1][0] != d:
-            out.append(f"<tr class=tagsumme><td colspan=5>Summe {dat(d)}</td><td class=r>{eur(proTag[d])}</td></tr>")
+    """Einfache Liste: Datum | Menge × Artikel | Betrag – gleiche Artikel eines Tages zusammengefasst."""
+    tage = defaultdict(dict)
+    for d, t, name, m, pr, b in zeilen:
+        z = tage[d].setdefault((name, pr), [0, 0.0])
+        z[0] += m if isinstance(m, (int, float)) else 0
+        z[1] += b
+    out = []
+    for d in sorted(tage):
+        for i, ((name, pr), (m, b)) in enumerate(tage[d].items()):
+            text = f"{m} × {name}" if m else name
+            out.append(f"<tr><td>{dat(d) if i == 0 else ''}</td><td>{esc(text)}</td><td class=r>{eur(b)}</td></tr>")
+        out.append(f"<tr class=tagsumme><td colspan=2>Summe {dat(d)}</td><td class=r>{eur(proTag[d])}</td></tr>")
     return "".join(out)
 
 
@@ -121,32 +125,32 @@ def seite(cd):
            f'<header class=kopf-n><div class=club>{esc(a["name"])}</div></header>'
     muster = '<div class=wasser>MUSTER</div><p class=musterhinweis>Entwurf – Positionen sind Beispiele. Echte Buchungen aus dem Kassenkonto ACC-STADTMARKETING fehlen noch.</p>' if MUSTER else ""
     return f"""<!DOCTYPE html><html lang=de><head><meta charset=utf-8><title>Verzehraufstellung Stadtmarketing Werne</title><style>
-@page {{ size: A4; margin: 15mm 0 15mm }} @page :first {{ margin: 0 0 15mm }}
+@page {{ size: A4; margin: 15mm 0 15mm }} @page :first {{ margin: 0 0 6mm }}
 * {{ box-sizing: border-box }}
 body {{ margin: 0; font: 10pt/1.45 "DejaVu Sans", Arial, sans-serif; color: #1f1b18 }}
 .blatt {{ padding: {"0" if cd else "18mm"} 0 0 }}
-.kopf {{ background: #7a1f2b; color: #fff; display: flex; align-items: center; gap: 6mm; padding: 7mm 20mm; border-bottom: 2.5mm solid #ecdfcb }}
-.kopf img {{ height: 18mm }}
+.kopf {{ background: #7a1f2b; color: #fff; display: flex; align-items: center; gap: 6mm; padding: 5mm 20mm; border-bottom: 2mm solid #ecdfcb }}
+.kopf img {{ height: 15mm }}
 .kopf .club {{ font-size: 20pt; font-weight: 700; letter-spacing: .5px }}
 .since {{ font-size: 9pt; color: #f6efe4 }}
 .kopf-n {{ padding: 0 20mm 3mm; border-bottom: .3mm solid #000; margin: 0 0 0 }}
 .kopf-n .club {{ font-size: 16pt; font-weight: 700 }}
-.inhalt {{ padding: 8mm 20mm 0 }}
+.inhalt {{ padding: 5mm 20mm 0 }}
 .absz {{ font-size: 7.5pt; color: #77736c; border-bottom: .2mm solid #ccc; display: inline-block; margin-bottom: 2mm }}
-.adr {{ display: flex; justify-content: space-between; margin-top: 6mm }}
+.adr {{ display: flex; justify-content: space-between; margin-top: 3mm }}
 .meta {{ align-self: flex-start }} .meta td {{ padding: 0 0 0 4mm; font-size: 9pt }} .meta td:first-child {{ color: #77736c }}
-h1 {{ font-size: 14pt; margin: 9mm 0 2mm; color: {"#7a1f2b" if cd else "#000"} }}
+h1 {{ font-size: 14pt; margin: 6mm 0 2mm; color: {"#7a1f2b" if cd else "#000"} }}
 h2 {{ font-size: 11pt; margin: 8mm 0 2mm; color: {"#7a1f2b" if cd else "#000"} }}
 table.pos {{ width: 100%; border-collapse: collapse; font-size: 9pt }}
 .pos th {{ text-align: left; padding: 1.6mm 2mm; background: {"#7a1f2b" if cd else "#fff"}; color: {"#fff" if cd else "#000"}; border-bottom: .4mm solid #000 }}
-.pos td {{ padding: 1.1mm 2mm; border-bottom: .2mm solid {"#e2dccf" if cd else "#ddd"} }}
+.pos td {{ padding: 0.6mm 2mm; border-bottom: .2mm solid {"#e2dccf" if cd else "#ddd"} }}
 .pos tr:nth-child(even) td {{ background: {"#f6efe4" if cd else "#fff"} }}
 .pos .r {{ text-align: right; white-space: nowrap }}
 .pos td:nth-child(-n+2) {{ white-space: nowrap }}
 .tagsumme td {{ font-style: italic; color: #52514e; text-align: right; background: #fff !important }}
 .gesamt td {{ font-weight: 700; font-size: 11pt; border-top: .5mm solid #000; border-bottom: none; background: {"#ecdfcb" if cd else "#fff"} !important }}
-.bitte {{ margin-top: 8mm }}
-.fuss {{ margin-top: 6mm; padding: 4mm 20mm; page-break-inside: avoid; font-size: 7.5pt; color: {"#f6efe4" if cd else "#555"}; background: {"#7a1f2b" if cd else "#fff"}; border-top: {"none" if cd else ".2mm solid #000"}; display: flex; justify-content: space-between }}
+.bitte {{ margin-top: 4mm }}
+.fuss {{ margin-top: 3mm; padding: 4mm 20mm; page-break-inside: avoid; font-size: 7.5pt; color: {"#f6efe4" if cd else "#555"}; background: {"#7a1f2b" if cd else "#fff"}; border-top: {"none" if cd else ".2mm solid #000"}; display: flex; justify-content: space-between }}
 .wasser {{ position: absolute; top: 120mm; left: 0; right: 0; text-align: center; font-size: 110pt; font-weight: 800; color: rgba(200,0,0,.12); transform: rotate(-30deg); pointer-events: none }}
 .musterhinweis {{ border: .4mm solid #c00; color: #c00; padding: 2mm 3mm; font-weight: 700 }}
 tr {{ page-break-inside: avoid }}
@@ -159,22 +163,19 @@ tr {{ page-break-inside: avoid }}
 <b>{esc(e["name"])}</b><br>{"<br>".join(esc(z) for z in e["zeilen"])}
 </div><table class=meta>
 <tr><td>Datum</td><td>{belegdatum.strftime("%d.%m.%Y")}</td></tr>
-<tr><td>Kundenkonto</td><td>{esc(D["konto"])}</td></tr>
 </table></div>
 
 <h1>Verzehraufstellung vom {von} bis {bis}</h1>
 <p>{esc(D["veranstaltung"])} – Stand des {esc(a["name"])}. Die folgenden Speisen und Getränke wurden über das Kundenkonto
 <b>{esc(e["name"])}</b> ohne Barzahlung ausgegeben.</p>
 
-<h2>Einzelaufstellung nach Tag</h2>
-<table class=pos><thead><tr><th>Tag</th><th>Uhrzeit</th><th>{'Artikel' if proArtikel else 'Bon'}</th><th class=r>Menge</th><th class=r>Einzelpreis</th><th class=r>Betrag</th></tr></thead>
+<table class=pos><thead><tr><th>Datum</th><th>Artikel</th><th class=r>Betrag</th></tr></thead>
 <tbody>{tabelle_einzeln()}
-<tr class=gesamt><td colspan=5>Gesamtbetrag</td><td class=r>{eur(summe)}</td></tr></tbody></table>
-
-{abschnitt_zusammenfassung()}
+<tr class=gesamt><td colspan=2>Gesamtbetrag</td><td class=r>{eur(summe)}</td></tr></tbody></table>
+{pfand_hinweis()}
 
 <p class=bitte>Offener Betrag: <b>{eur(summe)}</b>. Wir bitten um Ausgleich an unseren Kassenwart.<br><br>
-Vielen Dank für die gute Zusammenarbeit auf dem Weihnachtsmarkt!<br><br>
+Vielen Dank für die gute Zusammenarbeit auf dem Weihnachtsmarkt!<br>
 ______________________________<br>{esc(a["kassenwart"])}, {esc(a["name"])}</p>
 </div>
 <footer class=fuss><span>{esc(a["name"])} · {" · ".join(esc(z) for z in a["zeilen"])}</span><span>{esc(D["veranstaltung"])}</span></footer>
