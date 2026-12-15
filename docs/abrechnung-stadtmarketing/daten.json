@@ -1,40 +1,250 @@
 {
-  "_hinweis": "Positionen aus dem Kundenkonto ACC-STADTMARKETING der Kassen KASSE-01/KASSE-02 eintragen (Datum, Uhrzeit, Artikel-ID, Menge). Preise kommen aus 'artikel' (Kassen-Stammdaten, Stand 13.12.2026).",
+  "_hinweis": "Positionen auf Bon-Ebene aus kc_stand_ereignis (method account-charge), Summe gegen Tagesabschluesse (accountBreakdown) geprueft: 271,00 EUR. Artikel je Bon nur lokal auf dem Mini-PC; Positionen mit 'artikel'+'menge' ersetzen sobald vorhanden.",
   "belegnummer": "WM2026-STM-01",
-  "belegdatum": "2026-12-14",
+  "belegdatum": "2026-12-15",
   "veranstaltung": "Weihnachtsmarkt Werne 2026 (4.–13. Dezember 2026)",
   "konto": "ACC-STADTMARKETING",
   "zahlungsziel_tage": 14,
   "absender": {
     "name": "Köcheclub Werne",
-    "zeilen": ["ADRESSE KÖCHECLUB EINTRAGEN", "59368 Werne"],
+    "zeilen": [
+      "ADRESSE KÖCHECLUB EINTRAGEN",
+      "59368 Werne"
+    ],
     "kassenwart": "Kassenwart",
     "bank": "IBAN EINTRAGEN"
   },
   "empfaenger": {
     "name": "Werne Marketing GmbH",
     "zusatz": "Stadtmarketing Werne",
-    "zeilen": ["ADRESSE PRÜFEN", "59368 Werne"]
+    "zeilen": [
+      "ADRESSE PRÜFEN",
+      "59368 Werne"
+    ]
   },
   "artikel": {
-    "grot": ["Glühwein rot", 3.5],
-    "gweiss": ["Glühwein weiß", 3.5],
-    "hh-grot": ["Happy Hour Glühwein rot", 4.95],
-    "hh-gweiss": ["Happy Hour Glühwein weiß", 4.95],
-    "eier": ["Eierlikörpunsch", 4.5],
-    "roterfeger": ["Roter Feger", 2.5],
-    "apfel": ["Apfelpunsch", 2.5],
-    "feuer": ["Feuerzangenbowle", 5.0],
-    "schussrum": ["Schuss Rum", 1.0],
-    "schussamaretto": ["Schuss Amaretto", 1.0],
-    "sauerkraut": ["Sauerkrauteintopf", 5.5],
-    "sauerkrautmett": ["Sauerkrauteintopf + Mettwurst", 7.0],
-    "gruenkohl": ["Grünkohl", 5.5],
-    "gruenkohlmett": ["Grünkohl + Mettwurst", 7.0],
-    "mettwurst": ["Mettwurst", 1.5],
-    "hering": ["Kartoffel mit Hering", 4.5],
-    "knirpsecreme": ["Kartoffel mit Kartoffelcreme", 3.5],
-    "wertmarke": ["Wertmarke", 5.0]
+    "grot": [
+      "Glühwein rot",
+      3.5
+    ],
+    "gweiss": [
+      "Glühwein weiß",
+      3.5
+    ],
+    "hh-grot": [
+      "Happy Hour Glühwein rot",
+      4.95
+    ],
+    "hh-gweiss": [
+      "Happy Hour Glühwein weiß",
+      4.95
+    ],
+    "eier": [
+      "Eierlikörpunsch",
+      4.5
+    ],
+    "roterfeger": [
+      "Roter Feger",
+      2.5
+    ],
+    "apfel": [
+      "Apfelpunsch",
+      2.5
+    ],
+    "feuer": [
+      "Feuerzangenbowle",
+      5.0
+    ],
+    "schussrum": [
+      "Schuss Rum",
+      1.0
+    ],
+    "schussamaretto": [
+      "Schuss Amaretto",
+      1.0
+    ],
+    "sauerkraut": [
+      "Sauerkrauteintopf",
+      5.5
+    ],
+    "sauerkrautmett": [
+      "Sauerkrauteintopf + Mettwurst",
+      7.0
+    ],
+    "gruenkohl": [
+      "Grünkohl",
+      5.5
+    ],
+    "gruenkohlmett": [
+      "Grünkohl + Mettwurst",
+      7.0
+    ],
+    "mettwurst": [
+      "Mettwurst",
+      1.5
+    ],
+    "hering": [
+      "Kartoffel mit Hering",
+      4.5
+    ],
+    "knirpsecreme": [
+      "Kartoffel mit Kartoffelcreme",
+      3.5
+    ],
+    "wertmarke": [
+      "Wertmarke",
+      5.0
+    ]
   },
-  "positionen": []
+  "positionen": [
+    {
+      "datum": "2026-12-04",
+      "uhrzeit": "17:30",
+      "kasse": "KASSE-02",
+      "bon": "000227",
+      "zeilen": 1,
+      "betrag": 16.5
+    },
+    {
+      "datum": "2026-12-04",
+      "uhrzeit": "17:50",
+      "kasse": "KASSE-02",
+      "bon": "000246",
+      "zeilen": 1,
+      "betrag": 11
+    },
+    {
+      "datum": "2026-12-06",
+      "uhrzeit": "12:46",
+      "kasse": "KASSE-01",
+      "bon": "000522",
+      "zeilen": 1,
+      "betrag": 7
+    },
+    {
+      "datum": "2026-12-08",
+      "uhrzeit": "18:06",
+      "kasse": "KASSE-01",
+      "bon": "001015",
+      "zeilen": 1,
+      "betrag": 14
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:07",
+      "kasse": "KASSE-01",
+      "bon": "001186",
+      "zeilen": 3,
+      "betrag": 43
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:10",
+      "kasse": "KASSE-01",
+      "bon": "001187",
+      "zeilen": 2,
+      "betrag": 31.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:17",
+      "kasse": "KASSE-01",
+      "bon": "001188",
+      "zeilen": 3,
+      "betrag": 94.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:19",
+      "kasse": "KASSE-01",
+      "bon": "001189",
+      "zeilen": 2,
+      "betrag": 35
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:22",
+      "kasse": "KASSE-01",
+      "bon": "001190",
+      "zeilen": 1,
+      "betrag": 7
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:28",
+      "kasse": "KASSE-01",
+      "bon": "001191",
+      "zeilen": 1,
+      "betrag": 5.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:29",
+      "kasse": "KASSE-01",
+      "bon": "001192",
+      "zeilen": 1,
+      "betrag": 4.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:30",
+      "kasse": "KASSE-01",
+      "bon": "001193",
+      "zeilen": 1,
+      "betrag": 4.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:50",
+      "kasse": "KASSE-01",
+      "bon": "001197",
+      "zeilen": 1,
+      "betrag": -22,
+      "hinweis": "Bon 001197 (KASSE-01) · Rückbuchung auf das Konto"
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "16:51",
+      "kasse": "KASSE-01",
+      "bon": "001210",
+      "zeilen": 1,
+      "betrag": 13.5
+    },
+    {
+      "datum": "2026-12-12",
+      "uhrzeit": "18:42",
+      "kasse": "KASSE-01",
+      "bon": "001770",
+      "zeilen": 1,
+      "betrag": 5.5
+    }
+  ],
+  "abgleich_abschluesse": [
+    {
+      "datum": "2026-12-04",
+      "kasse": "KASSE-02",
+      "betrag": 27.5
+    },
+    {
+      "datum": "2026-12-06",
+      "kasse": "KASSE-01",
+      "betrag": 7
+    },
+    {
+      "datum": "2026-12-08",
+      "kasse": "KASSE-01",
+      "betrag": 14
+    },
+    {
+      "datum": "2026-12-10",
+      "kasse": "KASSE-01",
+      "betrag": 217
+    },
+    {
+      "datum": "2026-12-12",
+      "kasse": "KASSE-01",
+      "betrag": 5.5
+    }
+  ],
+  "hinweis_artikel": "Quelle: Buchungen mit Zahlart „auf Konto“ der Kassen am Stand (Bon-Nummer, Uhrzeit, Betrag) und Tagesabschlüsse mit Kontoumsatz „Stadtmarketing Werne“. Die Artikel je Bon liegen in der Kasse vor und können auf Wunsch nachgereicht werden."
 }

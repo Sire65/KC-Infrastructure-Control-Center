@@ -38,6 +38,13 @@ zeilen, summe = [], 0.0
 proArtikel = defaultdict(lambda: [0, 0.0])
 proTag = defaultdict(float)
 for p in sorted(POS, key=lambda p: (p["datum"], p.get("uhrzeit", ""))):
+    if "bon" in p:  # Bon-Ebene: Betrag laut Kasse, Artikel noch nicht ausgelesen
+        betrag = round(p["betrag"], 2)
+        summe += betrag
+        name = p.get("hinweis") or f"Bon {p['bon']} ({p['kasse']}) · {p['zeilen']} Artikelzeile{'n' if p['zeilen'] != 1 else ''}"
+        zeilen.append((p["datum"], p.get("uhrzeit", ""), name, "–", None, betrag))
+        proTag[p["datum"]] += betrag
+        continue
     if p["artikel"] not in ART:
         raise SystemExit(f"Unbekannter Artikel: {p['artikel']}")
     name, preis = ART[p["artikel"]]
@@ -61,7 +68,7 @@ def tabelle_einzeln():
         tag = dat(d) if d != letzter else ""
         letzter = d
         out.append(f"<tr><td>{tag}</td><td>{esc(t)}</td><td>{esc(name)}</td>"
-                   f"<td class=r>{m}</td><td class=r>{eur(pr)}</td><td class=r>{eur(b)}</td></tr>")
+                   f"<td class=r>{m}</td><td class=r>{eur(pr) if pr is not None else '–'}</td><td class=r>{eur(b)}</td></tr>")
         if i + 1 == len(zeilen) or zeilen[i + 1][0] != d:
             out.append(f"<tr class=tagsumme><td colspan=5>Summe {dat(d)}</td><td class=r>{eur(proTag[d])}</td></tr>")
     return "".join(out)
@@ -70,6 +77,21 @@ def tabelle_einzeln():
 def tabelle_artikel():
     return "".join(f"<tr><td>{esc(n)}</td><td class=r>{m}</td><td class=r>{eur(p)}</td><td class=r>{eur(b)}</td></tr>"
                    for (n, p), (m, b) in sorted(proArtikel.items(), key=lambda x: -x[1][1]))
+
+
+def abschnitt_zusammenfassung():
+    if proArtikel:
+        return f"""<h2>Zusammenfassung nach Artikel</h2>
+<table class=pos><thead><tr><th>Artikel</th><th class=r>Menge</th><th class=r>Einzelpreis</th><th class=r>Betrag</th></tr></thead>
+<tbody>{tabelle_artikel()}<tr class=gesamt><td colspan=3>Gesamtbetrag</td><td class=r>{eur(summe)}</td></tr></tbody></table>"""
+    ab = D.get("abgleich_abschluesse") or []
+    if not ab:
+        return ""
+    z = "".join(f"<tr><td>{dat(x['datum'])}</td><td>{esc(x['kasse'])}</td><td class=r>{eur(x['betrag'])}</td></tr>" for x in ab)
+    return f"""<h2>Abgleich mit den Kassenabschlüssen</h2>
+<table class=pos><thead><tr><th>Tag</th><th>Kasse</th><th class=r>Kontoumsatz laut Tagesabschluss</th></tr></thead>
+<tbody>{z}<tr class=gesamt><td colspan=2>Summe Abschlüsse</td><td class=r>{eur(sum(x['betrag'] for x in ab))}</td></tr></tbody></table>
+<p style="font-size:8.5pt;color:#52514e">{esc(D.get("hinweis_artikel", ""))}</p>"""
 
 
 def seite(cd):
@@ -126,13 +148,11 @@ tr {{ page-break-inside: avoid }}
 <b>{esc(e["zusatz"])}</b> ohne Barzahlung ausgegeben.</p>
 
 <h2>Einzelaufstellung nach Tag</h2>
-<table class=pos><thead><tr><th>Tag</th><th>Uhrzeit</th><th>Artikel</th><th class=r>Menge</th><th class=r>Einzelpreis</th><th class=r>Betrag</th></tr></thead>
+<table class=pos><thead><tr><th>Tag</th><th>Uhrzeit</th><th>{'Artikel' if proArtikel else 'Bon'}</th><th class=r>Menge</th><th class=r>Einzelpreis</th><th class=r>Betrag</th></tr></thead>
 <tbody>{tabelle_einzeln()}
 <tr class=gesamt><td colspan=5>Gesamtbetrag</td><td class=r>{eur(summe)}</td></tr></tbody></table>
 
-<h2>Zusammenfassung nach Artikel</h2>
-<table class=pos><thead><tr><th>Artikel</th><th class=r>Menge</th><th class=r>Einzelpreis</th><th class=r>Betrag</th></tr></thead>
-<tbody>{tabelle_artikel()}<tr class=gesamt><td colspan=3>Gesamtbetrag</td><td class=r>{eur(summe)}</td></tr></tbody></table>
+{abschnitt_zusammenfassung()}
 
 <p class=bitte>Wir bitten um Ausgleich von <b>{eur(summe)}</b> bis zum {faellig.strftime("%d.%m.%Y")} – bar an unseren Kassenwart
 oder per Überweisung ({esc(a["bank"])}, Verwendungszweck „{esc(D["belegnummer"])}“).<br><br>
