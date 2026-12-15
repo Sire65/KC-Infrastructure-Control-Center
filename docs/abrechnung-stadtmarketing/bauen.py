@@ -59,7 +59,8 @@ for p in sorted(POS, key=lambda p: (p["datum"], p.get("uhrzeit", ""))):
 summe = round(summe, 2)
 
 belegdatum = datetime.date.fromisoformat(D["belegdatum"])
-faellig = belegdatum + datetime.timedelta(days=D["zahlungsziel_tage"])
+von = datetime.date.fromisoformat(min(p["datum"] for p in POS)).strftime("%d.%m.%Y")
+bis = datetime.date.fromisoformat(max(p["datum"] for p in POS)).strftime("%d.%m.%Y")
 logo = base64.b64encode((HIER / "logo-kochmuetze-weiss.webp").read_bytes()).decode()
 
 
@@ -119,7 +120,7 @@ def seite(cd):
             f'<div class=since>since 1991 · Gemeinsam kochen, gemeinsam helfen</div></div></header>') if cd else \
            f'<header class=kopf-n><div class=club>{esc(a["name"])}</div></header>'
     muster = '<div class=wasser>MUSTER</div><p class=musterhinweis>Entwurf – Positionen sind Beispiele. Echte Buchungen aus dem Kassenkonto ACC-STADTMARKETING fehlen noch.</p>' if MUSTER else ""
-    return f"""<!DOCTYPE html><html lang=de><head><meta charset=utf-8><title>Verzehr Stadtmarketing</title><style>
+    return f"""<!DOCTYPE html><html lang=de><head><meta charset=utf-8><title>Verzehraufstellung Stadtmarketing Werne</title><style>
 @page {{ size: A4; margin: 15mm 0 15mm }} @page :first {{ margin: 0 0 15mm }}
 * {{ box-sizing: border-box }}
 body {{ margin: 0; font: 10pt/1.45 "DejaVu Sans", Arial, sans-serif; color: #1f1b18 }}
@@ -133,7 +134,7 @@ body {{ margin: 0; font: 10pt/1.45 "DejaVu Sans", Arial, sans-serif; color: #1f1
 .inhalt {{ padding: 8mm 20mm 0 }}
 .absz {{ font-size: 7.5pt; color: #77736c; border-bottom: .2mm solid #ccc; display: inline-block; margin-bottom: 2mm }}
 .adr {{ display: flex; justify-content: space-between; margin-top: 6mm }}
-.meta td {{ padding: 0 0 0 4mm; font-size: 9pt }} .meta td:first-child {{ color: #77736c }}
+.meta {{ align-self: flex-start }} .meta td {{ padding: 0 0 0 4mm; font-size: 9pt }} .meta td:first-child {{ color: #77736c }}
 h1 {{ font-size: 14pt; margin: 9mm 0 2mm; color: {"#7a1f2b" if cd else "#000"} }}
 h2 {{ font-size: 11pt; margin: 8mm 0 2mm; color: {"#7a1f2b" if cd else "#000"} }}
 table.pos {{ width: 100%; border-collapse: collapse; font-size: 9pt }}
@@ -155,17 +156,15 @@ tr {{ page-break-inside: avoid }}
 {muster}
 <div class=adr><div>
 <div class=absz>{esc(a["name"])} · {" · ".join(esc(z) for z in a["zeilen"])}</div><br>
-<b>{esc(e["name"])}</b><br>{esc(e["zusatz"])}<br>{"<br>".join(esc(z) for z in e["zeilen"])}
+<b>{esc(e["name"])}</b><br>{"<br>".join(esc(z) for z in e["zeilen"])}
 </div><table class=meta>
-<tr><td>Beleg-Nr.</td><td>{esc(D["belegnummer"])}</td></tr>
 <tr><td>Datum</td><td>{belegdatum.strftime("%d.%m.%Y")}</td></tr>
 <tr><td>Kundenkonto</td><td>{esc(D["konto"])}</td></tr>
-<tr><td>Fällig bis</td><td>{faellig.strftime("%d.%m.%Y")}</td></tr>
 </table></div>
 
-<h1>Aufstellung Verzehr auf Rechnung</h1>
+<h1>Verzehraufstellung vom {von} bis {bis}</h1>
 <p>{esc(D["veranstaltung"])} – Stand des {esc(a["name"])}. Die folgenden Speisen und Getränke wurden über das Kundenkonto
-<b>{esc(e["zusatz"])}</b> ohne Barzahlung ausgegeben.</p>
+<b>{esc(e["name"])}</b> ohne Barzahlung ausgegeben.</p>
 
 <h2>Einzelaufstellung nach Tag</h2>
 <table class=pos><thead><tr><th>Tag</th><th>Uhrzeit</th><th>{'Artikel' if proArtikel else 'Bon'}</th><th class=r>Menge</th><th class=r>Einzelpreis</th><th class=r>Betrag</th></tr></thead>
@@ -174,12 +173,11 @@ tr {{ page-break-inside: avoid }}
 
 {abschnitt_zusammenfassung()}
 
-<p class=bitte>Wir bitten um Ausgleich von <b>{eur(summe)}</b> bis zum {faellig.strftime("%d.%m.%Y")} – bar an unseren Kassenwart
-oder per Überweisung ({esc(a["bank"])}, Verwendungszweck „{esc(D["belegnummer"])}“).<br><br>
+<p class=bitte>Offener Betrag: <b>{eur(summe)}</b>. Wir bitten um Ausgleich an unseren Kassenwart.<br><br>
 Vielen Dank für die gute Zusammenarbeit auf dem Weihnachtsmarkt!<br><br>
 ______________________________<br>{esc(a["kassenwart"])}, {esc(a["name"])}</p>
 </div>
-<footer class=fuss><span>{esc(a["name"])} · {" · ".join(esc(z) for z in a["zeilen"])}</span><span>{esc(a["bank"])}</span></footer>
+<footer class=fuss><span>{esc(a["name"])} · {" · ".join(esc(z) for z in a["zeilen"])}</span><span>{esc(D["veranstaltung"])}</span></footer>
 </div></body></html>"""
 
 

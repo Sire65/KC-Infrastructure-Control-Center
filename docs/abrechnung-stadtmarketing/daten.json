@@ -1,24 +1,19 @@
 {
   "_hinweis": "Positionen aus der Vollsicherung des Mini-PC (sales, method account-charge), je Bon gegen den Bon-Betrag geprueft; Summe = Tagesabschluesse (accountBreakdown) = 271,00 EUR.",
-  "belegnummer": "WM2026-STM-01",
   "belegdatum": "2026-12-15",
   "veranstaltung": "Weihnachtsmarkt Werne 2026 (4.–13. Dezember 2026)",
   "konto": "ACC-STADTMARKETING",
-  "zahlungsziel_tage": 14,
   "absender": {
     "name": "Köcheclub Werne",
     "zeilen": [
-      "ADRESSE KÖCHECLUB EINTRAGEN",
       "59368 Werne"
     ],
-    "kassenwart": "Kassenwart",
-    "bank": "IBAN EINTRAGEN"
+    "kassenwart": "Kassenwart"
   },
   "empfaenger": {
-    "name": "Werne Marketing GmbH",
-    "zusatz": "Stadtmarketing Werne",
+    "name": "Stadtmarketing Werne",
     "zeilen": [
-      "ADRESSE PRÜFEN",
+      "Konrad-Adenauer-Platz 1",
       "59368 Werne"
     ]
   },
