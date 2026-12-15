@@ -172,7 +172,6 @@ tr {{ page-break-inside: avoid }}
 <table class=pos><thead><tr><th>Datum</th><th>Artikel</th><th class=r>Betrag</th></tr></thead>
 <tbody>{tabelle_einzeln()}
 <tr class=gesamt><td colspan=2>Gesamtbetrag</td><td class=r>{eur(summe)}</td></tr></tbody></table>
-{pfand_hinweis()}
 
 <p class=bitte>Offener Betrag: <b>{eur(summe)}</b>. Wir bitten um Ausgleich an unseren Kassenwart.<br><br>
 Vielen Dank für die gute Zusammenarbeit auf dem Weihnachtsmarkt!<br>
