@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Positionen auf Bon-Ebene aus kc_stand_ereignis (method account-charge), Summe gegen Tagesabschluesse (accountBreakdown) geprueft: 271,00 EUR. Artikel je Bon nur lokal auf dem Mini-PC; Positionen mit 'artikel'+'menge' ersetzen sobald vorhanden.",
+  "_hinweis": "Positionen aus der Vollsicherung des Mini-PC (sales, method account-charge), je Bon gegen den Bon-Betrag geprueft; Summe = Tagesabschluesse (accountBreakdown) = 271,00 EUR.",
   "belegnummer": "WM2026-STM-01",
   "belegdatum": "2026-12-15",
   "veranstaltung": "Weihnachtsmarkt Werne 2026 (4.–13. Dezember 2026)",
@@ -94,6 +94,14 @@
     "wertmarke": [
       "Wertmarke",
       5.0
+    ],
+    "glasplus": [
+      "Glaspfand",
+      2.0
+    ],
+    "glasminus": [
+      "Glasrückgabe (Pfand zurück)",
+      -2.0
     ]
   },
   "positionen": [
@@ -101,122 +109,280 @@
       "datum": "2026-12-04",
       "uhrzeit": "17:30",
       "kasse": "KASSE-02",
-      "bon": "000227",
-      "zeilen": 1,
-      "betrag": 16.5
+      "bonnr": "000227",
+      "artikel": "gweiss",
+      "menge": 3,
+      "preis": 3.5
+    },
+    {
+      "datum": "2026-12-04",
+      "uhrzeit": "17:30",
+      "kasse": "KASSE-02",
+      "bonnr": "000227",
+      "artikel": "glasplus",
+      "menge": 3,
+      "preis": 2
     },
     {
       "datum": "2026-12-04",
       "uhrzeit": "17:50",
       "kasse": "KASSE-02",
-      "bon": "000246",
-      "zeilen": 1,
-      "betrag": 11
+      "bonnr": "000246",
+      "artikel": "gweiss",
+      "menge": 2,
+      "preis": 3.5
+    },
+    {
+      "datum": "2026-12-04",
+      "uhrzeit": "17:50",
+      "kasse": "KASSE-02",
+      "bonnr": "000246",
+      "artikel": "glasplus",
+      "menge": 2,
+      "preis": 2
     },
     {
       "datum": "2026-12-06",
       "uhrzeit": "12:46",
       "kasse": "KASSE-01",
-      "bon": "000522",
-      "zeilen": 1,
-      "betrag": 7
+      "bonnr": "000522",
+      "artikel": "gruenkohlmett",
+      "menge": 1,
+      "preis": 7
     },
     {
       "datum": "2026-12-08",
       "uhrzeit": "18:06",
       "kasse": "KASSE-01",
-      "bon": "001015",
-      "zeilen": 1,
-      "betrag": 14
+      "bonnr": "001015",
+      "artikel": "gruenkohlmett",
+      "menge": 2,
+      "preis": 7
     },
     {
       "datum": "2026-12-10",
       "uhrzeit": "13:07",
       "kasse": "KASSE-01",
-      "bon": "001186",
-      "zeilen": 3,
-      "betrag": 43
+      "bonnr": "001186",
+      "artikel": "roterfeger",
+      "menge": 2,
+      "preis": 2.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:07",
+      "kasse": "KASSE-01",
+      "bonnr": "001186",
+      "artikel": "glasplus",
+      "menge": 2,
+      "preis": 2
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:07",
+      "kasse": "KASSE-01",
+      "bonnr": "001186",
+      "artikel": "eier",
+      "menge": 1,
+      "preis": 4.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:07",
+      "kasse": "KASSE-01",
+      "bonnr": "001186",
+      "artikel": "glasplus",
+      "menge": 1,
+      "preis": 2
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:07",
+      "kasse": "KASSE-01",
+      "bonnr": "001186",
+      "artikel": "grot",
+      "menge": 5,
+      "preis": 3.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:07",
+      "kasse": "KASSE-01",
+      "bonnr": "001186",
+      "artikel": "glasplus",
+      "menge": 5,
+      "preis": 2
     },
     {
       "datum": "2026-12-10",
       "uhrzeit": "13:10",
       "kasse": "KASSE-01",
-      "bon": "001187",
-      "zeilen": 2,
-      "betrag": 31.5
+      "bonnr": "001187",
+      "artikel": "roterfeger",
+      "menge": 4,
+      "preis": 2.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:10",
+      "kasse": "KASSE-01",
+      "bonnr": "001187",
+      "artikel": "glasplus",
+      "menge": 4,
+      "preis": 2
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:10",
+      "kasse": "KASSE-01",
+      "bonnr": "001187",
+      "artikel": "apfel",
+      "menge": 3,
+      "preis": 2.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:10",
+      "kasse": "KASSE-01",
+      "bonnr": "001187",
+      "artikel": "glasplus",
+      "menge": 3,
+      "preis": 2
     },
     {
       "datum": "2026-12-10",
       "uhrzeit": "13:17",
       "kasse": "KASSE-01",
-      "bon": "001188",
-      "zeilen": 3,
-      "betrag": 94.5
+      "bonnr": "001188",
+      "artikel": "knirpsecreme",
+      "menge": 1,
+      "preis": 3.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:17",
+      "kasse": "KASSE-01",
+      "bonnr": "001188",
+      "artikel": "gruenkohlmett",
+      "menge": 12,
+      "preis": 7
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:17",
+      "kasse": "KASSE-01",
+      "bonnr": "001188",
+      "artikel": "sauerkrautmett",
+      "menge": 1,
+      "preis": 7
     },
     {
       "datum": "2026-12-10",
       "uhrzeit": "13:19",
       "kasse": "KASSE-01",
-      "bon": "001189",
-      "zeilen": 2,
-      "betrag": 35
+      "bonnr": "001189",
+      "artikel": "sauerkrautmett",
+      "menge": 2,
+      "preis": 7
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:19",
+      "kasse": "KASSE-01",
+      "bonnr": "001189",
+      "artikel": "gruenkohlmett",
+      "menge": 3,
+      "preis": 7
     },
     {
       "datum": "2026-12-10",
       "uhrzeit": "13:22",
       "kasse": "KASSE-01",
-      "bon": "001190",
-      "zeilen": 1,
-      "betrag": 7
+      "bonnr": "001190",
+      "artikel": "sauerkrautmett",
+      "menge": 1,
+      "preis": 7
     },
     {
       "datum": "2026-12-10",
       "uhrzeit": "13:28",
       "kasse": "KASSE-01",
-      "bon": "001191",
-      "zeilen": 1,
-      "betrag": 5.5
+      "bonnr": "001191",
+      "artikel": "grot",
+      "menge": 1,
+      "preis": 3.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:28",
+      "kasse": "KASSE-01",
+      "bonnr": "001191",
+      "artikel": "glasplus",
+      "menge": 1,
+      "preis": 2
     },
     {
       "datum": "2026-12-10",
       "uhrzeit": "13:29",
       "kasse": "KASSE-01",
-      "bon": "001192",
-      "zeilen": 1,
-      "betrag": 4.5
+      "bonnr": "001192",
+      "artikel": "roterfeger",
+      "menge": 1,
+      "preis": 2.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:29",
+      "kasse": "KASSE-01",
+      "bonnr": "001192",
+      "artikel": "glasplus",
+      "menge": 1,
+      "preis": 2
     },
     {
       "datum": "2026-12-10",
       "uhrzeit": "13:30",
       "kasse": "KASSE-01",
-      "bon": "001193",
-      "zeilen": 1,
-      "betrag": 4.5
+      "bonnr": "001193",
+      "artikel": "roterfeger",
+      "menge": 1,
+      "preis": 2.5
+    },
+    {
+      "datum": "2026-12-10",
+      "uhrzeit": "13:30",
+      "kasse": "KASSE-01",
+      "bonnr": "001193",
+      "artikel": "glasplus",
+      "menge": 1,
+      "preis": 2
     },
     {
       "datum": "2026-12-10",
       "uhrzeit": "13:50",
       "kasse": "KASSE-01",
-      "bon": "001197",
-      "zeilen": 1,
-      "betrag": -22,
-      "hinweis": "Bon 001197 (KASSE-01) · Pfandrückgabe (Gutschrift)"
+      "bonnr": "001197",
+      "artikel": "glasminus",
+      "menge": 11,
+      "preis": -2
     },
     {
       "datum": "2026-12-10",
       "uhrzeit": "16:51",
       "kasse": "KASSE-01",
-      "bon": "001210",
-      "zeilen": 1,
-      "betrag": 13.5
+      "bonnr": "001210",
+      "artikel": "hering",
+      "menge": 3,
+      "preis": 4.5
     },
     {
       "datum": "2026-12-12",
       "uhrzeit": "18:42",
       "kasse": "KASSE-01",
-      "bon": "001770",
-      "zeilen": 1,
-      "betrag": 5.5
+      "bonnr": "001770",
+      "artikel": "gruenkohl",
+      "menge": 1,
+      "preis": 5.5
     }
   ],
   "abgleich_abschluesse": [
@@ -246,5 +412,6 @@
       "betrag": 5.5
     }
   ],
-  "hinweis_artikel": "Quelle: Buchungen mit Zahlart „auf Konto“ der Kassen am Stand (Bon-Nummer, Uhrzeit, Betrag) und Tagesabschlüsse mit Kontoumsatz „Stadtmarketing Werne“. Die Artikel je Bon liegen in der Kasse vor und können auf Wunsch nachgereicht werden."
+  "hinweis_artikel": "Quelle: Vollsicherung der Kassen vom 15.12.2026 (alle Buchungen mit Zahlart „auf Konto“) und Tagesabschlüsse mit Kontoumsatz „Stadtmarketing Werne“.",
+  "quelle": "KC_MarktKasse_Vollbackup_2026-12-15 (erstellt 2026-12-15T15:25:50.630Z), Zahlart 'auf Konto'"
 }

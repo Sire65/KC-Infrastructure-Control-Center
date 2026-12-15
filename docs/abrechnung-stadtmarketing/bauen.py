@@ -51,7 +51,8 @@ for p in sorted(POS, key=lambda p: (p["datum"], p.get("uhrzeit", ""))):
     preis = p.get("preis", preis)
     betrag = round(p["menge"] * preis, 2)
     summe += betrag
-    zeilen.append((p["datum"], p.get("uhrzeit", ""), name, p["menge"], preis, betrag))
+    zeit = p.get("uhrzeit", "") + (f" · Bon {p['bonnr']}" if p.get("bonnr") else "")
+    zeilen.append((p["datum"], zeit, name, p["menge"], preis, betrag))
     proArtikel[(name, preis)][0] += p["menge"]
     proArtikel[(name, preis)][1] += betrag
     proTag[p["datum"]] += betrag
@@ -86,16 +87,27 @@ def proKasse(ab):
     return "".join(f"<tr class=tagsumme><td colspan=2>Summe {esc(n)}</td><td class=r>{eur(v)}</td></tr>" for n, v in sorted(k.items()))
 
 
+def pfand_hinweis():
+    aus = sum(m for (n, pr), (m, b) in proArtikel.items() if n == ART.get("glasplus", [None])[0])
+    zur = sum(m for (n, pr), (m, b) in proArtikel.items() if n == ART.get("glasminus", [None])[0])
+    if not aus:
+        return ""
+    offen = aus - zur
+    return (f'<p style="font-size:9pt">Glaspfand: {aus} Gläser ausgegeben, {zur} zurückgegeben – {offen} Gläser noch offen '
+            f'({eur(offen * 2)} Pfand). Bei Rückgabe der Gläser wird das Pfand erstattet.</p>')
+
+
 def abschnitt_zusammenfassung():
+    teil = ""
     if proArtikel:
-        return f"""<h2>Zusammenfassung nach Artikel</h2>
+        teil = f"""<h2>Zusammenfassung nach Artikel</h2>
 <table class=pos><thead><tr><th>Artikel</th><th class=r>Menge</th><th class=r>Einzelpreis</th><th class=r>Betrag</th></tr></thead>
-<tbody>{tabelle_artikel()}<tr class=gesamt><td colspan=3>Gesamtbetrag</td><td class=r>{eur(summe)}</td></tr></tbody></table>"""
+<tbody>{tabelle_artikel()}<tr class=gesamt><td colspan=3>Gesamtbetrag</td><td class=r>{eur(summe)}</td></tr></tbody></table>{pfand_hinweis()}"""
     ab = D.get("abgleich_abschluesse") or []
     if not ab:
-        return ""
+        return teil
     z = "".join(f"<tr><td>{dat(x['datum'])}</td><td>{esc(x['kasse'])}</td><td class=r>{eur(x['betrag'])}</td></tr>" for x in ab)
-    return f"""<h2>Abgleich mit den Kassenabschlüssen</h2>
+    return teil + f"""<h2>Abgleich mit den Kassenabschlüssen</h2>
 <table class=pos><thead><tr><th>Tag</th><th>Kasse</th><th class=r>Kontoumsatz laut Tagesabschluss</th></tr></thead>
 <tbody>{z}{proKasse(ab)}<tr class=gesamt><td colspan=2>Summe Abschlüsse</td><td class=r>{eur(sum(x['betrag'] for x in ab))}</td></tr></tbody></table>
 <p style="font-size:8.5pt;color:#52514e">{esc(D.get("hinweis_artikel", ""))}</p>"""
@@ -126,9 +138,10 @@ h1 {{ font-size: 14pt; margin: 9mm 0 2mm; color: {"#7a1f2b" if cd else "#000"} }
 h2 {{ font-size: 11pt; margin: 8mm 0 2mm; color: {"#7a1f2b" if cd else "#000"} }}
 table.pos {{ width: 100%; border-collapse: collapse; font-size: 9pt }}
 .pos th {{ text-align: left; padding: 1.6mm 2mm; background: {"#7a1f2b" if cd else "#fff"}; color: {"#fff" if cd else "#000"}; border-bottom: .4mm solid #000 }}
-.pos td {{ padding: 1.3mm 2mm; border-bottom: .2mm solid {"#e2dccf" if cd else "#ddd"} }}
+.pos td {{ padding: 1.1mm 2mm; border-bottom: .2mm solid {"#e2dccf" if cd else "#ddd"} }}
 .pos tr:nth-child(even) td {{ background: {"#f6efe4" if cd else "#fff"} }}
 .pos .r {{ text-align: right; white-space: nowrap }}
+.pos td:nth-child(-n+2) {{ white-space: nowrap }}
 .tagsumme td {{ font-style: italic; color: #52514e; text-align: right; background: #fff !important }}
 .gesamt td {{ font-weight: 700; font-size: 11pt; border-top: .5mm solid #000; border-bottom: none; background: {"#ecdfcb" if cd else "#fff"} !important }}
 .bitte {{ margin-top: 8mm }}
