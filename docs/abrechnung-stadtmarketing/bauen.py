@@ -79,6 +79,13 @@ def tabelle_artikel():
                    for (n, p), (m, b) in sorted(proArtikel.items(), key=lambda x: -x[1][1]))
 
 
+def proKasse(ab):
+    k = defaultdict(float)
+    for x in ab:
+        k[x["kasse"]] += x["betrag"]
+    return "".join(f"<tr class=tagsumme><td colspan=2>Summe {esc(n)}</td><td class=r>{eur(v)}</td></tr>" for n, v in sorted(k.items()))
+
+
 def abschnitt_zusammenfassung():
     if proArtikel:
         return f"""<h2>Zusammenfassung nach Artikel</h2>
@@ -90,7 +97,7 @@ def abschnitt_zusammenfassung():
     z = "".join(f"<tr><td>{dat(x['datum'])}</td><td>{esc(x['kasse'])}</td><td class=r>{eur(x['betrag'])}</td></tr>" for x in ab)
     return f"""<h2>Abgleich mit den Kassenabschlüssen</h2>
 <table class=pos><thead><tr><th>Tag</th><th>Kasse</th><th class=r>Kontoumsatz laut Tagesabschluss</th></tr></thead>
-<tbody>{z}<tr class=gesamt><td colspan=2>Summe Abschlüsse</td><td class=r>{eur(sum(x['betrag'] for x in ab))}</td></tr></tbody></table>
+<tbody>{z}{proKasse(ab)}<tr class=gesamt><td colspan=2>Summe Abschlüsse</td><td class=r>{eur(sum(x['betrag'] for x in ab))}</td></tr></tbody></table>
 <p style="font-size:8.5pt;color:#52514e">{esc(D.get("hinweis_artikel", ""))}</p>"""
 
 
