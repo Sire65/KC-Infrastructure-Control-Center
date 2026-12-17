@@ -352,7 +352,7 @@ def kreislauf():
 
 KI = """<section class="seite">{kopf}
 <h2>Regelmäßig von KI überprüft</h2>
-<p class="unter">Unser Admin lässt die <b>gesamte App</b> regelmäßig mit künstlicher Intelligenz überprüfen – mit <b>Claude Code</b> und <b>ChatGPT</b>. Vier Augen sehen mehr als zwei, und zwei verschiedene KI-Prüfer finden mehr als einer.</p>
+<p class="unter">Die <b>gesamte App</b> wird regelmäßig mit künstlicher Intelligenz überprüft – mit <b>Claude Code</b> und <b>ChatGPT</b>. Vier Augen sehen mehr als zwei, und zwei verschiedene KI-Prüfer finden mehr als einer.</p>
 <div class="kern">
 <div class="karte"><b class="gross">🛡️ Sicherheit</b>Wo könnte jemand eindringen? Sind alle Türen zu? Liegt irgendwo ein Passwort, wo es nicht hingehört?</div>
 <div class="karte"><b class="gross">🔍 Sicherheitslücken</b>Jede Server-Funktion wird einzeln gelesen: Prüft sie selbst, wer anfragt? Lässt sie nur das Erlaubte durch?</div>
@@ -392,7 +392,7 @@ def bauen():
 <div class="karte"><b class="gross">4. Unterwegs immer verschlüsselt</b>Zwischen Handy und Server läuft alles verschlüsselt (wie beim Online-Banking). Auch gespeichert sind die Daten verschlüsselt.</div>
 <div class="karte"><b class="gross">5. Fünf Orte, die auf deine Daten aufpassen</b>Original, Spiegel und drei getrennte Sicherungen – die Sicherungen verschlüsselt und gegen Ändern gesperrt. Jeden Tag wird geprüft, ob die Wiederherstellung klappt.</div>
 <div class="karte"><b class="gross">6. Kostenlos und ohne Werbung</b>Die Datenbank steht in London, Sicherungen zusätzlich in Frankfurt – alles auf kostenlosen Tarifen. Keine Werbung, kein Verkauf von Daten, keine Weitergabe an Fremde.</div>
-<div class="karte" style="grid-column:1/-1"><b class="gross">7. Regelmäßig von KI überprüft</b>Unser Admin lässt die gesamte App regelmäßig mit künstlicher Intelligenz (Claude Code und ChatGPT) auf Sicherheit, Sicherheitslücken, Bedienung und Logik prüfen – deine Chats liest die KI dabei nie. Mehr auf Seite 9.</div>
+<div class="karte" style="grid-column:1/-1"><b class="gross">7. Regelmäßig von KI überprüft</b>Die gesamte App wird regelmäßig mit künstlicher Intelligenz (Claude Code und ChatGPT) auf Sicherheit, Sicherheitslücken, Bedienung und Logik geprüft – deine Chats liest die KI dabei nie. Mehr auf Seite 9.</div>
 </div>
 <div class="kpis">
 <div class="karte"><div class="zahl">273</div><small>Tabellen in jeder Tagessicherung – alle beim Test geprüft</small></div>
