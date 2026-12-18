@@ -15,4 +15,4 @@ Quellen (Stand 29.10.2026): KC-Clubapp `README.md`, `AGENTS.md`, `docs/NOTFALL_D
 Ersetzt nicht die Datenschutzerklärung des Vereins.
 
 In der Club-App: Technik → 🔐 Sicherheit & Datenschutz (`dokumente/Sicherheit_und_Datenschutz_V1.pdf`, ab 2.754.0). Dazu der Erklärfilm in `sicherheitsfilm/`.
-Bewusst nicht beschrieben: Admin-Werkzeuge und die Wege der Mitglieder in der App.
+Bewusst nicht beschrieben: Werkzeuge der Leitung und die Wege der Mitglieder in der App.

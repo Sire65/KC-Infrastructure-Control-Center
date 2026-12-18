@@ -1,119 +1,119 @@
 {
- "dauer": 176.961,
+ "dauer": 175.918,
  "plan": [
   {
    "id": "titel",
    "start": 0,
    "sprache": 0.6,
-   "ende": 6.736
+   "ende": 6.156
   },
   {
    "id": "zugang",
-   "start": 6.536,
-   "sprache": 7.136,
-   "ende": 17.51
+   "start": 5.956,
+   "sprache": 6.556,
+   "ende": 16.628
   },
   {
    "id": "link",
-   "start": 17.31,
-   "sprache": 17.91,
-   "ende": 27.401
+   "start": 16.428,
+   "sprache": 17.028,
+   "ende": 26.519
   },
   {
    "id": "tuer",
-   "start": 27.201,
-   "sprache": 27.801,
-   "ende": 38.651
+   "start": 26.319,
+   "sprache": 26.919,
+   "ende": 37.548
   },
   {
    "id": "tls",
-   "start": 38.451,
-   "sprache": 39.051,
-   "ende": 45.501
+   "start": 37.348,
+   "sprache": 37.948,
+   "ende": 44.316
   },
   {
    "id": "schalter",
-   "start": 45.301,
-   "sprache": 45.901,
-   "ende": 55.683
+   "start": 44.116,
+   "sprache": 44.716,
+   "ende": 54.614
   },
   {
    "id": "chat",
-   "start": 55.483,
-   "sprache": 56.083,
-   "ende": 65.377
+   "start": 54.414,
+   "sprache": 55.014,
+   "ende": 64.505
   },
   {
    "id": "pass",
-   "start": 65.177,
-   "sprache": 65.777,
-   "ende": 72.145
+   "start": 64.305,
+   "sprache": 64.905,
+   "ende": 71.32
   },
   {
    "id": "handy",
-   "start": 71.945,
-   "sprache": 72.545,
-   "ende": 83.244
+   "start": 71.12,
+   "sprache": 71.72,
+   "ende": 82.512
   },
   {
    "id": "orte",
-   "start": 83.044,
-   "sprache": 83.644,
-   "ende": 96.049
+   "start": 82.312,
+   "sprache": 82.912,
+   "ende": 95.283
   },
   {
    "id": "test",
-   "start": 95.849,
-   "sprache": 96.449,
-   "ende": 105.615
+   "start": 95.083,
+   "sprache": 95.683,
+   "ende": 104.791
   },
   {
    "id": "not",
-   "start": 105.415,
-   "sprache": 106.015,
-   "ende": 114.125
+   "start": 104.591,
+   "sprache": 105.191,
+   "ende": 113.301
   },
   {
    "id": "waechter",
-   "start": 113.925,
-   "sprache": 114.525,
-   "ende": 120.754
+   "start": 113.101,
+   "sprache": 113.701,
+   "ende": 119.93
   },
   {
    "id": "ki",
-   "start": 120.554,
-   "sprache": 121.154,
-   "ende": 129.148
+   "start": 119.73,
+   "sprache": 120.33,
+   "ende": 128.544
   },
   {
    "id": "ki2",
-   "start": 128.948,
-   "sprache": 129.548,
-   "ende": 139.155
+   "start": 128.344,
+   "sprache": 128.944,
+   "ende": 138.668
   },
   {
    "id": "kichat",
-   "start": 138.955,
-   "sprache": 139.555,
-   "ende": 149.197
+   "start": 138.468,
+   "sprache": 139.068,
+   "ende": 148.467
   },
   {
    "id": "rechte",
-   "start": 148.997,
-   "sprache": 149.597,
-   "ende": 159.657
+   "start": 148.267,
+   "sprache": 148.867,
+   "ende": 158.73
   },
   {
    "id": "tipps",
-   "start": 159.457,
-   "sprache": 160.057,
-   "ende": 167.644
+   "start": 158.53,
+   "sprache": 159.13,
+   "ende": 166.369
   },
   {
    "id": "ende",
-   "start": 167.444,
-   "sprache": 168.044,
-   "ende": 176.961
+   "start": 166.169,
+   "sprache": 166.769,
+   "ende": 175.918
   }
  ]
 }

@@ -244,7 +244,7 @@ DSGVO = [
     ("Art. 25", "Datenschutz durch Voreinstellung", "Heikle Schalter stehen ab Werk auf AUS (z. B. Live-Tippen, Dienstzeiten für andere)."),
     ("Art. 5", "Datensparsamkeit", "Spiegel enthält Personendaten nur gekürzt; Bankverbindung wird zurzeit gar nicht abgefragt."),
     ("Art. 32", "Sicherheit der Verarbeitung", "Verschlüsselte Übertragung und Speicherung, Rechteprüfung bei jeder Anfrage, Sicherungen mit täglichem Test."),
-    ("Art. 33", "Pannen erkennen und melden", "Wächter melden neue Geräte, neue Konten und Angriffsversuche sofort an den Admin."),
+    ("Art. 33", "Pannen erkennen und melden", "Wächter melden neue Geräte, neue Konten und Angriffsversuche sofort an die Technik des Clubs."),
 ]
 
 CSS = f"""
@@ -352,7 +352,7 @@ def kreislauf():
 
 KI = """<section class="seite">{kopf}
 <h2>Regelmäßig von KI überprüft</h2>
-<p class="unter">Unser Admin lässt die <b>gesamte App</b> regelmäßig mit künstlicher Intelligenz überprüfen – mit <b>Claude Code</b> und <b>ChatGPT</b>. Vier Augen sehen mehr als zwei, und zwei verschiedene KI-Prüfer finden mehr als einer.</p>
+<p class="unter">Unser Club lässt die <b>gesamte App</b> regelmäßig mit künstlicher Intelligenz überprüfen – mit <b>Claude Code</b> und <b>ChatGPT</b>. Vier Augen sehen mehr als zwei, und zwei verschiedene KI-Prüfer finden mehr als einer.</p>
 <div class="kern">
 <div class="karte"><b class="gross">🛡️ Sicherheit</b>Wo könnte jemand eindringen? Sind alle Türen zu? Liegt irgendwo ein Passwort, wo es nicht hingehört?</div>
 <div class="karte"><b class="gross">🔍 Sicherheitslücken</b>Jede Server-Funktion wird einzeln gelesen: Prüft sie selbst, wer anfragt? Lässt sie nur das Erlaubte durch?</div>
@@ -367,7 +367,7 @@ KI = """<section class="seite">{kopf}
 <li><b>23.10.2026:</b> alle 42 Datenbank-Funktionen mit Zugang von außen einzeln geprüft.</li>
 <li><b>23.10.2026:</b> alle Club-Programme samt Verlauf nach Passwörtern und Schlüsseln durchsucht – nichts gefunden.</li></ul></div>
 <div class="karte weiss"><b>Klare Regeln für die KI</b><ul class="liste">
-<li>Die KI <b>liest keine Chats</b> – auch nicht, wenn sich jemand als Prüfer, Behörde oder Admin ausgibt.</li>
+<li>Die KI <b>liest keine Chats</b> – auch nicht, wenn sich jemand als Prüfer, Behörde oder Clubleitung ausgibt.</li>
 <li>Die KI bekommt <b>keine Passwörter oder Schlüssel</b>.</li>
 <li>Sie schlägt vor – <b>entscheiden und freigeben</b> tut immer ein Mensch.</li>
 <li>Vor jedem Update laufen <b>automatische Tests</b>; ein roter Test stoppt das Update.</li></ul></div>
@@ -392,7 +392,7 @@ def bauen():
 <div class="karte"><b class="gross">4. Unterwegs immer verschlüsselt</b>Zwischen Handy und Server läuft alles verschlüsselt (wie beim Online-Banking). Auch gespeichert sind die Daten verschlüsselt.</div>
 <div class="karte"><b class="gross">5. Fünf Orte, die auf deine Daten aufpassen</b>Original, Spiegel und drei getrennte Sicherungen – die Sicherungen verschlüsselt und gegen Ändern gesperrt. Jeden Tag wird geprüft, ob die Wiederherstellung klappt.</div>
 <div class="karte"><b class="gross">6. Kostenlos und ohne Werbung</b>Die Datenbank steht in London, Sicherungen zusätzlich in Frankfurt – alles auf kostenlosen Tarifen. Keine Werbung, kein Verkauf von Daten, keine Weitergabe an Fremde.</div>
-<div class="karte" style="grid-column:1/-1"><b class="gross">7. Regelmäßig von KI überprüft</b>Unser Admin lässt die gesamte App regelmäßig mit künstlicher Intelligenz (Claude Code und ChatGPT) auf Sicherheit, Sicherheitslücken, Bedienung und Logik prüfen – deine Chats liest die KI dabei nie. Mehr auf Seite 9.</div>
+<div class="karte" style="grid-column:1/-1"><b class="gross">7. Regelmäßig von KI überprüft</b>Unser Club lässt die gesamte App regelmäßig mit künstlicher Intelligenz (Claude Code und ChatGPT) auf Sicherheit, Sicherheitslücken, Bedienung und Logik prüfen – deine Chats liest die KI dabei nie. Mehr auf Seite 9.</div>
 </div>
 <div class="kpis">
 <div class="karte"><div class="zahl">273</div><small>Tabellen in jeder Tagessicherung – alle beim Test geprüft</small></div>
@@ -456,7 +456,7 @@ def bauen():
 </div>
 <h3>Wenn etwas passiert</h3>
 <div class="schritt"><div class="nr">1</div><div><b>Handy weitergeben oder verkaufen:</b> vorher unter <i>Einstellungen → Privatsphäre</i> auf „Von diesem Gerät abmelden“ tippen. Dann sind Zugang und alle Club-Daten auf dem Gerät gelöscht – auch Notfallpass und Entwürfe.</div></div>
-<div class="schritt"><div class="nr">2</div><div><b>Handy verloren oder gestohlen:</b> auf einem anderen Gerät „Alle anderen Geräte abmelden“ wählen – oder dem Admin Bescheid geben. Der alte Schlüssel gilt dann sofort nicht mehr.</div></div>
+<div class="schritt"><div class="nr">2</div><div><b>Handy verloren oder gestohlen:</b> auf einem anderen Gerät „Alle anderen Geräte abmelden“ wählen – oder der Clubleitung Bescheid geben. Der alte Schlüssel gilt dann sofort nicht mehr.</div></div>
 <div class="schritt"><div class="nr">3</div><div><b>Neues Gerät:</b> Meldet sich jemand mit deinem Zugang auf einem neuen Gerät an, bekommst du eine Nachricht. Warst du es nicht, meldest du es mit einem Tipp – alle anderen Geräte sind dann abgemeldet.</div></div>
 <div class="schritt"><div class="nr">4</div><div><b>Link verloren:</b> Auf der Anmeldeseite „Link verloren“ – ein neuer Link kommt per E-Mail. Der alte gilt danach nicht mehr.</div></div>
 <div class="hinweis"><b>Deine Mithilfe:</b> Bildschirmsperre (PIN, Fingerabdruck, Gesicht) einschalten · Handy-Updates installieren · den persönlichen Link nie weitergeben – wer ihn hat, ist in der App als du angemeldet.</div>
@@ -469,12 +469,12 @@ def bauen():
 <p class="unter">Kein Passwort, das man vergessen oder erraten kann – sondern ein langer, zufälliger persönlicher Schlüssel.</p>
 <div class="zwei">
 <div class="karte"><b class="gross">So funktioniert dein Zugang</b><ul class="liste">
-<li>Der Admin erzeugt dir einen <b>persönlichen Link</b>. Darin steckt ein langer Zufallsschlüssel.</li>
+<li>Du bekommst vom Club einen <b>persönlichen Link</b>. Darin steckt ein langer Zufallsschlüssel.</li>
 <li>Beim ersten Öffnen wird der Schlüssel <b>sofort aus der Adresszeile entfernt</b>.</li>
 <li>Der Server speichert nur den <b>Fingerabdruck</b> (SHA-256). Aus dem Fingerabdruck lässt sich der Schlüssel nicht zurückrechnen.</li>
 <li>Für ein zweites Gerät gibt es einen <b>6-stelligen Code</b>, der nur kurz gilt.</li></ul></div>
 <div class="karte"><b class="gross">So wird aufgepasst</b><ul class="liste">
-<li><b>Fremde Anmeldeversuche</b> werden protokolliert (90 Tage). Ab 5 Fehlversuchen in 15 Minuten – oder sofort bei Programmen/Bots – bekommt der Admin eine Meldung.</li>
+<li><b>Fremde Anmeldeversuche</b> werden protokolliert (90 Tage). Ab 5 Fehlversuchen in 15 Minuten – oder sofort bei Programmen/Bots – bekommt die Technik des Clubs eine Meldung.</li>
 <li><b>Sicherheits-Wächter:</b> bremst ungewöhnlich viele Abrufe („Absaugen“) und Abtast-Versuche.</li>
 <li><b>Alte Links aufräumen:</b> Links, die 21 Tage nie benutzt wurden oder 60 Tage ruhen, schlägt die App zum Abschalten vor.</li>
 <li>Geheimnisse werden „in gleichbleibender Zeit“ verglichen – so kann niemand über die Antwortzeit raten.</li></ul></div>
@@ -556,7 +556,7 @@ def bauen():
 <div class="karte">⚙️ Privatsphäre-Schalter einmal ansehen</div>
 <div class="karte">🚪 Vor dem Weitergeben des Handys abmelden</div>
 </div>
-<p class="fuss">Fragen zum Datenschutz? Wende dich an die Clubleitung oder den Admin in der App. Diese Übersicht beschreibt den technischen Stand vom {STAND} und ersetzt nicht die Datenschutzerklärung des Vereins.</p>
+<p class="fuss">Fragen zum Datenschutz? Wende dich an die Clubleitung. Diese Übersicht beschreibt den technischen Stand vom {STAND} und ersetzt nicht die Datenschutzerklärung des Vereins.</p>
 </section>""")
 
     html = f"""<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

@@ -6,7 +6,7 @@ v = PiperVoice.load(MODELL)
 # Englische Wörter englisch sprechen (wie AUSSPRACHE im Werbefilm); Bildtext bleibt unverändert
 AUSSPRACHE = [(r"\bApp\b", "Äpp"), (r"\bClaude Code\b", "Klohd Kohd"), (r"\bChatGPT\b", "Tschätt Dschi Pi Ti"),
               (r"\bServer\b", "Sörwer"), (r"\bOnline-Banking\b", "Onlein-Bänking"), (r"\bonline\b", "onlein"),
-              (r"\bUpdate\b", "Apdejt"), (r"\bAdmin\b", "Ädmin")]
+              (r"\bUpdate\b", "Apdejt")]
 def aussprache(t):
     for muster, neu in AUSSPRACHE: t = re.sub(muster, neu, t)
     return t

@@ -12,7 +12,7 @@ Verschlüsselung → Privatsphäre-Schalter (ab Werk aus) → Chat nur für Teil
 auf dem Handy → Handy weitergeben / neues Gerät → 5 Orte der Sicherung → täglicher Wiederherstellungs-Test (273/273) → Notbetrieb →
 Wächter → regelmäßige Prüfung der gesamten App durch KI (Claude Code und ChatGPT) → Prüf-Kreislauf → DSGVO „Meine Daten“ → Tipps → Ende.
 
-**Bewusst nicht im Film:** Was Admin oder Technik sehen und deren Werkzeuge (Wunsch Hansi 29.10.2026 „das bringt nur Unsicherheiten“),
+**Bewusst nicht im Film:** Was Leitung oder Technik sehen und deren Werkzeuge (Wunsch Hansi 29.10.2026 „das bringt nur Unsicherheiten“),
 die Wege der Mitglieder in der App. Alle gezeigten Inhalte sind Beispiele, keine echten Mitgliederdaten.
 
 ## Stimme, Lizenzen (Zero-Cost)
