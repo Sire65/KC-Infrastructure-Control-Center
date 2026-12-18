@@ -16,7 +16,7 @@ Feature-ID: **KICC-F-099** · Status: **GEPLANT** (Umsetzung nach dem Weihnachts
 | Was | Ist-Zustand 2026-10-20 |
 |---|---|
 | Taegliches Backup | **00:40 UTC** (pg_cron Job 45, seit 2026-10-16; vorher 00:12), `kc_neon_low_compute_backup_cycle()` → `kc_db_backup_daily()` → `kc-db-backup-worker` **Version 20** |
-| Grosse Tabellen | KICC-F-105: Tabellen ≥ 2 MB (hoechstens 15) laedt `kc_db_backup_nachholen()` (Job 75, alle 10 min 00–07 UTC) in denselben Satz nach; dabei entsteht kein neuer Satz. Seit 2026-12-18 nacheinander: ein Paket je Lauf (`database/sql/kc-db-backup-nachholen-nacheinander.sql`), hoechstens 16 Versuche je Satz |
+| Grosse Tabellen | KICC-F-105: Tabellen ≥ 2 MB (hoechstens 15) laedt `kc_db_backup_nachholen()` (Job 75, alle 10 min 00–07 UTC) in denselben Satz nach; dabei entsteht kein neuer Satz. Seit 2026-12-18 nacheinander: ein Paket je Lauf (`database/sql/kc-db-backup-nachholen-nacheinander.sql`), hoechstens 40 Versuche je Satz (vorher 16) |
 | Nur geaenderte Daten | KICC-F-107 (Worker v20, deployt 2026-10-18): unveraenderte Tabellen (gleiche Zeilenzahl und Pruefsumme) werden innerhalb von Neon aus dem letzten geprueften Satz kopiert. Spart Supabase-Egress, **nicht** Neon-Speicher |
 | Restore-Test | **06:30 UTC** (Job 51, seit 2026-10-15; vorher 00:15), KICC-F-102 v8 in Teilpaketen; zusaetzlich startet der Worker den Test, sobald ein Satz vollstaendig ist |
 | Aufbewahrung in Neon | KICC-F-103, aktiv seit 2026-10-16: alle Saetze der letzten 7 Tage, 4 Wochen- und 3 Monatssaetze, immer der neueste gepruefte Satz (`kc_backup_retention_policy`, `kc_backup_retention_anwenden()`) |
