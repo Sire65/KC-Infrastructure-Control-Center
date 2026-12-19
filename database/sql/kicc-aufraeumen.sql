@@ -7,7 +7,7 @@
 -- Regeln:
 --  * Geleert wird nur, was im Register steht (gruen/gelb). Alles andere ist gesperrt – auch neue, noch nicht eingestufte Tabellen (Regel 11).
 --  * Mitglieder-Nachrichten, Chats und Anlagen stehen nie im Register (Regel 19). Das Lagebild zeigt nur Namen, Zeilenzahlen und Groessen.
---  * Jeder Posten behaelt die letzten „behalten_tage“. Gelb braucht eine eigene Bestaetigung und bekommt vorher eine Sicherung (30 Tage, Regel 10).
+--  * Jeder Posten behaelt die letzten „behalten_tage“. Gelb braucht eine eigene Bestätigung und bekommt vorher eine Sicherung (30 Tage, Regel 10).
 --  * Jeder Lauf steht in kc_internal.kc_aufraeum_lauf (nicht loeschbar ueber die Kachel) und in kc_db_mirror_audit (action aufraeumen_kachel).
 -- Wiederholbar (create if not exists / create or replace / on conflict).
 -- Rueckweg: select cron.unschedule('kicc-aufraeum-sicherungen'); drop function public.kc_aufraeumen(text, jsonb);
@@ -66,9 +66,9 @@ insert into kc_internal.kc_aufraeum_register (id, titel, gruppe, schema_name, ta
   ('db-last', 'Datenbank-Last · Messungen', 'messwerte', 'public', 'kc_club_db_last', 'zeit', null, 'gruen', 7, 'Reine Messwerte, entstehen laufend neu.', 30),
   ('komm-zustand', 'Kommunikation · Zustandsbilder', 'messwerte', 'public', 'kc_communication_health_snapshots', 'created_at', null, 'gruen', 7, 'Reine Messwerte, entstehen laufend neu.', 40),
   ('datenfluss', 'KICC · Datenfluss-Messwerte', 'messwerte', 'public', 'kicc_program_flow_events', 'received_at', null, 'gruen', 7, 'Reine Messwerte, entstehen laufend neu.', 50),
-  ('zeitplan', 'Zeitplan · Lauf-Protokoll', 'messwerte', 'cron', 'job_run_details', 'start_time', null, 'gruen', 3, 'Der Waechter braucht nur die letzten 26 Stunden.', 60),
-  ('lastwaechter', 'Lastwaechter · Proben', 'messwerte', 'public', 'kc_traffic_guard_samples', 'measured_at', null, 'gruen', 14, 'Der Lastwaechter braucht einige Tage als Vergleich.', 70),
-  ('lastwaechter-zeilen', 'Lastwaechter · Zeilen-Proben', 'messwerte', 'public', 'kc_traffic_guard_row_samples', 'measured_at', null, 'gruen', 14, 'Der Lastwaechter braucht einige Tage als Vergleich.', 80),
+  ('zeitplan', 'Zeitplan · Lauf-Protokoll', 'messwerte', 'cron', 'job_run_details', 'start_time', null, 'gruen', 3, 'Der Wächter braucht nur die letzten 26 Stunden.', 60),
+  ('lastwaechter', 'Lastwächter · Proben', 'messwerte', 'public', 'kc_traffic_guard_samples', 'measured_at', null, 'gruen', 14, 'Der Lastwächter braucht einige Tage als Vergleich.', 70),
+  ('lastwaechter-zeilen', 'Lastwächter · Zeilen-Proben', 'messwerte', 'public', 'kc_traffic_guard_row_samples', 'measured_at', null, 'gruen', 14, 'Der Lastwächter braucht einige Tage als Vergleich.', 80),
   ('systemcheck-verlauf', 'System-Check · Verlauf', 'messwerte', 'public', 'kc_system_check_history', 'checked_at', null, 'gruen', 31, 'Die Monats-Auswertung braucht 31 Tage.', 90),
   ('club-wege', 'Club App · Bedienwege', 'protokoll', 'public', 'kc_club_protokoll', 'zeit', $b$aktion = 'spur'$b$, 'gruen', 7, 'Nur die Wege durch die App – keine Nachweise.', 110),
   ('club-laerm', 'Club App · Ansehen und Diagnose', 'protokoll', 'public', 'kc_club_protokoll', 'zeit',
@@ -76,10 +76,10 @@ insert into kc_internal.kc_aufraeum_register (id, titel, gruppe, schema_name, ta
      'gruen', 7, 'Nur Ansehen- und Diagnose-Zeilen – keine Nachweise.', 120),
   ('club-starts', 'Club App · Start-Statistik', 'protokoll', 'public', 'kc_club_protokoll', 'zeit', $b$aktion = 'app_start'$b$, 'gelb', 30, 'Die Start-Statistik zeigt danach nur noch 30 Tage.', 130),
   ('zustellung', 'Kommunikation · Zustell-Ereignisse', 'protokoll', 'public', 'kc_communication_delivery_events', 'created_at', null, 'gelb', 60, 'Nachweis, wann eine Nachricht zugestellt wurde (ohne Inhalt).', 140),
-  ('spiegel-laeufe', 'Spiegelung · Laeufe', 'protokoll', 'public', 'kc_db_mirror_runs', 'started_at', null, 'gelb', 8, 'Der Spiegel-Waechter braucht 8 Tage; aeltere Fehler-Laeufe gehen verloren.', 150),
-  ('spiegel-audit', 'Spiegelung und Sicherung · Audit', 'sicherheit', 'public', 'kc_db_mirror_audit', 'happened_at', null, 'gelb', 90, 'Nachweise zu Spiegelung, Sicherung und Aufraeumen.', 210),
+  ('spiegel-laeufe', 'Spiegelung · Läufe', 'protokoll', 'public', 'kc_db_mirror_runs', 'started_at', null, 'gelb', 8, 'Der Spiegel-Wächter braucht 8 Tage; ältere Fehler-Läufe gehen verloren.', 150),
+  ('spiegel-audit', 'Spiegelung und Sicherung · Audit', 'sicherheit', 'public', 'kc_db_mirror_audit', 'happened_at', null, 'gelb', 90, 'Nachweise zu Spiegelung, Sicherung und Aufräumen.', 210),
   ('fremdzugriff', 'Club App · Fremde Anmeldeversuche', 'sicherheit', 'public', 'kc_club_fremdzugriff', 'zeit', null, 'gelb', 1, 'Der letzte Tag bleibt, damit ein laufender Angriff sichtbar bleibt.', 220),
-  ('zugriffswaechter', 'Zugriffs-Waechter · Ereignisse', 'sicherheit', 'kc_internal', 'kc_access_events', 'happened_at', null, 'gelb', 90, 'Meldungen ueber neue Geraete und Konten.', 230)
+  ('zugriffswaechter', 'Zugriffs-Wächter · Ereignisse', 'sicherheit', 'kc_internal', 'kc_access_events', 'happened_at', null, 'gelb', 90, 'Meldungen über neue Geräte und Konten.', 230)
 on conflict (id) do update set titel = excluded.titel, gruppe = excluded.gruppe, schema_name = excluded.schema_name, tabelle = excluded.tabelle,
   zeit_spalte = excluded.zeit_spalte, bedingung = excluded.bedingung, ampel = excluded.ampel, behalten_tage = excluded.behalten_tage,
   hinweis = excluded.hinweis, reihenfolge = excluded.reihenfolge;
@@ -119,8 +119,8 @@ begin
     begin execute format('select count(*) from %s', s.oid::regclass) into v_n; exception when others then v_n := null; end;
     v_sich := v_sich || (select jsonb_build_object('id', 's:' || s.nspname || '.' || s.relname, 'titel', s.relname, 'gruppe', 'sicherung',
       'ampel', case when v_datum is null or v_n is null then 'grau' when v_datum < current_date - 30 then 'gruen' else 'gelb' end,
-      'hinweis', case when x.tabelle is not null then 'Sicherung vom Aufraeumen – verfaellt am ' || to_char(x.ablauf at time zone 'Europe/Berlin', 'DD.MM.YYYY') || '.'
-                      when v_datum < current_date - 30 then 'Sicherungskopie, aelter als 30 Tage.' else 'Sicherungskopie, juenger als 30 Tage.' end,
+      'hinweis', case when x.tabelle is not null then 'Sicherung vom Aufräumen – verfällt am ' || to_char(x.ablauf at time zone 'Europe/Berlin', 'DD.MM.YYYY') || '.'
+                      when v_datum < current_date - 30 then 'Sicherungskopie, älter als 30 Tage.' else 'Sicherungskopie, jünger als 30 Tage.' end,
       'eintraege', v_n, 'loeschbar', v_n, 'aeltester', v_datum, 'bytes', pg_total_relation_size(s.oid), 'entfernen', true,
       'zurueckholbar', x.tabelle is not null)
       from (select 1) e left join kc_internal.kc_aufraeum_sicherung x on x.schema_name = s.nspname and x.tabelle = s.relname);
@@ -143,7 +143,7 @@ begin
                             'gesperrt', v_gesperrt, 'letzter_lauf', v_letzter);
 end $$;
 
--- ---------- Ausfuehren: je Posten eigene Teil-Transaktion; Gelb nur mit Bestaetigung und Sicherung ----------
+-- ---------- Ausfuehren: je Posten eigene Teil-Transaktion; Gelb nur mit Bestätigung und Sicherung ----------
 -- Platz wird nur frei, wenn die Tabelle neu geschrieben wird (behalten → leeren → zurueck). Das geht nur ohne Trigger, Fremdschluessel,
 -- berechnete Spalten und Veroeffentlichung; sonst wird normal geloescht und der Platz von der Datenbank spaeter wiederverwendet (steht im Bericht).
 create or replace function kc_internal.kc_aufraeum_ausfuehren(p_ids text[], p_gelb_ok boolean, p_wer text, p_quelle text)
@@ -154,7 +154,7 @@ declare
   v_lauf bigint; v_posten jsonb := '[]'::jsonb; v_neu boolean; v_sname text; v_sschema text; v_stab text; v_datum date; v_nr int := 0;
   v_summe bigint := 0; v_frei bigint := 0; v_sbytes bigint := 0; v_bericht jsonb; v_titel text;
 begin
-  if p_ids is null or cardinality(p_ids) = 0 then raise exception 'Nichts ausgewaehlt.' using errcode = '22023'; end if;
+  if p_ids is null or cardinality(p_ids) = 0 then raise exception 'Nichts ausgewählt.' using errcode = '22023'; end if;
   if cardinality(p_ids) > 200 then raise exception 'Zu viele Posten.' using errcode = '22023'; end if;
   perform pg_advisory_xact_lock(hashtext('kc_aufraeumen'));
   perform set_config('lock_timeout', '4000', true);
@@ -167,14 +167,14 @@ begin
       v_sschema := split_part(substring(v_id from 3), '.', 1); v_stab := split_part(substring(v_id from 3), '.', 2);
       v_rel := case when v_sschema in ('public', 'kc_internal') and v_stab ~ '^[a-z0-9_]+_sicherung_[0-9]{8}(_[0-9_]+)?$' then to_regclass(format('%I.%I', v_sschema, v_stab)) end;
       if v_rel is null then
-        v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', coalesce(v_stab, v_id), 'status', 'gesperrt', 'grund', 'Keine Sicherungskopie – nichts veraendert.'); continue;
+        v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', coalesce(v_stab, v_id), 'status', 'gesperrt', 'grund', 'Keine Sicherungskopie – nichts verändert.'); continue;
       end if;
       begin v_datum := to_date(substring(v_stab from '_sicherung_([0-9]{8})'), 'YYYYMMDD'); exception when others then v_datum := null; end;
       if v_datum is null then
-        v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', v_stab, 'status', 'gesperrt', 'grund', 'Datum unklar – nichts veraendert.'); continue;
+        v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', v_stab, 'status', 'gesperrt', 'grund', 'Datum unklar – nichts verändert.'); continue;
       end if;
       if v_datum >= current_date - 30 and not coalesce(p_gelb_ok, false) then
-        v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', v_stab, 'ampel', 'gelb', 'status', 'nicht_bestaetigt', 'grund', 'Gelb braucht die Bestaetigung.'); continue;
+        v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', v_stab, 'ampel', 'gelb', 'status', 'nicht_bestaetigt', 'grund', 'Gelb braucht die Bestätigung.'); continue;
       end if;
       begin
         v_vor := pg_total_relation_size(v_rel);
@@ -193,11 +193,11 @@ begin
     -- ---- Register-Posten ----
     select * into r from kc_internal.kc_aufraeum_register where id = v_id and aktiv;
     if not found then
-      v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', v_id, 'status', 'gesperrt', 'grund', 'Steht nicht im Register – nichts veraendert.'); continue;
+      v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', v_id, 'status', 'gesperrt', 'grund', 'Steht nicht im Register – nichts verändert.'); continue;
     end if;
     v_titel := r.titel;
     if r.ampel = 'gelb' and not coalesce(p_gelb_ok, false) then
-      v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', v_titel, 'ampel', 'gelb', 'status', 'nicht_bestaetigt', 'grund', 'Gelb braucht die Bestaetigung.'); continue;
+      v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', v_titel, 'ampel', 'gelb', 'status', 'nicht_bestaetigt', 'grund', 'Gelb braucht die Bestätigung.'); continue;
     end if;
     v_rel := to_regclass(format('%I.%I', r.schema_name, r.tabelle));
     if v_rel is null or not exists (select 1 from pg_attribute a where a.attrelid = v_rel and a.attname = r.zeit_spalte and not a.attisdropped) then
@@ -218,7 +218,7 @@ begin
       execute format('select count(*) from %s where %s', v_rel, v_cond) into v_n;
       if v_n = 0 then
         v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', v_titel, 'ampel', r.ampel, 'status', 'nichts', 'geloescht', 0, 'bytes_vorher', v_vor, 'bytes_nachher', v_vor,
-                                                   'grund', 'Nichts aelter als ' || r.behalten_tage || ' Tage.');
+                                                   'grund', 'Nichts älter als ' || r.behalten_tage || ' Tage.');
       else
         v_sname := null;
         if r.ampel = 'gelb' then
@@ -246,7 +246,7 @@ begin
       end if;
     exception when others then
       v_posten := v_posten || jsonb_build_object('id', v_id, 'titel', v_titel, 'ampel', r.ampel, 'status', 'fehler',
-        'grund', case when sqlstate = '55P03' then 'Gerade in Benutzung – nichts veraendert, bitte spaeter noch einmal.' else left(sqlerrm, 200) end);
+        'grund', case when sqlstate = '55P03' then 'Gerade in Benutzung – nichts verändert, bitte später noch einmal.' else left(sqlerrm, 200) end);
     end;
   end loop;
 
@@ -279,7 +279,7 @@ returns jsonb language plpgsql security definer set search_path = pg_catalog, pu
 declare x kc_internal.kc_aufraeum_sicherung%rowtype; v_quelle regclass; v_ziel regclass; v_n bigint;
 begin
   select * into x from kc_internal.kc_aufraeum_sicherung where schema_name = 'kc_internal' and tabelle = p_tabelle;
-  if not found then raise exception 'Diese Sicherung stammt nicht vom Aufraeumen.' using errcode = '22023'; end if;
+  if not found then raise exception 'Diese Sicherung stammt nicht vom Aufräumen.' using errcode = '22023'; end if;
   v_quelle := to_regclass(format('kc_internal.%I', x.tabelle));
   v_ziel := to_regclass(format('%I.%I', x.quelle_schema, x.quelle_tabelle));
   if v_quelle is null or v_ziel is null then raise exception 'Sicherung oder Ziel fehlt.' using errcode = '22023'; end if;
@@ -343,7 +343,7 @@ grant execute on function public.kc_aufraeumen(text, jsonb) to authenticated, se
 -- Pruefregister (KC-SECURITY-DEFINER-REGISTER): die Funktion ist fuer angemeldete Programme aufrufbar und prueft selbst.
 insert into public.kc_security_reviewed_exceptions (object_schema, object_name, object_type, finding_code, decision, reason, reviewed_at, review_after, active)
 select 'public', 'kc_aufraeumen', 'function', 'security_definer_authenticated_execute', 'accepted_required',
-       'KICC-F-118 19.12.2026: verlangt service_role (Club-Server, prueft nur Admin) oder auth.uid() als aktiver KC-System-Check-Operator mit Rolle superadmin/admin; leert nur Posten aus kc_internal.kc_aufraeum_register, Gelb nur mit Bestaetigung und Sicherung. Kein anon.',
+       'KICC-F-118 19.12.2026: verlangt service_role (Club-Server, prueft nur Admin) oder auth.uid() als aktiver KC-System-Check-Operator mit Rolle superadmin/admin; leert nur Posten aus kc_internal.kc_aufraeum_register, Gelb nur mit Bestätigung und Sicherung. Kein anon.',
        now(), now() + interval '6 months', true
  where not exists (select 1 from public.kc_security_reviewed_exceptions r
                     where r.object_schema = 'public' and r.object_name = 'kc_aufraeumen' and r.finding_code = 'security_definer_authenticated_execute' and r.active);
