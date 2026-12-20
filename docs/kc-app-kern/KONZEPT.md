@@ -213,7 +213,7 @@ Aufbau-Istzeiten) – das wird bei der Inventur (Stufe 0) aufgelistet.
 | Punkt | Bewertung |
 |---|---|
 | Supabase Free | nur **2 aktive kostenlose Projekte je Konto** → jedes Projekt (und jeder Franchisenehmer) eigenes Konto. Kostenlose Projekte werden bei Inaktivität pausiert → KICC überwacht. |
-| **Frooters ist eine Firma** | Arbeitszeiten (Stechuhr) und Hygiene-Nachweise sind **Pflicht-Aufzeichnungen**. Kostenloser Tarif hat keine Zusage zur Verfügbarkeit. Vorschlag: Start kostenlos (Pilot Ochtrup), vor dem Echtbetrieb entscheidet Frooters, ob es für **sein eigenes** Konto einen bezahlten Tarif will. Die App selbst bleibt ohne kostenpflichtige Abhängigkeit (AGENTS Regel 6). Spiegel in Neon + Notbetrieb mildern das Risiko. |
+| **Frooters ist eine Firma** | Arbeitszeiten (Stechuhr) und Hygiene-Nachweise sind **Pflicht-Aufzeichnungen**. Kostenloser Tarif hat keine Zusage zur Verfügbarkeit. **Entschieden (20.12.2026): Start mit den kostenlosen Tarifen.** Ein Wechsel auf einen bezahlten Tarif ist später allein Sache von Frooters für **sein eigenes** Konto. Die App selbst bleibt ohne kostenpflichtige Abhängigkeit (AGENTS Regel 6). Spiegel in Neon + Notbetrieb mildern das Risiko. |
 | Neon, Cloudflare Pages, B2, Mail | kostenlos je Konto; Grenzen vor dem Start neu prüfen |
 
 ## 8. Datenschutz und Zuständigkeit
@@ -262,9 +262,9 @@ Alles andere folgt nach dem Pilotstart, ohne den Pilot zu stören.
 |---|---|---|
 | bis 29.12.2026 | Vorrang: Jahreswechsel-Gruß der Club-App (Termin steht). Parallel Stufe 0: Inventur, Modul-Katalog, Abgleich mit Frooters-Modulauswahl | Modul-Katalog Entwurf |
 | 30.12.–10.01. | Stufen 1–4 im Pilot-Umfang: Projekt-Profil (Köcheclub unverändert), Texte/Wortschatz für alle Pilot-Bereiche, Modul-Schalter, Technik aus Profil | Musterprojekt läuft ohne „Köcheclub“ |
-| 11.01.–17.01. | Stufe 5 (Standorte, Rollen je Standort) und Modul „Dienste“ (Abschnitt 6a) mit Stechuhr und Abwesenheit; Hygiene-Tagesliste und Rezepte aus der Testversion übernehmen | **Vorführstand „frooters Ochtrup“** auf einem Test-Supabase mit Beispieldaten |
+| 11.01.–17.01. | Stufe 5 (Standorte, Rollen je Standort) und Modul „Dienste“ (Abschnitt 6a) mit Stechuhr und Abwesenheit; Hygiene-Tagesliste und Rezepte aus der Testversion übernehmen | **Vorführstand „frooters Ochtrup“** mit Beispieldaten (auf dem Frooters-Projekt, falls schon angelegt, sonst im Browser) |
 | **19.01.2027** | **Besprechung in Ochtrup** (siehe unten) | Abläufe abgenommen, Daten und Konten geklärt |
-| 20.01.–29.01. | Änderungen aus der Besprechung; Frooters-Konten (Supabase/Neon/Cloudflare) einrichten; echte Daten einspielen (Mitarbeiter aus Excel, Öffnungszeiten, Geräte, Hygieneregeln, Rezepte); Einweisung Shopleitung | Pilot startklar |
+| 20.01.–29.01. | Änderungen aus der Besprechung; Frooters-Konten fertig einrichten (Supabase/Neon/Cloudflare, kostenlos, siehe unten); echte Daten einspielen (Mitarbeiter aus Excel, Öffnungszeiten, Geräte, Hygieneregeln, Rezepte); Einweisung Shopleitung | Pilot startklar |
 | **Ende Januar 2027** | **Pilotstart Ochtrup** | Echtbetrieb |
 | Februar | Pilot begleiten; Stufe 6 (Einrichtungs-Assistent) und Rest der Stufen 1–5 | – |
 | danach | weitere Filialen, PC-Version voll, Englisch, Billard-Verein, Franchise, Köcheclub-Umzug von DP2 | nach Abschnitt 9 |
@@ -277,13 +277,29 @@ Hygiene-Tagesliste mit Kontrolle, Rezepte mit Allergenen, Nachrichten, Pinnwand,
 **Sicherheitsnetz im Pilot:** Die ersten 2–4 Wochen laufen Excel-Plan und Stundenzettel **parallel** weiter.
 Erst wenn die Zahlen übereinstimmen, wird umgestellt (Arbeitszeit-Aufzeichnung ist Pflicht – es darf keine Lücke entstehen).
 
+### Konten für Frooters (gemeinsam anlegen, kostenlos)
+
+| Punkt | Festlegung |
+|---|---|
+| Wer legt an | Hansi **gemeinsam mit Frooters** |
+| Inhaber der Konten | **Frooters** (Firmen-E-Mail, nicht privat) – Hansi wird als Mitglied/Entwickler eingeladen. So gehören die Daten der Firma, und bei einem Wechsel des Betreuers bleibt alles dort |
+| Tarif | Supabase Free, Neon Free (später Cloudflare Pages Free für die Adresse) |
+| Region | Frankfurt (Supabase eu-central-1, Neon aws-eu-central-1) – Daten bleiben in Deutschland |
+| Absicherung | Zwei-Faktor-Anmeldung bei beiden Konten; Zugangsdaten nur im Passwort-Manager, nie im Repo, Chat oder in der App (AGENTS Regel 15) |
+| Danach | Einrichtung wie Abschnitt 5.6: Migrationen, Edge Function, Zeitplaner, Secrets im Vault, erste Sicherung und Spiegel prüfen, im KICC registrieren |
+| Grenzen beachten | kostenloses Supabase-Projekt pausiert bei längerer Inaktivität → KICC überwacht; Speicher-/Rechenzeit-Grenzen bei Neon im Blick behalten |
+
+Wann: am besten **vor** der Besprechung (dann zeigt die Vorführung schon auf dem echten Frooters-Projekt mit Beispieldaten),
+spätestens **bei** der Besprechung am 19.01. Bis dahin läuft die Vorführversion mit Beispieldaten im Browser (wie die heutige Testversion) –
+dafür wird kein zusätzliches Supabase-Projekt gebraucht.
+
 ### Besprechung 19.01.2027, 09:00, Ochtrup – Vorschlag Tagesordnung
 
 1. Vorführung des Pilotstands am Handy, Tablet und PC – je Rolle (Mitarbeiter, Aushilfe, Shopleitung, Inhaber)
 2. Ablauf Dienstplanung: Wunschphase, Freigabe, Tausch, Stechuhr, Bestätigung „Woche passt“
 3. Hygiene: Tagesliste, Geräte in Ochtrup, Rolle des externen Beraters
 4. Rezepte und Allergene: wer pflegt, was gibt es schon
-5. Konten und Kosten: Frooters legt Supabase/Neon/Cloudflare an, kostenloser oder bezahlter Tarif
+5. Konten: Supabase und Neon **gemeinsam anlegen** (kostenlose Tarife), falls nicht schon vorher geschehen
 6. Datenschutz: AV-Vertrag, Datenschutzinformation für Mitarbeiter
 7. Pilotstart: Termin, Einweisung, Parallelbetrieb, Ansprechpartner vor Ort
 8. Frootie „mit Änderungen“ – welche?
@@ -308,7 +324,7 @@ Name der Shopleitung/Stellvertretung, gewünschtes Format des Steuerberaters (CS
 1. ~~Name des Kerns~~ **entschieden 20.12.2026: KC-App-Kern.** Offen: ob das Repo KC-Clubapp später umbenannt wird.
 2. ~~Frooters Pilot~~ **entschieden 20.12.2026:** Pilot Ochtrup Ende Januar 2027 auf dem KC-App-Kern (früher, wenn fertig); Besprechung 19.01.2027, 09:00, Ochtrup (Abschnitt 9a).
 3. ~~Dienstplanung~~ **entschieden 20.12.2026:** Frooters plant direkt in der App (Abschnitt 6a); der Köcheclub zieht später ebenfalls von DP2 um (Stufe 12).
-4. **Frooters-Konten:** Legt Frooters Supabase/Neon/Cloudflare selbst an (empfohlen), und wer ist dort technischer Ansprechpartner?
-5. **Bezahlter Tarif für Frooters** vor dem Echtbetrieb: Entscheidung von Frooters (siehe Abschnitt 7)?
+4. ~~Frooters-Konten~~ **entschieden 20.12.2026:** Supabase und Neon werden **gemeinsam mit Frooters** angelegt. Offen: wer bei Frooters technischer Ansprechpartner ist.
+5. ~~Tarif~~ **entschieden 20.12.2026:** erst einmal die kostenlosen Tarife.
 6. **Billard-Verein:** Welche Funktionen zuerst (Tische, Liga, Turniere, Training, Beiträge)? Gibt es ein Liga-Portal zum Anbinden?
 7. **Frootie „mit Änderungen“** (Fragebogen Nr. 14): Welche Änderungen?
