@@ -110,10 +110,9 @@ Zwei Schalter: **Profil** (was das Projekt bekommen kann) und **Admin in der App
 
 ### 5.3 Ein Modul – mehrere Quellen (Adapter)
 
-Beispiel **Dienstplanung**: Der Köcheclub bekommt seine Dienste aus dem externen Programm DP2 (`kc_dp_plan_published`).
-Frooters plant direkt in der App (Wünsche, Besetzungsmatrix, Springer – fertige Logik mit Tests in `frooters-team-app/logik.js`).
-Daraus wird **ein** Modul „Dienste“ mit zwei Adaptern: `dp2` (extern) und `intern`. Gleiche Anzeige, gleiche Erinnerungen, gleicher Tausch,
-gleiche Stechuhr – keine zwei Dienstplan-Welten (AGENTS Regel 3 und 18). Genauso später: Kasse (`kc-kasse` ↔ `gastronovi`).
+Externe Programme werden über Adapter angebunden (AGENTS Regel 18), z. B. Kasse (`kc-kasse` ↔ `gastronovi`).
+**Die Dienstplanung ist davon ausdrücklich ausgenommen:** Sie gehört **in** die App – siehe Abschnitt 6a.
+Der Adapter `dp2` bleibt nur als Übergang, solange der Köcheclub noch mit DP2 arbeitet.
 
 ### 5.4 Datenbanken je Projekt
 
@@ -156,6 +155,59 @@ ersten Admin-Zugang erzeugen → Klick-Rundgang, Sicherung und Spiegel prüfen �
   die **Modulauswahl des CEO**, die **Antworten aus dem Fragebogen**, Frootie und Logo.
 - Ihr Repo wird nach der Ablösung archiviert (nicht gelöscht).
 
+## 6a. Dienstplanung ohne Umweg (Lehre aus DP2 + Club-App)
+
+### Wie es heute beim Köcheclub ist
+
+DP2 kam zuerst. Den Mitgliedern war es zu kompliziert, deshalb kam die Club-App als einfacher Zugang dazu. Seitdem gibt es
+**zwei Programme mit zwei Datenbeständen**, die über rund 20 Übergabe-Tabellen miteinander reden:
+
+```
+Mitglied (App) ──Wunsch──► Posteingang (kc_dp_wish_inbox) ──► Planer übernimmt in DP2
+DP2 ──„veröffentlichen“──► Kopie Plan (kc_dp_plan_published, …days_published) ──► App zeigt Dienste
+App/Stechuhr ──► Ist-Zeiten (kc_dp_stempel, …hour_reports) ──► Planer prüft in DP2
+DP2 ──„veröffentlichen“──► Kopie Konto (kc_dp_konto_published) ──► App zeigt Kontoauszug („⏳ vorläufig“ bis dahin)
+```
+
+Folge: Für fast alles, was ein Mitglied sehen soll, muss der Planer **erst in DP2 etwas tun und dann freischalten**.
+Vergisst er das, ist die App veraltet. Jede neue Funktion braucht eine weitere Übergabe-Tabelle. Fehler entstehen an den Übergängen.
+
+### Wie es bei Frooters (und im Kern) sein wird
+
+**Grundsatz: Ein Programm, ein Datenbestand, keine Kopien.** Mitarbeiter, Shopleitung und Zentrale arbeiten in **derselben App**
+(Handy oder PC-Ansicht) auf **denselben Daten**. Es gibt keine Veröffentlichungs-Kopien und keinen Posteingang.
+
+| Vorgang | heute Köcheclub (DP2 + App) | Frooters / Kern |
+|---|---|---|
+| Wunsch eintragen | App → Posteingang → Planer übernimmt in DP2 | Wunsch steht **sofort** beim Planer in der Planung |
+| Plan erstellen | in DP2, separates Programm | in der App (PC-Ansicht), Vorschlag automatisch aus Wünschen, Besetzung, Springern |
+| Plan sichtbar machen | „veröffentlichen“ in DP2 → Kopie → App | **ein Knopf „Woche freigeben“** in der App; der Plan selbst bekommt nur den Zustand *Entwurf → freigegeben* |
+| Änderung nach Freigabe | in DP2 ändern, erneut veröffentlichen | ändern – Betroffene sehen es **sofort** und bekommen eine Mitteilung |
+| Ist-Zeit | Stechuhr/Rückmeldung → Planer prüft in DP2 | Stempel **ist** die Ist-Zeit; Abweichungen landen bei der Shopleitung in einer Liste „✓ passt / ✏️ ändern“ |
+| Kontoauszug / Stundenkonto | erst nach Veröffentlichung aus DP2, vorher „⏳ vorläufig“ | **immer live** aus Plan + Stempel berechnet; je Tag sichtbar *gestempelt / bestätigt / geändert*, ohne Freischalten |
+| Steuerberater | – | Monatsliste auf Knopfdruck aus denselben Daten |
+
+**Regeln, damit es einfach bleibt:**
+
+1. **Kein Freischalten von Daten, nur Zustände.** Freigegeben wird höchstens der Wochenplan (eine Entscheidung, ein Knopf), nie einzelne Kopien.
+2. **Was automatisch geht, geht automatisch:** Wunschphase öffnet und schließt nach Kalender, Erinnerungen an fehlende Wünsche,
+   Planvorschlag, Lückenliste, Stundenkonto, Mitteilungen bei Änderungen.
+3. **Bestätigen in Sammelschritten:** Die Shopleitung sieht nur Abweichungen (vergessen zu stempeln, zu lange Pause, Überstunden)
+   und bestätigt den Rest mit einem Tipp „Woche passt“. Was nicht bestätigt ist, wird deutlich als *nicht bestätigt* gezeigt – nie als OK (AGENTS Regel 11).
+4. **Eine Bedienoberfläche für alle Rollen.** Der Planer braucht kein zweites Programm; die PC-Ansicht ist dieselbe App mit mehr Platz.
+5. **Keine Übergabe-Tabellen** zwischen Programmteilen. Neue Funktionen lesen die gleichen Tabellen (Dienste, Wünsche, Stempel, Abwesenheiten).
+
+Grundlage ist die schon fertige Planungslogik der Frooters-Testversion (`logik.js`: Vorschlag aus Wünschen, Besetzungsmatrix,
+Springer, Urlaubskonto, Stechuhr-Regeln, mit Tests). Sie wird das Modul **„Dienste“** im Paket Filialbetrieb – gebaut so, dass auch ein Verein es nutzen kann.
+
+### Und der Köcheclub?
+
+Erst einmal bleibt alles, wie es ist (AGENTS Regel 1) – DP2 läuft über den Adapter `dp2` weiter.
+**Später** (eigene Stufe, nur nach Freigabe) kann der Köcheclub auf das neue Modul „Dienste“ umziehen: DP2-Daten einmalig übernehmen,
+eine Saison parallel prüfen, dann DP2 abschalten. Danach entfällt auch beim Köcheclub das „erst DP2, dann freischalten“.
+Dafür muss das Modul vorher alles können, was der Köcheclub heute in DP2 nutzt (Stand/Markt, Sondereinsätze, km, Fahrgemeinschaften,
+Aufbau-Istzeiten) – das wird bei der Inventur (Stufe 0) aufgelistet.
+
 ## 7. Kosten (Zero-Cost-Check)
 
 | Punkt | Bewertung |
@@ -184,11 +236,12 @@ Vorher Sicherungszweig, nach jeder Stufe alle Tests + Klick-Rundgang, Rückweg w
 | 4 | Technik aus Profil, Adapter „nicht vorhanden“ für DP2/Kasse/KC Manager | App läuft gegen leeres Supabase |
 | 5 | **Kern-Erweiterung Organisation**: Einheiten, Standorte, Personenarten, Rollen je Einheit (Verein = 1 Einheit) | Köcheclub unverändert, Musterfirma mit 3 Standorten läuft |
 | 6 | Einrichtungs-Assistent, Paketbau je Projekt, KICC-Registrierung | Musterprojekt an einem Nachmittag aufgesetzt |
-| 7 | **Frooters Pilot Ochtrup**: Paket Filialbetrieb (Einsatzplanung mit Adapter `intern`, Stechuhr, Abwesenheit, Hygiene, Rezepte) aus der Testversion übernommen | Pilot im Echtbetrieb, nur eigene Filialen |
+| 7 | **Frooters Pilot Ochtrup**: Paket Filialbetrieb – Modul „Dienste“ direkt in der App (ohne Freischalt-Kopien, Abschnitt 6a), Stechuhr, Abwesenheit, Hygiene, Rezepte; Logik aus der Testversion übernommen | Pilot im Echtbetrieb, nur eigene Filialen |
 | 8 | **Billard-Verein**: Profil + Paket Verein + Fach Billard (Tische, Spielbetrieb, Turniere, Rangliste) | Billard-App im Probebetrieb |
 | 9 | Frooters weitere Filialen, PC-Version, Englisch | alle Frooters-Filialen |
 | 10 | **Franchise**: Datenquellen-Registry, je Franchisenehmer eigene Datenbanken | erster Franchisenehmer angeschlossen |
 | 11 | Öffentliche Leseseite (Frooters-Kunden: Produkte, Allergene) | später, nach Freigabe |
+| 12 | **Köcheclub zieht von DP2 auf das Modul „Dienste“ um** (optional): Daten übernehmen, eine Saison parallel, dann DP2 abschalten | kein „erst DP2, dann freischalten“ mehr |
 
 Ehrlich zum Aufwand: Stufen 0–6 sind der große Brocken (viele tausend gleichartige Stellen, gut automatisch prüfbar).
 Danach ist ein neues Projekt überwiegend Konfiguration; Arbeit macht nur, was es fachlich wirklich neu gibt.
@@ -210,7 +263,8 @@ nie als Sonderweg im Code eines Projekts. Dann kann jedes andere Projekt sie sp�
 
 1. **Name des Kerns** (z. B. „KC-App-Kern“) und ob das Repo KC-Clubapp später umbenannt wird – oder Name egal, Hauptsache ein Repo.
 2. **Frooters Pilot:** Soll Ochtrup zuerst mit dem Kern starten (Stufe 7 nach 0–6) – oder eilt es so, dass der Pilot vorher noch auf der Testversion laufen muss?
-3. **Dienstplanung:** Einverstanden, dass DP2 (Köcheclub) und die Frooters-Planung **ein** Modul mit zwei Adaptern werden?
+3. **Dienstplanung:** Einverstanden, dass Frooters ohne DP2 direkt in der App plant (Abschnitt 6a)? Und soll der Köcheclub später
+   ebenfalls von DP2 umziehen (Stufe 12) – oder bleibt DP2 dort dauerhaft?
 4. **Frooters-Konten:** Legt Frooters Supabase/Neon/Cloudflare selbst an (empfohlen), und wer ist dort technischer Ansprechpartner?
 5. **Bezahlter Tarif für Frooters** vor dem Echtbetrieb: Entscheidung von Frooters (siehe Abschnitt 7)?
 6. **Billard-Verein:** Welche Funktionen zuerst (Tische, Liga, Turniere, Training, Beiträge)? Gibt es ein Liga-Portal zum Anbinden?
