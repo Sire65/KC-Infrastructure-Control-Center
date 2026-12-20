@@ -203,7 +203,7 @@ Springer, Urlaubskonto, Stechuhr-Regeln, mit Tests). Sie wird das Modul **„Die
 ### Und der Köcheclub?
 
 Erst einmal bleibt alles, wie es ist (AGENTS Regel 1) – DP2 läuft über den Adapter `dp2` weiter.
-**Später** (eigene Stufe, nur nach Freigabe) kann der Köcheclub auf das neue Modul „Dienste“ umziehen: DP2-Daten einmalig übernehmen,
+**Entschieden (20.12.2026):** Der Köcheclub zieht **später ebenfalls** auf das Modul „Dienste“ um (Stufe 12): DP2-Daten einmalig übernehmen,
 eine Saison parallel prüfen, dann DP2 abschalten. Danach entfällt auch beim Köcheclub das „erst DP2, dann freischalten“.
 Dafür muss das Modul vorher alles können, was der Köcheclub heute in DP2 nutzt (Stand/Markt, Sondereinsätze, km, Fahrgemeinschaften,
 Aufbau-Istzeiten) – das wird bei der Inventur (Stufe 0) aufgelistet.
@@ -241,7 +241,7 @@ Vorher Sicherungszweig, nach jeder Stufe alle Tests + Klick-Rundgang, Rückweg w
 | 9 | Frooters weitere Filialen, PC-Version, Englisch | alle Frooters-Filialen |
 | 10 | **Franchise**: Datenquellen-Registry, je Franchisenehmer eigene Datenbanken | erster Franchisenehmer angeschlossen |
 | 11 | Öffentliche Leseseite (Frooters-Kunden: Produkte, Allergene) | später, nach Freigabe |
-| 12 | **Köcheclub zieht von DP2 auf das Modul „Dienste“ um** (optional): Daten übernehmen, eine Saison parallel, dann DP2 abschalten | kein „erst DP2, dann freischalten“ mehr |
+| 12 | **Köcheclub zieht von DP2 auf das Modul „Dienste“ um** (entschieden 20.12.2026): Daten übernehmen, eine Saison parallel, dann DP2 abschalten | kein „erst DP2, dann freischalten“ mehr |
 
 Ehrlich zum Aufwand: Stufen 0–6 sind der große Brocken (viele tausend gleichartige Stellen, gut automatisch prüfbar).
 Danach ist ein neues Projekt überwiegend Konfiguration; Arbeit macht nur, was es fachlich wirklich neu gibt.
@@ -256,6 +256,7 @@ nie als Sonderweg im Code eines Projekts. Dann kann jedes andere Projekt sie sp�
 - [ ] Musterprojekt (Verein) und Musterfirma (Filialbetrieb) laufen mit nur Kern und mit allen Modulen, alle Tests grün.
 - [ ] Neues Projekt ohne Code-Änderung mit dem Einrichtungs-Assistenten aufsetzbar.
 - [ ] Jede Instanz: eigene Datenbanken, RLS überall, Sicherung + Spiegel geprüft, im KICC sichtbar, Zero-Cost-Check bestanden.
+- [ ] Köcheclub von DP2 auf das Modul „Dienste“ umgezogen, DP2 abgeschaltet, keine Übergabe-Tabellen `kc_dp_*_published` mehr in Gebrauch.
 - [ ] Frooters-Testversion abgelöst, ihre Fachlogik mit Tests im Paket Filialbetrieb.
 - [ ] Doku: Modul-Katalog, Profil-Beschreibung, Einrichtungs-Anleitung, Rückweg.
 
@@ -263,8 +264,7 @@ nie als Sonderweg im Code eines Projekts. Dann kann jedes andere Projekt sie sp�
 
 1. **Name des Kerns** (z. B. „KC-App-Kern“) und ob das Repo KC-Clubapp später umbenannt wird – oder Name egal, Hauptsache ein Repo.
 2. **Frooters Pilot:** Soll Ochtrup zuerst mit dem Kern starten (Stufe 7 nach 0–6) – oder eilt es so, dass der Pilot vorher noch auf der Testversion laufen muss?
-3. **Dienstplanung:** Einverstanden, dass Frooters ohne DP2 direkt in der App plant (Abschnitt 6a)? Und soll der Köcheclub später
-   ebenfalls von DP2 umziehen (Stufe 12) – oder bleibt DP2 dort dauerhaft?
+3. ~~Dienstplanung~~ **entschieden 20.12.2026:** Frooters plant direkt in der App (Abschnitt 6a); der Köcheclub zieht später ebenfalls von DP2 um (Stufe 12).
 4. **Frooters-Konten:** Legt Frooters Supabase/Neon/Cloudflare selbst an (empfohlen), und wer ist dort technischer Ansprechpartner?
 5. **Bezahlter Tarif für Frooters** vor dem Echtbetrieb: Entscheidung von Frooters (siehe Abschnitt 7)?
 6. **Billard-Verein:** Welche Funktionen zuerst (Tische, Liga, Turniere, Training, Beiträge)? Gibt es ein Liga-Portal zum Anbinden?
