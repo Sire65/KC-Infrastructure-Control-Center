@@ -1,0 +1,135 @@
+# Club-App: Jahreswechsel-Gruß – Konzept
+
+**Status:** Vorschlag (Konzept, noch nicht umgesetzt) · **Stand:** 20.12.2026
+**Feature-ID:** wird im Repo KC-Clubapp vergeben (Platzhalter `CLUB-F-JW`)
+**Ziel-Release:** spätestens 29.12.2026 als FINAL ausgeliefert, damit alle Handys das Update vor Silvester haben.
+
+## 1. Idee in einem Satz
+
+Wer am **31.12.** die Club-App öffnet, bekommt von Twinkey 🧑‍🍳 einen persönlichen **„Guten Rutsch“-Spruch**;
+wer am **1.1.** die App öffnet, bekommt **„Frohes neues Jahr!“** mit ein paar **aufbauenden Worten** für das neue Jahr.
+
+## 2. So sieht es das Mitglied
+
+```
+┌──────────────────────────────────┐
+│            🧑‍🍳  🥂                │
+│                                  │
+│   Hallo Hansi!                   │
+│                                  │
+│   Das Jahr ist fast gar – jetzt  │
+│   nur noch kurz ruhen lassen.    │
+│   Komm gut rüber und rutsch gut  │
+│   ins neue Jahr!                 │
+│                                  │
+│   Dein Köcheclub Werne           │
+│                                  │
+│   [ 🔊 Vorlesen ]                │
+│   [   Danke, dir auch! 🥂   ]    │
+└──────────────────────────────────┘
+```
+
+- Erscheint als **Karte über dem Startbild** direkt nach dem Öffnen bzw. Einloggen – in einfacher und erweiterter Ansicht.
+- **Ein großer Knopf** zum Schließen („Danke, dir auch! 🥂“ bzw. „Danke, dir auch! 🎉“), dazu 🔊 Vorlesen (vorhandene Vorlese-Funktion).
+- Passt sich den vorhandenen Designs an (Küchengrün, Nordsee, Lagune, Nachtmodus, große Schrift).
+- Kleine Animation: an Silvester sanft funkelnde Sterne, an Neujahr Konfetti und hüpfende Kochmützen (wie im Werbefilm).
+  **Kein Knall-Feuerwerk** (Rücksicht auf Geräusch-Empfindliche). Bei „Bewegung reduzieren“ im Handy: keine Animation.
+
+## 3. Zeitregeln
+
+| Zeitraum (Uhrzeit Deutschland, Europe/Berlin) | Was erscheint |
+|---|---|
+| 31.12. 00:00 – 23:59 | Silvester-Gruß „Guten Rutsch“ |
+| 31.12. ab 23:00 bei geöffneter App | zusätzlich kleiner Countdown „Noch 42 Minuten bis 2027“ in der Karte |
+| genau 00:00, App ist offen | Karte wechselt **live** zum Neujahrs-Gruß (Konfetti) |
+| 1.1. 00:00 – 23:59 | Neujahrs-Gruß „Frohes neues Jahr“ + aufbauende Worte |
+| *Option:* 2.1. – 6.1. | „Nachträglich ein frohes neues Jahr!“ für alle, die am 1.1. nicht drin waren |
+| sonst | nichts |
+
+- **Einmal pro Tag und Gerät**: Wer die Karte geschlossen hat, sieht sie am selben Tag nicht noch einmal.
+  Wer Silvester und Neujahr reinschaut, bekommt **beide** Grüße.
+- Das Jahr wird **automatisch** berechnet (kein „2027“ fest im Code) – die Funktion läuft jedes Jahr wieder.
+- Zeit kommt aus der Zeitzone Europe/Berlin (nicht aus der Handy-Zeitzone im Urlaub).
+
+## 4. Die Sprüche
+
+Pro Tag wird **ein Spruch zufällig** gezogen – aber pro Mitglied fest (gleicher Spruch bei jedem Öffnen an diesem Tag,
+damit er nicht „springt“). `{Vorname}` wird durch den Vornamen ersetzt; ist keiner bekannt, steht dort „Hallo du!“.
+
+### Silvester – „Guten Rutsch“
+
+1. Hallo {Vorname}! 🥂 Das Jahr ist fast gar – jetzt nur noch kurz ruhen lassen. Komm gut rüber und rutsch gut ins neue Jahr!
+2. Letzter Gang des Jahres, {Vorname}! Wir wünschen dir einen guten Rutsch – und dass du mit einem Lächeln ins neue Jahr stolperst. 🎉
+3. Rezept für heute Nacht: eine Prise Ruhe, ein Schuss Freude und gute Leute drumherum. Guten Rutsch, {Vorname}!
+4. Danke, dass du dieses Jahr dabei warst, {Vorname}! Ob am Herd, am Stand oder im Chat – ohne dich wär's nur halb so lecker. Guten Rutsch!
+5. Der Kochlöffel hat Feierabend. 🥄 Genieß den Abend, pass gut auf dich auf und rutsch gut rüber, {Vorname}!
+6. Bevor die Uhr zwölf schlägt: Schön, dass es dich gibt, {Vorname}. Einen guten Rutsch vom ganzen Köcheclub!
+
+### Neujahr – „Frohes neues Jahr“ + aufbauende Worte
+
+Überschrift immer: **„Frohes neues Jahr, {Vorname}! 🎆“** – darunter einer dieser Texte:
+
+1. {Jahr} ist wie ein frisches, leeres Schneidebrett. Was du drauflegst, bestimmst du – und wir sind an deiner Seite.
+2. Nicht jedes Rezept gelingt beim ersten Mal. Aber mit Geduld, guten Zutaten und Freunden wird es am Ende richtig gut. Auf ein starkes Jahr!
+3. Du musst das neue Jahr nicht perfekt machen. Es reicht, wenn du es mit Herz machst – so wie du kochst.
+4. Gemeinsam kochen, gemeinsam helfen: Das bleibt auch {Jahr} unser Rezept. Schön, dass du dazugehörst!
+5. Kleine Schritte zählen auch. Eine Zwiebel nach der anderen – und plötzlich steht ein ganzes Menü auf dem Tisch.
+6. Was auch kommt: Du bist nicht allein. Im Köcheclub ist immer ein Platz am Tisch für dich frei.
+7. Möge dein Jahr gut gewürzt sein: viel Freude, eine Prise Mut – und Sorgen höchstens messerspitzenweise.
+
+Unterschrift unter jedem Gruß: **„Dein Köcheclub Werne“** (Option: „Euer Vorstand“).
+
+## 5. Technik (Vorschlag für KC-Clubapp)
+
+**Kein Server, keine neue Tabelle, keine Kosten.** Alles läuft im Handy.
+
+- **Grußkalender als Registry** statt fest verdrahtetem Silvester-Code (AGENTS Regel 4):
+  `teile/anlass-gruesse.json` mit Einträgen `{ id, von, bis, titel, texte[], knopf, animation }`.
+  Jahreswechsel ist der erste Eintrag; später lassen sich ohne neuen Code z. B. Ostern, Weihnachtsmarkt-Start
+  oder Club-Geburtstag (seit 1991) ergänzen.
+- **Baustein** `teile/anlass-gruss.js`: beim Start und einmal pro Minute prüfen „Welcher Anlass gilt jetzt?“
+  → Karte zeigen, falls heute noch nicht geschlossen.
+- **Merker nur lokal** (`localStorage`, Schlüssel z. B. `kc-gruss-silvester-2026`): Es wird **nichts** an den Server gemeldet,
+  niemand sieht, wer wann den Gruß gelesen hat. Vorname kommt aus dem schon geladenen eigenen Profil.
+- **Fester Spruch pro Tag:** Auswahl über einfache Prüfsumme aus (Mitglieds-ID + Datum) – kein Speichern nötig.
+- **Abschalten:** In Einstellungen ein Schalter „🎉 Grüße zu besonderen Tagen“ (Standard: an) – z. B. für Mitglieder,
+  denen gerade nicht nach Feiern ist.
+- **Barrierefrei:** Karte als Dialog mit Fokus auf dem Knopf, Vorlesen, große Schrift, Kontrast in allen Designs,
+  `prefers-reduced-motion` beachtet.
+- **Offline:** Texte liegen im App-Paket (Service-Worker-Cache) – der Gruß kommt auch ohne Netz.
+- Keine Änderung an Chat, Nachrichten oder Mitgliederdaten (AGENTS Regel 19 bleibt unberührt).
+
+## 6. Tests (Playwright, mit gestellter Uhr)
+
+| Nr. | Fall | Erwartung |
+|---|---|---|
+| T1 | 31.12. 10:00 öffnen | Silvester-Karte mit Vorname |
+| T2 | Karte schließen, App neu laden | keine Karte mehr am selben Tag |
+| T3 | 31.12. 23:59:50 App offen, Uhr läuft weiter | Karte wechselt um 00:00 zu Neujahr |
+| T4 | 1.1. 09:00 öffnen | Neujahrs-Karte, Jahr = neues Jahr |
+| T5 | 2.1. öffnen (ohne Option) | keine Karte |
+| T6 | 30.12. öffnen | keine Karte |
+| T7 | gleicher Tag, zweimal öffnen | gleicher Spruch |
+| T8 | kein Vorname im Profil | „Hallo du!“ |
+| T9 | Schalter „Grüße“ aus | keine Karte |
+| T10 | Bewegung reduzieren | Karte ohne Animation |
+| T11 | Handy-Zeitzone New York, 31.12. 19:00 Ortszeit (= 1.1. 01:00 Berlin) | Neujahrs-Karte |
+| T12 | alle Designs + große Schrift | Text vollständig lesbar, nichts abgeschnitten (Visual-TÜV-Screenshots) |
+| T13 | offline | Karte erscheint trotzdem |
+
+## 7. Definition of Done
+
+- [ ] Grußkalender-Registry + Baustein im KC-Clubapp-Repo, Feature-ID vergeben
+- [ ] Texte vom Vorstand freigegeben
+- [ ] Tests T1–T13 grün, Visual-TÜV in allen Designs
+- [ ] Zero-Cost-Check: keine neuen Abhängigkeiten oder Dienste
+- [ ] Version erhöht, DEV → RC → FINAL bis 29.12.
+- [ ] Hilfethema „Grüße zu besonderen Tagen“ + Eintrag im Schalter-Hilfetext
+- [ ] Nach Neujahr: kurzer Blick, ob Fehlermeldungen kamen (ohne Mitglieder-Auswertung)
+
+## 8. Offene Fragen an dich
+
+1. Neujahrs-Gruß nur am **1.1.** oder als „nachträglich“ bis **6.1.**?
+2. Unterschrift **„Dein Köcheclub Werne“** oder **„Euer Vorstand“**?
+3. Sprüche so okay – oder eigene/zusätzliche aufnehmen?
+4. Optional später: Knopf „Gruß im Clubchat teilen“ (nur wenn das Mitglied ihn selbst antippt)?
