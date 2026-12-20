@@ -1,6 +1,6 @@
 # Club-App: Jahreswechsel-Gruß – Konzept
 
-**Status:** Vorschlag (Konzept, noch nicht umgesetzt) · **Stand:** 20.12.2026 · Entscheidungen vom 20.12. eingearbeitet
+**Status:** Freigegeben (noch nicht umgesetzt) · **Stand:** 20.12.2026 · Entscheidungen vom 20.12. eingearbeitet
 **Feature-ID:** wird im Repo KC-Clubapp vergeben (Platzhalter `CLUB-F-JW`)
 **Ziel-Release:** spätestens 29.12.2026 als FINAL ausgeliefert, damit alle Handys das Update vor Silvester haben.
 
@@ -143,7 +143,7 @@ Die App verschickt **nie** selbst etwas und merkt sich nicht, wer geteilt hat.
 ## 7. Definition of Done
 
 - [ ] Grußkalender-Registry + Baustein im KC-Clubapp-Repo, Feature-ID vergeben
-- [ ] Texte vom Vorstand freigegeben
+- [x] Texte freigegeben (20.12.2026)
 - [ ] Tests T1–T17 grün, Visual-TÜV in allen Designs
 - [ ] Zero-Cost-Check: keine neuen Abhängigkeiten oder Dienste
 - [ ] Version erhöht, DEV → RC → FINAL bis 29.12.
@@ -156,4 +156,6 @@ Die App verschickt **nie** selbst etwas und merkt sich nicht, wer geteilt hat.
 2. Unterschrift: **„Dein Köcheclub Werne“**
 3. **Spruch teilen** kommt gleich mit in die erste Version (Clubchat + Teilen-Menü des Handys).
 
-Noch offen: Sprüche so freigeben oder eigene ergänzen.
+4. **Sprüche** (6× Silvester, 7× Neujahr) unverändert **freigegeben**.
+
+Konzept vollständig freigegeben – bereit zur Umsetzung im Repo KC-Clubapp.
