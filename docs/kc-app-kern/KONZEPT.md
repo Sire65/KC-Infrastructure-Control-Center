@@ -2,7 +2,7 @@
 
 **Status:** Entwurf, erste Entscheidungen getroffen (nichts gebaut) · **Stand:** 20.12.2026 (2. Fassung, Frooters als Unternehmen eingearbeitet)
 **Feature-ID:** wird im Repo KC-Clubapp vergeben (Platzhalter `KC-KERN`)
-**Arbeitsrepo:** `Sire65/KC-App-Kern` (vollständige Kopie der Club-App 4.98.0 mit Historie; das Original wird nicht verändert).
+**Arbeitsrepo:** `Sire65/KC-App-Kern` (vollständige Kopie der Club-App 4.98.0 mit Historie, Original-Änderungen bis 4.99.0 übernommen; das Original wird nicht verändert).
 **Grundlage:** KC-Clubapp `main` vom 20.12.2026 (app.js ~42.000 Zeilen, 31 nachladbare Teile, Edge Function `kc-club` ~27.000 Zeilen,
 345 Migrationen) und frooters-team-app 0.19.1 vom 16.11.2026 (Testversion mit Beispieldaten, ohne Server, ~5.700 Zeilen,
 Modulauswahl für den CEO, Antworten aus dem Fragebogen).
@@ -301,7 +301,7 @@ Vorher Sicherungszweig, nach jeder Stufe alle Tests + Klick-Rundgang, Rückweg w
 | 0 | Inventur: jede Funktion einem Modul zuordnen, Fundstellen-Liste, Abgleich mit Frooters-Modulauswahl | ✅ 20.12.2026: `docs/kc-app-kern/BESTANDSAUFNAHME.md` (Werkzeug `tools/kern/bestandsaufnahme.mjs`), Profile `projekte/koecheclub`, `projekte/frooters` |
 | 1 | Projekt-Profil einführen, Köcheclub-Profil = heutige Werte (Name, Logo, Farben, Druck, Manifest) | ✅ 20.12.2026 (App 5.0.0): `projekt.js` aus dem Profil (Name, Logo, Farben, Schriften, Druckbild); Köcheclub pixelgleich (7 von 7 Bildern, `tools/kern/profil-bilder.mjs`), frooters als zweite Ansicht. Offen: Manifest/App-Symbol je Projekt → mit dem Paketbau (Stufe 6) |
 | 2 | Texte über Platzhalter + Wortschatz + Textkatalog; kochgebundene Texte in Textpakete | 🔶 Teil 1 ✅ 20.12.2026 (App 5.1.0): Wortschatz-Mechanik `W`/`KC_W` (feste Texte + Regeln im Profil, nur Programmtexte), Verzeichnisse und Hauptseiten umgestellt – Rest-Zähler frooters auf 21 Hauptseiten: 0 × Köcheclub/Club/Mitglied. Teil 2 ✅ (5.2.0): 177 feste „Köcheclub“-Textstücke über `pjWort`. Offen: Videos/Magazin (Textpakete bzw. Modul aus), allgemeine „Club“-Wörter außerhalb der Verzeichnisse, Impressum/Datenschutz als Profilfelder |
-| 3 | Modul-Schalter (Profil + Admin), Aus = komplett unsichtbar | 🔶 Teil 1 ✅ 20.12.2026 (App 5.3.0): Modul-Katalog `MODULE` (19 Module), `module_aus` im Profil, Aus = unsichtbar (Kacheln, Teile, Hilfe, Advent); frooters 18 Module aus, läuft fehlerfrei. Offen: Admin-Schalter in der App, Kern-Module (Termine, Nachrichten …) abschaltbar, Musterprojekt „nur Kern“ |
+| 3 | Modul-Schalter (Profil + Admin), Aus = komplett unsichtbar | 🔶 Teil 1 ✅ 20.12.2026 (App 5.3.0): Modul-Katalog `MODULE` (19 Module), `module_aus` im Profil, Aus = unsichtbar (Kacheln, Teile, Hilfe, Advent); frooters 18 Module aus, läuft fehlerfrei. · Teil 2 ✅ 20.12.2026 (App 5.4.0): Admin-Schalter ⚙️ Freigaben → 🧩 Module (für alle / nur Admin / aus, bestehende Freigabe-Tabelle), „braucht“ zwischen Modulen, Installationshilfe unabhängig von den Erklärvideos, Musterprojekt `projekte/muster` „nur Kern“. Offen (Teil 3): Grundfunktionen (Termine, Nachrichten, Notfall …) abschaltbar; Server sperrt Befehle ausgeschalteter Module |
 | 4 | Technik aus Profil, Adapter „nicht vorhanden“ für DP2/Kasse/KC Manager | App läuft gegen leeres Supabase |
 | 5 | **Kern-Erweiterung Organisation**: Einheiten, Standorte, Personenarten, Rollen je Einheit (Verein = 1 Einheit) | Köcheclub unverändert, Musterfirma mit 3 Standorten läuft |
 | 6 | Einrichtungs-Assistent, Paketbau je Projekt, KICC-Registrierung | Musterprojekt an einem Nachmittag aufgesetzt |
