@@ -1,6 +1,6 @@
 # KC-App-Kern: aus der Club-App eine Grundlage für viele Apps – Konzept
 
-**Status:** Entwurf zur Freigabe (nichts gebaut) · **Stand:** 20.12.2026 (2. Fassung, Frooters als Unternehmen eingearbeitet)
+**Status:** Entwurf, erste Entscheidungen getroffen (nichts gebaut) · **Stand:** 20.12.2026 (2. Fassung, Frooters als Unternehmen eingearbeitet)
 **Feature-ID:** wird im Repo KC-Clubapp vergeben (Platzhalter `KC-KERN`)
 **Grundlage:** KC-Clubapp `main` vom 20.12.2026 (app.js ~42.000 Zeilen, 31 nachladbare Teile, Edge Function `kc-club` ~27.000 Zeilen,
 345 Migrationen) und frooters-team-app 0.19.1 vom 16.11.2026 (Testversion mit Beispieldaten, ohne Server, ~5.700 Zeilen,
@@ -249,6 +249,49 @@ Danach ist ein neues Projekt überwiegend Konfiguration; Arbeit macht nur, was e
 **Regel für alles Neue:** Neue oder umgebaute Funktionen für ein Projekt werden **immer als Modul oder Modul-Einstellung** gebaut –
 nie als Sonderweg im Code eines Projekts. Dann kann jedes andere Projekt sie später mitbenutzen.
 
+## 9a. Zeitplan bis zum Pilot Ochtrup
+
+**Entschieden (20.12.2026):** Name **KC-App-Kern**. Pilot in **Ochtrup Ende Januar 2027**, wenn fertig auch früher.
+Erste Besprechung: **Dienstag, 19.01.2027, ab 09:00 Uhr in Ochtrup.**
+
+Ehrlich: Bis Ende Januar sind es rund sechs Wochen inklusive Feiertagen. Die Stufen 0–7 vollständig sind dafür zu viel.
+Deshalb ein **Pilot-Schnitt**: Der Kern wird zuerst nur so weit vereinsneutral gemacht, wie Frooters es braucht.
+Alles andere folgt nach dem Pilotstart, ohne den Pilot zu stören.
+
+| Zeitraum | Inhalt | Ergebnis |
+|---|---|---|
+| bis 29.12.2026 | Vorrang: Jahreswechsel-Gruß der Club-App (Termin steht). Parallel Stufe 0: Inventur, Modul-Katalog, Abgleich mit Frooters-Modulauswahl | Modul-Katalog Entwurf |
+| 30.12.–10.01. | Stufen 1–4 im Pilot-Umfang: Projekt-Profil (Köcheclub unverändert), Texte/Wortschatz für alle Pilot-Bereiche, Modul-Schalter, Technik aus Profil | Musterprojekt läuft ohne „Köcheclub“ |
+| 11.01.–17.01. | Stufe 5 (Standorte, Rollen je Standort) und Modul „Dienste“ (Abschnitt 6a) mit Stechuhr und Abwesenheit; Hygiene-Tagesliste und Rezepte aus der Testversion übernehmen | **Vorführstand „frooters Ochtrup“** auf einem Test-Supabase mit Beispieldaten |
+| **19.01.2027** | **Besprechung in Ochtrup** (siehe unten) | Abläufe abgenommen, Daten und Konten geklärt |
+| 20.01.–29.01. | Änderungen aus der Besprechung; Frooters-Konten (Supabase/Neon/Cloudflare) einrichten; echte Daten einspielen (Mitarbeiter aus Excel, Öffnungszeiten, Geräte, Hygieneregeln, Rezepte); Einweisung Shopleitung | Pilot startklar |
+| **Ende Januar 2027** | **Pilotstart Ochtrup** | Echtbetrieb |
+| Februar | Pilot begleiten; Stufe 6 (Einrichtungs-Assistent) und Rest der Stufen 1–5 | – |
+| danach | weitere Filialen, PC-Version voll, Englisch, Billard-Verein, Franchise, Köcheclub-Umzug von DP2 | nach Abschnitt 9 |
+
+**Pilot-Umfang (Mindestumfang, laut Fragebogen „am wichtigsten“: Einsatzplanung, Hygiene, Rezepte):**
+Anmeldung per Link/Kurzcode, Rollen (Mitarbeiter, Aushilfe, Shopleitung, Stellvertretung, Inhaber, Hygieneberater lesend),
+Dienste (Wünsche, Plan, Freigabe, Tausch), Stechuhr + Shop-Tablet, Abwesenheit/Urlaubskonto, Stundenliste für den Steuerberater,
+Hygiene-Tagesliste mit Kontrolle, Rezepte mit Allergenen, Nachrichten, Pinnwand, Termine, Push, Sicherung + Spiegel.
+
+**Sicherheitsnetz im Pilot:** Die ersten 2–4 Wochen laufen Excel-Plan und Stundenzettel **parallel** weiter.
+Erst wenn die Zahlen übereinstimmen, wird umgestellt (Arbeitszeit-Aufzeichnung ist Pflicht – es darf keine Lücke entstehen).
+
+### Besprechung 19.01.2027, 09:00, Ochtrup – Vorschlag Tagesordnung
+
+1. Vorführung des Pilotstands am Handy, Tablet und PC – je Rolle (Mitarbeiter, Aushilfe, Shopleitung, Inhaber)
+2. Ablauf Dienstplanung: Wunschphase, Freigabe, Tausch, Stechuhr, Bestätigung „Woche passt“
+3. Hygiene: Tagesliste, Geräte in Ochtrup, Rolle des externen Beraters
+4. Rezepte und Allergene: wer pflegt, was gibt es schon
+5. Konten und Kosten: Frooters legt Supabase/Neon/Cloudflare an, kostenloser oder bezahlter Tarif
+6. Datenschutz: AV-Vertrag, Datenschutzinformation für Mitarbeiter
+7. Pilotstart: Termin, Einweisung, Parallelbetrieb, Ansprechpartner vor Ort
+8. Frootie „mit Änderungen“ – welche?
+
+**Bitte von Frooters mitbringen bzw. vorher schicken:** Mitarbeiterliste Ochtrup (Excel: Name, Beschäftigungsart, Stunden, Urlaubsanspruch),
+Öffnungszeiten und gewünschte Besetzung je Tageszeit, aktuelle Hygiene-Papierlisten und Geräteliste, vorhandene Rezepte,
+Name der Shopleitung/Stellvertretung, gewünschtes Format des Steuerberaters (CSV/DATEV), Ansprechpartner für Technik und Datenschutz.
+
 ## 10. Definition of Done (Gesamtvorhaben)
 
 - [ ] Kein Projektname, Ort, Helfer, Logo oder Supabase-Projektname fest im Kern-Code (Vertragstest je Profil).
@@ -262,8 +305,8 @@ nie als Sonderweg im Code eines Projekts. Dann kann jedes andere Projekt sie sp�
 
 ## 11. Offene Fragen
 
-1. **Name des Kerns** (z. B. „KC-App-Kern“) und ob das Repo KC-Clubapp später umbenannt wird – oder Name egal, Hauptsache ein Repo.
-2. **Frooters Pilot:** Soll Ochtrup zuerst mit dem Kern starten (Stufe 7 nach 0–6) – oder eilt es so, dass der Pilot vorher noch auf der Testversion laufen muss?
+1. ~~Name des Kerns~~ **entschieden 20.12.2026: KC-App-Kern.** Offen: ob das Repo KC-Clubapp später umbenannt wird.
+2. ~~Frooters Pilot~~ **entschieden 20.12.2026:** Pilot Ochtrup Ende Januar 2027 auf dem KC-App-Kern (früher, wenn fertig); Besprechung 19.01.2027, 09:00, Ochtrup (Abschnitt 9a).
 3. ~~Dienstplanung~~ **entschieden 20.12.2026:** Frooters plant direkt in der App (Abschnitt 6a); der Köcheclub zieht später ebenfalls von DP2 um (Stufe 12).
 4. **Frooters-Konten:** Legt Frooters Supabase/Neon/Cloudflare selbst an (empfohlen), und wer ist dort technischer Ansprechpartner?
 5. **Bezahlter Tarif für Frooters** vor dem Echtbetrieb: Entscheidung von Frooters (siehe Abschnitt 7)?
