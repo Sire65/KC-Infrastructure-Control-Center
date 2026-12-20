@@ -298,7 +298,7 @@ Vorher Sicherungszweig, nach jeder Stufe alle Tests + Klick-Rundgang, Rückweg w
 
 | Stufe | Inhalt | Ergebnis |
 |---|---|---|
-| 0 | Inventur: jede Funktion einem Modul zuordnen, Fundstellen-Liste, Abgleich mit Frooters-Modulauswahl | Modul-Katalog (Entwurf) |
+| 0 | Inventur: jede Funktion einem Modul zuordnen, Fundstellen-Liste, Abgleich mit Frooters-Modulauswahl | ✅ 20.12.2026: `docs/kc-app-kern/BESTANDSAUFNAHME.md` (Werkzeug `tools/kern/bestandsaufnahme.mjs`), Profile `projekte/koecheclub`, `projekte/frooters` |
 | 1 | Projekt-Profil einführen, Köcheclub-Profil = heutige Werte (Name, Logo, Farben, Druck, Manifest) | Köcheclub pixelgleich (Bildschirmfoto-Vergleich) |
 | 2 | Texte über Platzhalter + Wortschatz + Textkatalog; kochgebundene Texte in Textpakete | Musterprojekt zeigt nirgends „Köcheclub“ |
 | 3 | Modul-Schalter (Profil + Admin), Aus = komplett unsichtbar | Musterprojekt nur mit Kern läuft |
