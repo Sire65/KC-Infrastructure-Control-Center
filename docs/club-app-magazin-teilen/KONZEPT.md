@@ -1,6 +1,6 @@
 # Club-App: Club-Magazin teilen (fertiges A5-PDF) – Konzept
 
-**Status:** Entwurf zur Freigabe · **Stand:** 20.12.2026
+**Status:** Teilweise entschieden (noch nicht umgesetzt) · **Stand:** 20.12.2026 · Entscheidungen 1 und 4 vom 20.12. eingearbeitet
 **Feature-ID:** wird im Repo KC-Clubapp vergeben (Platzhalter `CLUB-F-MT`)
 **Grundlage:** KC-Clubapp 4.99.0 RC, `teile/magazin.js` (KC-CLUB-MAGAZIN-HEFT, KC-CLUB-HEFT-PC-DRUCK 1–3, KC-CLUB-MAGAZIN-ARCHIV)
 
@@ -130,12 +130,18 @@ nicht, wem jemand das Heft schickt (Regel 6 Zero-Cost, Regel 19).
 - [ ] Version erhöht, DEV → RC → FINAL
 - [ ] Praxistest von Hansi: Android, iPhone/iPad, Windows-PC (Edge), Mail kommt mit Anhang an
 
-## 8. Offene Entscheidungen (bitte ankreuzen)
+## 8. Entscheidungen
 
-1. **Weitergabe nach außen** (Familie, Freunde, Interessenten):
-   a) erlaubt, mit Datenschutz-Hinweis (Vorschlag) · b) nur innerhalb des Clubs (dann nur 💬/🗄️/💾/🖨️) · c) eigene „Außen-Fassung“ ohne Termine/Fotos
-2. **Termine im Heft** beim Teilen nach außen: drin lassen oder weglassen?
-3. **E-Mail-Text** wie in Abschnitt 4 – passt er so?
-4. **Wo der Knopf hin soll:** Menü + Leseansicht + Archiv (Vorschlag) – oder nur Menü?
+### Entschieden (20.12.2026)
+
+1. **Weitergabe nach außen ist erlaubt** (Familie, Freunde, Interessenten) – **mit Datenschutz-Hinweis** im Teilen-Fenster
+   („Im Heft stehen Namen und Fotos von Mitgliedern – bitte nur privat weitergeben, nicht öffentlich posten.“).
+   Keine eigene Außen-Fassung; geteilt wird dasselbe A5-Heft.
+2. **Knopf 📤 Teilen an allen drei Stellen:** Club-Küche-Menü, Leseansicht, jede Kachel unter „📚 Alle Ausgaben“.
+
+### Noch offen
+
+3. **Termine im Heft** beim Teilen nach außen: drin lassen (Vorschlag, da Weitergabe ohne Außen-Fassung) oder weglassen?
+4. **E-Mail-Text** wie in Abschnitt 4 – passt er so?
 5. **A4-Knopf „🖨️ Drucken / Teilen“** in der Archiv-Kachel: so lassen oder umbenennen in „🖨️ A4 drucken“, damit Teilen eindeutig ist?
 6. **Entwürfe teilen** für Admin/Redaktion mit „ENTWURF“-Aufdruck: gewünscht?
