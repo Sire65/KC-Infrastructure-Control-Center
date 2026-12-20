@@ -1,7 +1,7 @@
 # Club-App: Jahreswechsel-Gruß – Konzept
 
-**Status:** Freigegeben (noch nicht umgesetzt) · **Stand:** 20.12.2026 · Entscheidungen vom 20.12. eingearbeitet
-**Feature-ID:** wird im Repo KC-Clubapp vergeben (Platzhalter `CLUB-F-JW`)
+**Status:** Umgesetzt – Club-App **4.98.0**, eingespielt 20.12.2026 · **Stand:** 20.12.2026 · Entscheidungen vom 20.12. eingearbeitet
+**Feature-ID:** `KC-CLUB-JAHRESWECHSEL` (Repo KC-Clubapp)
 **Ziel-Release:** spätestens 29.12.2026 als FINAL ausgeliefert, damit alle Handys das Update vor Silvester haben.
 
 ## 1. Idee in einem Satz
@@ -142,12 +142,12 @@ Die App verschickt **nie** selbst etwas und merkt sich nicht, wer geteilt hat.
 
 ## 7. Definition of Done
 
-- [ ] Grußkalender-Registry + Baustein im KC-Clubapp-Repo, Feature-ID vergeben
+- [x] Baustein im KC-Clubapp-Repo, Feature-ID `KC-CLUB-JAHRESWECHSEL` (statt Registry-Datei, siehe Abschnitt 9)
 - [x] Texte freigegeben (20.12.2026)
-- [ ] Tests T1–T17 grün, Visual-TÜV in allen Designs
-- [ ] Zero-Cost-Check: keine neuen Abhängigkeiten oder Dienste
-- [ ] Version erhöht, DEV → RC → FINAL bis 29.12.
-- [ ] Hilfethema „Grüße zu besonderen Tagen“ + Eintrag im Schalter-Hilfetext
+- [x] Tests T1–T17 grün, Sichtprüfung im Browser (Standard, Nachtmodus, Bewegung reduzieren)
+- [x] Zero-Cost-Check: keine neuen Abhängigkeiten oder Dienste
+- [x] Version erhöht (4.98.0) und eingespielt am 20.12.2026
+- [x] Hilfethema „Silvester- und Neujahrsgruß“ + Hinweistext am Schalter
 - [ ] Nach Neujahr: kurzer Blick, ob Fehlermeldungen kamen (ohne Mitglieder-Auswertung)
 
 ## 8. Entscheidungen (20.12.2026)
@@ -159,3 +159,28 @@ Die App verschickt **nie** selbst etwas und merkt sich nicht, wer geteilt hat.
 4. **Sprüche** (6× Silvester, 7× Neujahr) unverändert **freigegeben**.
 
 Konzept vollständig freigegeben – bereit zur Umsetzung im Repo KC-Clubapp.
+
+## 9. Umsetzung (Club-App 4.98.0, eingespielt 20.12.2026)
+
+Eingespielt am 20.12.2026 um 9:40 Uhr auf Hansis „Jetzt einspielen“ (Commit `fe23620` in KC-Clubapp, Kennung `[Hansi: einspielen]`).
+Vorher geprüft: 0 Mitglieder in der App, keine Spiegelung und keine Sicherung. Danach waren „Tests“ und „Seite veröffentlichen“ grün.
+Die Live-App lieferte 4.98.0 aus; der Gruß ist auch in der danach eingespielten 4.99.0 enthalten.
+
+**Wie im Konzept:** Zeitregeln 31.12. / 1.1. / 2.–6.1. (Berliner Zeit mit Server-Uhr), Countdown ab 23 Uhr, Wechsel live um 0 Uhr,
+die 13 freigegebenen Sprüche wörtlich, ein Spruch je Mitglied und Tag, Unterschrift „Dein Köcheclub Werne“, Vorlesen, Teilen
+(Clubchat nur als Entwurf, Teilen-Menü des Handys oder Kopieren), Merker nur auf dem Gerät, kein Server und keine Spur, „Bewegung reduzieren“ beachtet.
+
+**Abweichungen vom Konzept** (weil die App dafür schon Bausteine hatte, AGENTS Regel 3):
+
+| Konzept | Umgesetzt | Grund |
+|---|---|---|
+| Schalter „🎉 Grüße zu besonderen Tagen“ in den Einstellungen | Schalter **„🎆 Silvester- und Neujahrsgruß“** unter ⚙️ → ✨ Effekte (neben dem Adventsgesteck), je Gerät, mit **▶ Vorschau** aller Karten (zählt nicht als gesehen) | Dort stehen schon die anderen Anlass-Effekte; die Vorschau dient Hansi zum Prüfen vor dem Tag |
+| eigener Schalter für alle | zusätzlich an der Admin-Meldung **„🕯️ Adventsgruß …“** (`a_advent`) der Meldungen-Tabelle, wie die Weihnachtskarte | eine eigene Zeile hätte ein Server-Update gebraucht |
+| Grußkalender als Registry-Datei `teile/anlass-gruesse.json` + Baustein `teile/anlass-gruss.js` | Texttabellen und Logik in `app.js` nach dem Muster der Weihnachtskarte (`dlgOeffnen`, Warten auf freie Startseite) | vorhandener Kern statt Parallelbau; weitere Anlässe können später in eine Registry wandern |
+| Text 4 Neujahr mit festem „Gemeinsam kochen, gemeinsam helfen“ | Club-Spruch wird aus `KC_CD.zeile` eingesetzt | der Spruch darf im Programm nur an einer Stelle stehen (Corporate-Design-Vertragstest) |
+
+**Tests:** `tests/jahreswechsel.test.mjs` (deckt T1–T17 ohne Browser ab: Zeitregeln inkl. andere Zeitzone, Countdown, Merker, Texte, Teilen ohne Senden, Sperren),
+`tests/meldungen.test.mjs` (Sperre `jwPruefen`). Dazu kam eine Sichtprüfung im abgeschirmten Browser (31.12. 23:59 → 0:00, Teilen, Clubchat-Entwurf, 3.1. Nachtmodus,
+Schalter aus, 30.12./7.1. nichts, Vorschau) und der Klick-Rundgang ohne Fehler.
+
+**Definition of Done:** alle Punkte aus Abschnitt 7 erledigt. Offen bleibt nur der Blick nach Neujahr, ob Fehlermeldungen kamen (ohne Mitglieder-Auswertung).
