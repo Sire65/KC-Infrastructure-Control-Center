@@ -1,6 +1,6 @@
 # Club-App: Club-Magazin teilen (fertiges A5-PDF) – Konzept
 
-**Status:** Teilweise entschieden (noch nicht umgesetzt) · **Stand:** 20.12.2026 · Entscheidungen 1 und 4 vom 20.12. eingearbeitet
+**Status:** Freigegeben (noch nicht umgesetzt) · **Stand:** 20.12.2026 · alle Entscheidungen vom 20.12. eingearbeitet
 **Feature-ID:** wird im Repo KC-Clubapp vergeben (Platzhalter `CLUB-F-MT`)
 **Grundlage:** KC-Clubapp 4.99.0 RC, `teile/magazin.js` (KC-CLUB-MAGAZIN-HEFT, KC-CLUB-HEFT-PC-DRUCK 1–3, KC-CLUB-MAGAZIN-ARCHIV)
 
@@ -96,7 +96,7 @@ nicht, wem jemand das Heft schickt (Regel 6 Zero-Cost, Regel 19).
 8. **Offline**: Ist das Heft im Zwischenspeicher, klappen Speichern/Teilen/Drucken auch ohne Netz.
    Bauen ohne Netz geht nur, wenn Bilder und Termine der Ausgabe schon geladen sind – sonst klare Meldung statt halbes Heft.
 9. **Bestehende Knöpfe**: „📖 Als Heft drucken“ (Copyshop + Druckbögen) und „🖨️ Drucken / Teilen“ (A4) bleiben unverändert (Regel 1).
-   In der Archiv-Kachel kommt **📤 Teilen** hinzu; ob der A4-Knopf später „🖨️ A4 drucken“ heißt, entscheidet Hansi (Abschnitt 8).
+   In der Archiv-Kachel kommt **📤 Teilen** hinzu; der A4-Knopf heißt dort künftig **„🖨️ A4 drucken“** (nur der Text ändert sich, die Funktion bleibt).
 10. **Hilfe**: neues Hilfethema „📤 Club-Küche teilen“ + Eintrag bei „Aus jeder Druckvorschau ein PDF“.
 
 ## 6. Tests
@@ -139,9 +139,9 @@ nicht, wem jemand das Heft schickt (Regel 6 Zero-Cost, Regel 19).
    Keine eigene Außen-Fassung; geteilt wird dasselbe A5-Heft.
 2. **Knopf 📤 Teilen an allen drei Stellen:** Club-Küche-Menü, Leseansicht, jede Kachel unter „📚 Alle Ausgaben“.
 
-### Noch offen
+3. **Termine bleiben im Heft**, auch beim Teilen nach außen.
+4. **E-Mail-/Teilen-Text** wie in Abschnitt 4 freigegeben.
+5. **A4-Knopf** in der Archiv-Kachel heißt künftig **„🖨️ A4 drucken“** (Funktion unverändert), damit 📤 Teilen eindeutig ist.
+6. **Entwürfe teilen:** Admin/Redaktion dürfen Entwürfe teilen – mit „ENTWURF“ quer auf jeder Seite und `_ENTWURF` im Dateinamen.
 
-3. **Termine im Heft** beim Teilen nach außen: drin lassen (Vorschlag, da Weitergabe ohne Außen-Fassung) oder weglassen?
-4. **E-Mail-Text** wie in Abschnitt 4 – passt er so?
-5. **A4-Knopf „🖨️ Drucken / Teilen“** in der Archiv-Kachel: so lassen oder umbenennen in „🖨️ A4 drucken“, damit Teilen eindeutig ist?
-6. **Entwürfe teilen** für Admin/Redaktion mit „ENTWURF“-Aufdruck: gewünscht?
+Konzept vollständig freigegeben – bereit zur Umsetzung im Repo KC-Clubapp.
