@@ -299,7 +299,7 @@ Vorher Sicherungszweig, nach jeder Stufe alle Tests + Klick-Rundgang, Rückweg w
 | Stufe | Inhalt | Ergebnis |
 |---|---|---|
 | 0 | Inventur: jede Funktion einem Modul zuordnen, Fundstellen-Liste, Abgleich mit Frooters-Modulauswahl | ✅ 20.12.2026: `docs/kc-app-kern/BESTANDSAUFNAHME.md` (Werkzeug `tools/kern/bestandsaufnahme.mjs`), Profile `projekte/koecheclub`, `projekte/frooters` |
-| 1 | Projekt-Profil einführen, Köcheclub-Profil = heutige Werte (Name, Logo, Farben, Druck, Manifest) | Köcheclub pixelgleich (Bildschirmfoto-Vergleich) |
+| 1 | Projekt-Profil einführen, Köcheclub-Profil = heutige Werte (Name, Logo, Farben, Druck, Manifest) | ✅ 20.12.2026 (App 5.0.0): `projekt.js` aus dem Profil (Name, Logo, Farben, Schriften, Druckbild); Köcheclub pixelgleich (7 von 7 Bildern, `tools/kern/profil-bilder.mjs`), frooters als zweite Ansicht. Offen: Manifest/App-Symbol je Projekt → mit dem Paketbau (Stufe 6) |
 | 2 | Texte über Platzhalter + Wortschatz + Textkatalog; kochgebundene Texte in Textpakete | Musterprojekt zeigt nirgends „Köcheclub“ |
 | 3 | Modul-Schalter (Profil + Admin), Aus = komplett unsichtbar | Musterprojekt nur mit Kern läuft |
 | 4 | Technik aus Profil, Adapter „nicht vorhanden“ für DP2/Kasse/KC Manager | App läuft gegen leeres Supabase |
