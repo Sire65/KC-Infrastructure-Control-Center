@@ -2,6 +2,7 @@
 
 **Status:** Entwurf, erste Entscheidungen getroffen (nichts gebaut) · **Stand:** 20.12.2026 (2. Fassung, Frooters als Unternehmen eingearbeitet)
 **Feature-ID:** wird im Repo KC-Clubapp vergeben (Platzhalter `KC-KERN`)
+**Arbeitsrepo:** `Sire65/KC-App-Kern` (vollständige Kopie der Club-App 4.98.0 mit Historie; das Original wird nicht verändert).
 **Grundlage:** KC-Clubapp `main` vom 20.12.2026 (app.js ~42.000 Zeilen, 31 nachladbare Teile, Edge Function `kc-club` ~27.000 Zeilen,
 345 Migrationen) und frooters-team-app 0.19.1 vom 16.11.2026 (Testversion mit Beispieldaten, ohne Server, ~5.700 Zeilen,
 Modulauswahl für den CEO, Antworten aus dem Fragebogen).
@@ -207,6 +208,74 @@ Erst einmal bleibt alles, wie es ist (AGENTS Regel 1) – DP2 läuft über den A
 eine Saison parallel prüfen, dann DP2 abschalten. Danach entfällt auch beim Köcheclub das „erst DP2, dann freischalten“.
 Dafür muss das Modul vorher alles können, was der Köcheclub heute in DP2 nutzt (Stand/Markt, Sondereinsätze, km, Fahrgemeinschaften,
 Aufbau-Istzeiten) – das wird bei der Inventur (Stufe 0) aufgelistet.
+
+## 6b. Frooters-Fachmodule für den Pilot (Wunsch 20.12.2026)
+
+### Filialen (Modul `standorte`, Kern)
+
+- Filiale mit Marke (frooters, Pick-Nick, Bowls & Smoothie …), Adresse, Öffnungszeiten je Wochentag, Besetzung je Tageszeit, Geräte, Sortiment.
+- Art **fest** oder **mobil** (Road Runner): mobil hat Einsatzorte und Einsatztage statt fester Öffnungszeiten.
+- Filialen gehören einem **Betreiber** (eigene Filialen oder später Franchisenehmer).
+- Anlegen/Ändern nur Zentrale; Shopleitung pflegt ihre Öffnungszeiten und Geräte selbst (mit Verlauf).
+
+### Zugangskonzept: wer darf was wo (Modul `zugang`, Kern)
+
+Jede Berechtigung hat drei Teile: **Rolle** (was) × **Bereich** (wo) × **Zeitraum** (wann).
+
+| Bereich | Bedeutung | Beispiele |
+|---|---|---|
+| **eigene Filiale** | nur die Filiale(n), denen die Person zugeordnet ist | Mitarbeiter, Aushilfe, Shopleitung, Stellvertretung |
+| **Einsatz-Filiale** | eine andere Filiale, **nur** solange dort ein Dienst geplant ist (Tag des Einsatzes) | Springer, Aushilfe im Wechsel |
+| **mehrere Filialen** | eine feste Liste von Filialen | Bezirksleitung, Hygieneberater (nur lesen) |
+| **Betreiber** | alle Filialen eines Betreibers | Franchisenehmer (später) |
+| **Unternehmen** | alle Filialen | Inhaber/Zentrale, Qualität & Pflege |
+
+| Rolle | sieht | darf ändern |
+|---|---|---|
+| Mitarbeiter / Aushilfe | eigener Plan, Team der eigenen Filiale, Rezepte, Hygiene-Aufgaben der Filiale | eigene Wünsche, Stempel, Abwesenheiten, Aufgaben abhaken |
+| Stellvertretung | wie Shopleitung, ohne Personalakte | Plan, Tausch, Aufgaben zuweisen |
+| Shopleitung | alles der eigenen Filiale | Plan, Anträge, Hygiene-Zuständigkeiten, Filial-Einstellungen |
+| Bezirksleitung | ihre Filialen | wie Shopleitung, filialübergreifend |
+| Qualität & Pflege | alle Filialen | Rezepte, Hygienevorgaben (global) |
+| Hygieneberater (extern) | Hygiene der zugewiesenen Filialen | **nichts** (nur lesen) |
+| Inhaber / Zentrale | alles | alles, inkl. Zugänge vergeben |
+
+Regeln: Die Prüfung passiert **auf dem Server** (Edge Function + RLS), nie nur in der App. Jede Änderung an Zugängen wird protokolliert
+(wer, wann, was). Personalakte und Stundenlisten anderer sieht nur, wer es wirklich braucht.
+
+### Mitarbeiter einer Filiale zuordnen – mit Wechsel (Modul `personal`, Paket Filialbetrieb)
+
+- Jede Person hat eine **Stammfiliale** und optional **weitere Einsatzfilialen** (Haken „Springer“).
+- **Wechsel (Versetzung)** mit Datum „ab wann“: Bis zum Stichtag gilt die alte Filiale, ab dann die neue. Pläne, Stunden, Urlaub
+  bleiben vollständig erhalten; der Verlauf zeigt, wann jemand wo war (wichtig für Stundenlisten und Steuerberater).
+- **Kurzer Einsatz** in einer anderen Filiale (Aushilfe für einen Tag) ohne Versetzung: über die Einsatzplanung, Zugang nur für diesen Tag.
+- Überschneidungen (zwei Dienste zur selben Zeit in zwei Filialen) werden erkannt und verhindert.
+- Wer wechselt, bekommt automatisch die Gruppen-Chats, Pinnwand und Hygiene-Aufgaben der neuen Filiale; die alten fallen zum Stichtag weg.
+
+### Rezepte nach Kategorien (Modul `rezepte`, Paket Filialbetrieb)
+
+- Kategorien (Warengruppen) je Marke, z. B. Smoothies, Bowls, Obstsalate, Saucen, Getränke – frei anlegbar, sortierbar, mit Symbol.
+- Rezept: Zutaten mit Mengen **je Größe**, Zubereitungsschritte (mit Foto), **Allergene und Zusatzstoffe** (Pflichtangaben), Haltbarkeit/Standzeit.
+- Zustand: Entwurf → freigegeben (Qualität & Pflege) → gilt in den Filialen, deren Sortiment es enthält.
+- Mitarbeiter sehen nur freigegebene Rezepte ihrer Filiale; Suche, Vorlesen, Rezept-Quiz.
+- Grundlage: Rezepte, Warengruppen, Allergene und Quiz aus der Frooters-Testversion.
+
+### Hygienevorgaben mit Verantwortlichkeiten, zuweisen und abhaken (Modul `hygiene`, Paket Filialbetrieb)
+
+```
+Vorgabe (zentral)  →  gilt für Filiale/Gerät  →  zuständig: Rolle oder Person  →  Aufgabe heute  →  abhaken  →  Kontrolle
+```
+
+1. **Vorgabe:** Was, wie oft (täglich, je Schicht, wöchentlich …), Uhrzeit, Grenzwerte, ob Messwert/Foto Pflicht, Pflicht oder abschaltbar.
+   Gepflegt von Qualität & Pflege (global); Shopleitung kann für ihre Filiale ergänzen oder „trifft nicht zu“ setzen (nur bei Nicht-Pflichtregeln).
+2. **Verantwortlichkeit:** je Vorgabe und Filiale eine **zuständige Rolle** (z. B. Frühschicht, Shopleitung) oder **Person**, dazu eine Vertretung.
+   Standard: wer laut Einsatzplan zu der Zeit Dienst hat.
+3. **Zuweisen:** Die App erzeugt jeden Tag die Aufgabenliste aus Vorgaben, Geräten, Öffnungszeit und Einsatzplan und weist sie zu.
+   Die Shopleitung kann umverteilen („heute macht Lisa die Kühlschrank-Temperatur“).
+4. **Abhaken:** am Handy oder Shop-Tablet, mit Messwert/Foto, wer und wann wird gespeichert. Abweichung → Maßnahme auswählen → automatische Nachkontrolle.
+5. **Kontrolle:** Ampel je Filiale (⚪ noch nicht fällig, 🟡 fällig, 🔴 überfällig, 🟢 erledigt). Überfällig → Mitteilung an Zuständige,
+   dann an Shopleitung. Nicht erledigt ist **nie grün** (AGENTS Regel 11). Bericht zum Drucken für Kontrollen und den externen Berater.
+6. Grundlage: Hygiene-Konzept und -Logik der Frooters-Testversion (`FROOTERS-HYGIENE-KONZEPT.md`, FR-HYG-02 bis 10).
 
 ## 7. Kosten (Zero-Cost-Check)
 
