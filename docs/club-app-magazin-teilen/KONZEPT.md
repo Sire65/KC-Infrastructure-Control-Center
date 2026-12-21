@@ -143,6 +143,7 @@ nicht, wem jemand das Heft schickt (Regel 6 Zero-Cost, Regel 19).
 4. **E-Mail-/Teilen-Text** wie in Abschnitt 4 freigegeben.
 5. **A4-Knopf** in der Archiv-Kachel heißt künftig **„🖨️ A4 drucken“** (Funktion unverändert), damit 📤 Teilen eindeutig ist.
 6. **Entwürfe teilen:** Admin/Redaktion dürfen Entwürfe teilen – mit „ENTWURF“ quer auf jeder Seite und `_ENTWURF` im Dateinamen.
+   **Geändert 21.12.2026 (Hansi, Variante b):** kein Aufdruck auf den Seiten mehr, nur `_ENTWURF` im Dateinamen (Club-App 4.101.0).
 
 Konzept vollständig freigegeben – bereit zur Umsetzung im Repo KC-Clubapp.
 
@@ -167,3 +168,10 @@ Termine bleiben im Heft, freigegebener E-Mail-Text, A4-Knopf heißt „🖨️ A
 `pdfInMeinenOrdner` für Druckvorschau und Teilen; `blOeffnen(…, aktion)` für einen Knopf oben in der Blätter-Leiste.
 
 **Noch offen:** Praxistest von Hansi am echten Gerät (📲 Teilen und 🖨️ Drucken am Handy, Mail mit Anhang) – der Testbrowser kann keine Dateien teilen.
+
+### Nachbesserung Club-App 4.101.0 (21.12.2026)
+
+Beim ersten echten Teilen (Nr. 1 per Gmail) fiel auf: Lange zweispaltige Texte (Nachlese) rutschten im Heft als Block auf die nächste Seite oder wurden quer durch
+beide Spalten geschnitten – Leerraum, falsche Lesereihenfolge, verlorene Zeilen. Der Fehler lag im gemeinsamen Heftsatz (auch „📖 Als Heft drucken“). Jetzt laufen
+Zweispalter, die höher als ein Drittel Seite sind, im Heft einspaltig; das Inhaltsverzeichnis passt auf eine Seite (Nr. 1: 48 statt 52 Seiten). Entwürfe ohne Aufdruck.
+Mit Gmail kam die Mail mit Anhang an; Outlook für Android meldete „Der Entwurf ist nicht mehr vorhanden“ (Fehler in Outlook, nicht in der Club-App).
