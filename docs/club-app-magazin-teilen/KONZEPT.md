@@ -175,3 +175,10 @@ Beim ersten echten Teilen (Nr. 1 per Gmail) fiel auf: Lange zweispaltige Texte (
 beide Spalten geschnitten – Leerraum, falsche Lesereihenfolge, verlorene Zeilen. Der Fehler lag im gemeinsamen Heftsatz (auch „📖 Als Heft drucken“). Jetzt laufen
 Zweispalter, die höher als ein Drittel Seite sind, im Heft einspaltig; das Inhaltsverzeichnis passt auf eine Seite (Nr. 1: 48 statt 52 Seiten). Entwürfe ohne Aufdruck.
 Mit Gmail kam die Mail mit Anhang an; Outlook für Android meldete „Der Entwurf ist nicht mehr vorhanden“ (Fehler in Outlook, nicht in der Club-App).
+
+### Nachbesserung Club-App 4.102.0 (21.12.2026) – Satz wie im Profimagazin (`KC-CLUB-HEFT-THEMEN`)
+
+Wunsch Hansi: „Neues Thema muss auf der Folgeseite beginnen, wenn nur wenig Platz ist … Nur ab 1/2 Seite Platz auf der gleichen Seite anzeigen.“ Satzregeln im Heft:
+ein Thema (Rubrik oder Artikel mit Schlagzeile) beginnt nur mit mindestens halber Seite Platz oder wenn es ganz passt; unter Zwischenüberschriften stehen unten
+mindestens drei Zeilen; ein kleiner Rest wird eingepasst (Seite höchstens 7 % enger) statt allein auf der nächsten Seite zu stehen. Außerdem werden die Seiten mit
+deutscher Silbentrennung gezeichnet wie gemessen (vorher Kästen unten angeschnitten). Test: `tests/heft-themen.test.mjs`.
