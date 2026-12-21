@@ -1,7 +1,7 @@
 # Club-App: Club-Magazin teilen (fertiges A5-PDF) – Konzept
 
-**Status:** Freigegeben (noch nicht umgesetzt) · **Stand:** 20.12.2026 · alle Entscheidungen vom 20.12. eingearbeitet
-**Feature-ID:** wird im Repo KC-Clubapp vergeben (Platzhalter `CLUB-F-MT`)
+**Status:** Umgesetzt – Club-App **4.100.0**, eingespielt 20.12.2026 · **Stand:** 21.12.2026 · alle Entscheidungen vom 20.12. eingearbeitet
+**Feature-ID:** `KC-CLUB-MAGAZIN-TEILEN` (Repo KC-Clubapp)
 **Grundlage:** KC-Clubapp 4.99.0 RC, `teile/magazin.js` (KC-CLUB-MAGAZIN-HEFT, KC-CLUB-HEFT-PC-DRUCK 1–3, KC-CLUB-MAGAZIN-ARCHIV)
 
 ## 1. Idee in einem Satz
@@ -123,11 +123,11 @@ nicht, wem jemand das Heft schickt (Regel 6 Zero-Cost, Regel 19).
 
 ## 7. Definition of Done
 
-- [ ] Feature-ID im KC-Clubapp-Repo vergeben, `magTeilen` + Wege-Registry + Zwischenspeicher
-- [ ] Tests T1–T17 grün, Visual-TÜV in allen Designs
-- [ ] Zero-Cost-Check: keine neue Abhängigkeit, kein neuer Dienst
-- [ ] Hilfethema „📤 Club-Küche teilen“
-- [ ] Version erhöht, DEV → RC → FINAL
+- [x] Feature-ID `KC-CLUB-MAGAZIN-TEILEN`, `magTeilen` + Wege-Registry `MAG_TEILEN_WEGE` + Zwischenspeicher
+- [x] Tests T1–T17 grün (`tests/magazin-teilen.test.mjs`), Sichtprüfung im abgeschirmten Browser (Handy und PC)
+- [x] Zero-Cost-Check: keine neue Abhängigkeit, kein neuer Dienst
+- [x] Hilfethema „📤 Club-Küche teilen: das fertige Heft als PDF“
+- [x] Version erhöht (4.100.0) und eingespielt am 20.12.2026
 - [ ] Praxistest von Hansi: Android, iPhone/iPad, Windows-PC (Edge), Mail kommt mit Anhang an
 
 ## 8. Entscheidungen
@@ -143,5 +143,42 @@ nicht, wem jemand das Heft schickt (Regel 6 Zero-Cost, Regel 19).
 4. **E-Mail-/Teilen-Text** wie in Abschnitt 4 freigegeben.
 5. **A4-Knopf** in der Archiv-Kachel heißt künftig **„🖨️ A4 drucken“** (Funktion unverändert), damit 📤 Teilen eindeutig ist.
 6. **Entwürfe teilen:** Admin/Redaktion dürfen Entwürfe teilen – mit „ENTWURF“ quer auf jeder Seite und `_ENTWURF` im Dateinamen.
+   **Geändert 21.12.2026 (Hansi, Variante b):** kein Aufdruck auf den Seiten mehr, nur `_ENTWURF` im Dateinamen (Club-App 4.101.0).
 
 Konzept vollständig freigegeben – bereit zur Umsetzung im Repo KC-Clubapp.
+
+## 9. Umsetzung (Club-App 4.100.0, eingespielt 20.12.2026)
+
+Eingespielt am 20.12.2026 auf Hansis „Einspielen“ (Commit `8ce191c` in KC-Clubapp, Kennung `[Hansi: einspielen]`). Vor dem Push: 0 Mitglieder in der App.
+Die Sperre hat die Neon-Spiegelung abgewartet und die Seite um 23:47 Uhr veröffentlicht; „Tests“ und „Seite veröffentlichen“ waren grün, die Live-App lieferte 4.100.0 aus.
+
+**Wie im Konzept:** Knopf 📤 Teilen an allen drei Stellen, A5-Heft aus dem vorhandenen Heftsatz, Wege nur wenn das Gerät sie kann (PC: Drucken oben, Handy: Teilen oben),
+kein eigener Mailversand, Datenschutz-Hinweis, Zwischenspeicher je Gerät (höchstens 3 Hefte, Nr. + App-Version + Prüfsumme), Entwürfe mit Aufdruck „ENTWURF“,
+Termine bleiben im Heft, freigegebener E-Mail-Text, A4-Knopf heißt „🖨️ A4 drucken“, nichts wird gezählt.
+
+**Abweichungen vom Konzept:**
+
+| Konzept | Umgesetzt | Grund |
+|---|---|---|
+| „🧹 Zwischenspeicher leeren“ unter Einstellungen → Speicher | Knopf „🧹 Gespeicherte Hefte löschen“ im Teilen-Fenster; „Abmelden“ löscht die Hefte mit | Einen Bereich „Einstellungen → Speicher“ gibt es in der App nicht |
+| Größe über die Auflösung regeln (z. B. 200 dpi) | Auflösung wie das Copyshop-Heft (~190 dpi), nur stärkere JPEG-Kompression (0,7 statt 0,88) | Nr. 1 (52 Seiten): 6,7 statt 7,9 MB, Schrift ohne sichtbaren Unterschied |
+| Visual-TÜV in allen Designs | Sichtprüfung Handy und PC im Standard-Design | Das Teilen-Fenster nutzt nur vorhandene Fenster- und Knopf-Stile |
+
+**Gemeinsame Bausteine (Kern, ohne Änderung des bisherigen Verhaltens):** `pdfAusCanvas(…, opt)` mit optionaler Qualität, Titel und Verfasser;
+`pdfInMeinenOrdner` für Druckvorschau und Teilen; `blOeffnen(…, aktion)` für einen Knopf oben in der Blätter-Leiste.
+
+**Noch offen:** Praxistest von Hansi am echten Gerät (📲 Teilen und 🖨️ Drucken am Handy, Mail mit Anhang) – der Testbrowser kann keine Dateien teilen.
+
+### Nachbesserung Club-App 4.101.0 (21.12.2026)
+
+Beim ersten echten Teilen (Nr. 1 per Gmail) fiel auf: Lange zweispaltige Texte (Nachlese) rutschten im Heft als Block auf die nächste Seite oder wurden quer durch
+beide Spalten geschnitten – Leerraum, falsche Lesereihenfolge, verlorene Zeilen. Der Fehler lag im gemeinsamen Heftsatz (auch „📖 Als Heft drucken“). Jetzt laufen
+Zweispalter, die höher als ein Drittel Seite sind, im Heft einspaltig; das Inhaltsverzeichnis passt auf eine Seite (Nr. 1: 48 statt 52 Seiten). Entwürfe ohne Aufdruck.
+Mit Gmail kam die Mail mit Anhang an; Outlook für Android meldete „Der Entwurf ist nicht mehr vorhanden“ (Fehler in Outlook, nicht in der Club-App).
+
+### Nachbesserung Club-App 4.102.0 (21.12.2026) – Satz wie im Profimagazin (`KC-CLUB-HEFT-THEMEN`)
+
+Wunsch Hansi: „Neues Thema muss auf der Folgeseite beginnen, wenn nur wenig Platz ist … Nur ab 1/2 Seite Platz auf der gleichen Seite anzeigen.“ Satzregeln im Heft:
+ein Thema (Rubrik oder Artikel mit Schlagzeile) beginnt nur mit mindestens halber Seite Platz oder wenn es ganz passt; unter Zwischenüberschriften stehen unten
+mindestens drei Zeilen; ein kleiner Rest wird eingepasst (Seite höchstens 7 % enger) statt allein auf der nächsten Seite zu stehen. Außerdem werden die Seiten mit
+deutscher Silbentrennung gezeichnet wie gemessen (vorher Kästen unten angeschnitten). Test: `tests/heft-themen.test.mjs`.
