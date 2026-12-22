@@ -1,6 +1,15 @@
 # Plan: KC-Datenbank-Backups zusaetzlich auf Backblaze B2
 
-Feature-ID: **KICC-F-099** · Status: **GEPLANT** (Umsetzung nach dem Weihnachtsmarkt) · Stand: 2026-10-08, Ist-Zustand nachgetragen 2026-10-20
+Feature-ID: **KICC-F-099** · Status: **GEBAUT, NOCH NICHT AKTIV** (Nachtrag 2026-12-22) · Stand: 2026-10-08, Ist-Zustand nachgetragen 2026-10-20
+
+## 0. Nachtrag 2026-12-22: vereinfachte Umsetzung (gilt vor den Abschnitten 3 bis 9)
+- **Berichtigung:** „Keine Kopie ausser Haus“ stimmt nicht mehr. Seit 2026-10-13 legt KC-Clubapp woechentlich eine verschluesselte Zweitkopie bei Cloudflare ab (`notfall-zweitkopie.yml`, letzter Lauf 2026-12-21 erfolgreich). B2 ergaenzt sie um **taegliche** Kopien mit **Loeschschutz**.
+- **Entscheidung:** Kein zweites Ziel im Backup-Worker. Er stiess am 2026-12-04 bereits an sein Speicherlimit, und eine Kopie ausserhalb von Supabase soll nicht von Supabase abhaengen. Stattdessen laeuft ein GitHub-Ablauf (`notfall-b2-kopie.yml`, `tools/notfall/b2-kopie.mjs`) auf der vorhandenen Zweitkopie-Technik (Regel 3), ueber die S3-Schnittstelle (Regel 4/18).
+- **Pruefung:** direkt nach dem Ablegen im selben Ablauf, taeglich alle Tabellen. `kc-db-backup-b2-verify` und ein eigener Cron entfallen.
+- **Aufbewahrung:** 30 Tagessaetze (= Loeschschutz) statt 14, dazu 6 Monatssaetze. Ein Satz ist gepackt rund 8 MB (2026-12-21, 333 Tabellen), zusammen etwa 0,3 GB. Warnung ab 2 GB, Stopp ab 4 GB.
+- **Schalter:** GitHub-Variable `KC_B2_BUCKET` (fehlt = aus) statt `kc_db_backup_offsite_enabled`. Zugangsdaten als GitHub-Secrets statt Supabase-Edge-Secrets.
+- **Offen:** Bucket, Schluessel und Lifecycle-Regeln (Betreiber); erster echter Lauf; Waechter-Eintrag in der Club-App; KICC-Telemetrie (Phase 6, `storage-b2-kc-backup` bleibt bis dahin PREPARED); Abnahme mit echtem Restore (Phase 7).
+- Anleitung: KC-Clubapp `docs/NOTFALL_DATEN_ZURUECKHOLEN.md`.
 
 ## 1. Ausgangslage
 | Was | Ist-Zustand (geprueft 2026-10-08) |
