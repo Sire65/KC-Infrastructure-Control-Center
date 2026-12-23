@@ -1,8 +1,8 @@
 # Club-App: Weihnachtsbaum im Kopf – Konzept
 
-**Status:** Entwurf, noch nicht umgesetzt · **Stand:** 23.12.2026
+**Status:** Umgesetzt – Club-App **4.136.0**, eingespielt 23.12.2026 · **Stand:** 23.12.2026
 **Feature-ID:** `KC-CLUB-KOPF-WEIHNACHTSBAUM` (Repo KC-Clubapp)
-**Ziel-Release:** heute, 23.12.2026, vor Mitternacht eingespielt – die Umschaltung selbst passiert zeitgesteuert in der App.
+**Ziel-Release:** 23.12.2026 eingespielt („Einspielen“, Hansi) – die Umschaltung selbst passiert zeitgesteuert in der App.
 **Wunsch Hansi 23.12.:** „Mach diese Nacht um 00.01 den Adventskranz oben aus dem Kopf und mache einen kleinen, geschmückten
 Weihnachtsbaum dahin mit Lichter und Funkeln.“
 
@@ -36,7 +36,7 @@ Am **24.12. um 00:01 Uhr** verschwindet das Adventsgesteck oben rechts im Kopf d
 - **Geöffnete App:** Ist die App um Mitternacht offen, wechselt das Bild **live** um 00:01 Uhr – ohne Neuladen.
 - **Geänderte Regel:** Bisher blieb das Gesteck den ganzen 24.12. stehen. Künftig endet es am 24.12. um 00:01 Uhr.
 - Das Jahr wird automatisch berechnet – die Funktion läuft jedes Jahr wieder.
-- **Offen (Entscheidung Hansi):** Der Baum bleibt bis Dreikönig (6.1.). Kürzere Alternative: bis 26.12. oder bis 31.12.
+- **Entschieden (Hansi 23.12.):** Der Baum bleibt bis Dreikönig (6.1.).
 
 ## 4. Einstellung
 
@@ -82,3 +82,9 @@ Am **24.12. um 00:01 Uhr** verschwindet das Adventsgesteck oben rechts im Kopf d
 - Schalter-Text, Hinweis und Hilfetext angepasst; Änderungsprotokoll (`CHANGELOG.md`) ergänzt.
 - Neue Version nach Versionsvertrag, Update atomar (kein Mischstand).
 - Eingespielt am 23.12.2026 vor Mitternacht; dieses Konzept danach auf „Umgesetzt“ mit Versionsnummer gesetzt.
+
+## 8. Abweichungen bei der Umsetzung
+
+- Zusätzlich in 4.136.0: Die Tasten „Clubmitglied“ und „Jemand außerhalb“ im Weihnachtsgruß pulsieren durchgehend
+  (`KC-CLUB-WEIHNACHTSGRUSS-PULS-BLEIBT`), Wunsch Hansi 23.12.
+- Der Baum ragt – wie bisher das Gesteck – etwas über die Knöpfe 🌙 und ↻ und die Statuszeile; Tippen geht hindurch.
