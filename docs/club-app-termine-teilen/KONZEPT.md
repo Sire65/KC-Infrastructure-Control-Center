@@ -1,6 +1,6 @@
 # Club-App: Private Termine teilen – Konzept
 
-**Status:** Entwurf, wartet auf Freigabe (4 Fragen in Abschnitt 9) · **Stand:** 26.12.2026
+**Status:** freigegeben („Ja so bauen“, 26.12.2026, F1–F4 wie vorgeschlagen) · Schritt 1 gebaut und getestet im Zweig `claude/tender-fermat-3mnvg3` von KC-Clubapp (App 4.177.0, Server 4.110.0), **noch nicht eingespielt** · **Stand:** 26.12.2026
 **Feature-ID:** `KC-CLUB-TERMIN-TEILEN` (Repo KC-Clubapp)
 **Grundlage:** KC-Clubapp 4.176.0 – Programmcode und Migrationen gelesen, keine echten Daten angesehen
 **Wunsch Hansi 26.12.:** „Private Termine für alle oder einzelne oder Gruppen freigegeben in Club App. Schreibrecht. Check mal und mach
@@ -202,3 +202,14 @@ Versionsvertrag erhöht ist und das Einspielen im üblichen Fenster (12 Uhr oder
 | **F4** | Darf man auch **Allen ✏️** geben? | **Ja**, mit kurzer Rückfrage „Wirklich alle dürfen ändern?“ |
 
 Passt alles, genügt: **„Ja, wie vorgeschlagen bauen.“**
+
+## 10. Umsetzung Schritt 1 – Abweichungen vom Entwurf
+
+- Freigaben gehen mit „Speichern“ zusammen an den Server (`privattermin_speichern`, Feld `freigaben`) statt über eine eigene Aktion `privattermin_teilen`:
+  Termin und Freigabe können so nicht auseinanderlaufen. Neu ist nur `privattermin_holen` (neuester Stand, wenn zwei gleichzeitig ändern).
+- Die Rechte-Regel steht einmal in der Datenbank (`kc_club_privattermin_sicht`); Liste, Kalender, Suche, Abo und Mitteilungen fragen alle dieselbe Funktion.
+- Eindeutigkeit über einen Index mit `coalesce` statt `nulls not distinct` – läuft damit unabhängig von der PostgreSQL-Version.
+- Gelöschter Termin: Bescheid an Gruppen und Einzelne, nicht an „Alle“ (passend zu F3).
+- „Alle“ lässt sich nicht mit Gruppen oder Einzelnen mischen; Gruppen und Einzelne untereinander schon.
+- Im Kalender-Druck stehen private Termine wie bisher nicht, geteilte daher auch nicht.
+- Einspielen: zuerst Migration `20261226_kc_club_termin_teilen.sql` (Test 123), dann Server und App. Start mit Schalter „nur Admin“.
