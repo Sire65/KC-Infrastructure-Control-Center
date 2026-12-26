@@ -44,6 +44,9 @@ Das wird an derselben Stelle gleich mit behoben, sonst hätten geteilte Termine 
 
 ### 3.2 Später teilen oder zurücknehmen
 - Eigenen Termin antippen → **👥 Teilen** führt direkt zur Frage „Wer sieht den Termin?“.
+  Das geht jederzeit, auch bei Terminen, die es heute schon gibt (Rückfrage Hansi 26.12.: „Erst als privat markieren und später freigeben?“).
+- Stehen Ort oder Notiz im Termin, zeigt die App sie vor dem ersten Freigeben: **„Das sehen die anderen auch: 📝 …“** mit **[Notiz ändern]**.
+  So wird nichts sichtbar, was nur für einen selbst gedacht war.
 - **✕** hinter dem Namen oder „🔒 Nur ich“ beendet das Teilen sofort. Der Termin verschwindet dort beim nächsten Laden, ohne Nachricht.
   Was schon in einen Handy-Kalender übernommen wurde, verschwindet erst bei dessen nächstem Abruf.
 
@@ -176,7 +179,8 @@ geteilt bekommt, sieht es aber sofort. So lässt sich mit einem zweiten Mitglied
 13. Zeit geändert → eine Mitteilung; Notiz geändert → keine; Ruhezeit beachtet.
 14. Alte App → bekommt keine geteilten Termine, zerstört keine Freigaben.
 15. Protokoll enthält weder Titel noch Ort noch Notiz.
-16. Schmale Handys (320 Bildpunkte), große Schrift, Nachtmodus, Vorlesen: Recht steht immer als Wort da, nicht nur als Symbol oder Farbe.
+16. Bestehenden privaten Termin mit Notiz später freigeben → Hinweis zeigt Ort und Notiz; ohne Bestätigung wird nichts geteilt.
+17. Schmale Handys (320 Bildpunkte), große Schrift, Nachtmodus, Vorlesen: Recht steht immer als Wort da, nicht nur als Symbol oder Farbe.
 
 ## 8. Bau in zwei Schritten
 
