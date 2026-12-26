@@ -1,6 +1,6 @@
 # Club-App: Private Termine teilen – Konzept
 
-**Status:** freigegeben („Ja so bauen“, 26.12.2026, F1–F4 wie vorgeschlagen) · Schritt 1 gebaut und getestet im Zweig `claude/tender-fermat-3mnvg3` von KC-Clubapp (App 4.177.0, Server 4.110.0), **noch nicht eingespielt** · **Stand:** 26.12.2026
+**Status:** Schritt 1 **eingespielt am 26.12.2026** (App 4.177.0, Server 4.110.0, Migration 20261226), Schalter „nur Admin“, Freigabe für alle steht aus · Schritt 2 offen · **Stand:** 26.12.2026
 **Feature-ID:** `KC-CLUB-TERMIN-TEILEN` (Repo KC-Clubapp)
 **Grundlage:** KC-Clubapp 4.176.0 – Programmcode und Migrationen gelesen, keine echten Daten angesehen
 **Wunsch Hansi 26.12.:** „Private Termine für alle oder einzelne oder Gruppen freigegeben in Club App. Schreibrecht. Check mal und mach
