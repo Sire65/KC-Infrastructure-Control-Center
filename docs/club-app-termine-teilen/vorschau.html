@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf: Private Termine teilen (Club-App)</title>
+<style>
+  :root { --rot: #741521; --bg: #f5eee3; --karte: #fff; --karte2: #efe5d6; --text: #2b1a1c; --grau: #6b5c57; --linie: #e4d7c4; --privat: #5b7fa6; --tuerkis: #0e7c86; --tuerkisbg: #dcf1f3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px 16px; background: #e9dfd0; color: var(--text); font: 16px/1.4 system-ui, "Segoe UI", Roboto, sans-serif; }
+  h1 { font-size: 1.25rem; margin: 0 0 2px; } .unter { margin: 0 0 18px; color: var(--grau); }
+  .reihe { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .spalte { width: 380px; max-width: 100%; } .spalte > b { display: block; margin: 0 0 8px; }
+  .handy { background: var(--bg); border-radius: 26px; padding: 16px; box-shadow: 0 8px 24px rgba(80,30,20,.18); }
+  h2 { font-size: 1.1rem; margin: 0 0 12px; } h3 { font-size: 1rem; margin: 18px 0 8px; }
+  label { display: block; font-weight: 700; font-size: .9rem; margin: 0 0 10px; }
+  input { width: 100%; min-height: 46px; margin-top: 4px; padding: 8px 12px; font: inherit; color: inherit; background: var(--karte); border: 1px solid var(--linie); border-radius: 12px; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button { font: inherit; color: inherit; cursor: pointer; } button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--rot); outline-offset: 2px; }
+  .wer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .wer button { min-height: 58px; border: 2px solid var(--linie); border-radius: 14px; background: var(--karte); font-weight: 700; }
+  .wer button[aria-pressed=true] { border-color: var(--rot); background: var(--rot); color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+  .chips button { min-height: 44px; padding: 6px 14px; border: 1px solid var(--linie); border-radius: 22px; background: var(--karte); }
+  .chips button[aria-pressed=true] { border-color: var(--rot); font-weight: 700; box-shadow: inset 0 0 0 1px var(--rot); }
+  .ziel { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 10px; margin-top: 8px; }
+  .ziel .kopf { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+  .weg { width: 44px; height: 44px; margin: -6px -6px -2px 0; border: 0; background: none; font-size: 1.1rem; }
+  .recht { display: grid; grid-template-columns: 1fr 1fr; background: var(--karte2); border-radius: 12px; padding: 4px; }
+  .recht button { min-height: 44px; border: 0; border-radius: 9px; background: none; }
+  .recht button[aria-pressed=true] { background: var(--karte); font-weight: 700; box-shadow: 0 1px 4px rgba(80,30,20,.25); }
+  .satz { background: var(--tuerkisbg); border-radius: 12px; padding: 10px 12px; margin: 14px 0 0; }
+  .haken { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 12px 0; min-height: 44px; } .haken input { width: 24px; min-height: 24px; margin: 0; accent-color: var(--rot); }
+  .knopf { width: 100%; min-height: 50px; border-radius: 14px; border: 1px solid var(--linie); background: var(--karte); font-weight: 700; margin-top: 8px; } .haupt { background: var(--rot); border-color: var(--rot); color: #fff; }
+  details { border-top: 1px solid var(--linie); padding: 10px 0 0; } summary { cursor: pointer; min-height: 40px; font-weight: 700; } summary small { font-weight: 400; color: var(--grau); }
+  .eintrag { display: flex; gap: 12px; background: var(--karte); border-radius: 14px; padding: 12px; margin-bottom: 8px; } .eintrag i { width: 6px; border-radius: 3px; background: var(--privat); flex: none; } .eintrag.g i { background: var(--tuerkis); }
+  small { color: var(--grau); } .eintrag small { display: block; }
+  .karte { background: var(--karte); border-radius: 16px; padding: 14px; margin-bottom: 14px; border-left: 6px solid var(--tuerkis); } .karte p { margin: 4px 0; }
+  .marke { display: inline-block; background: var(--tuerkisbg); color: #075e66; font-weight: 700; border-radius: 10px; padding: 4px 10px; margin: 6px 0; }
+</style>
+</head>
+<body>
+<h1>Private Termine teilen</h1>
+<p class="unter">Entwurf zum Antippen (links). Beispielnamen, es wird nichts gespeichert.</p>
+<div class="reihe">
+  <section class="spalte"><b>1. Termin anlegen</b><div class="handy">
+    <h2>🔒 Mein Termin</h2>
+    <label>Was?<input value="Grillen im Garten"></label>
+    <div class="zwei"><label>Datum<input type="text" value="Sa., 12.06."></label><label>Uhrzeit<input type="text" value="17:00"></label></div>
+    <details><summary>Mehr <small>Ort, Notiz, Ende, Wiederholen, Erinnerung …</small></summary><label>Ort<input></label><label>Notiz<input></label></details>
+    <h3 id="frage">Wer sieht den Termin?</h3>
+    <div class="wer" id="wer" role="group" aria-labelledby="frage"></div>
+    <div id="auswahl"></div><div id="ziele"></div>
+    <p class="satz" id="satz" aria-live="polite"></p>
+    <label class="haken" id="bescheidZeile"><input type="checkbox" id="bescheid"> <span>📨 Bescheid geben</span></label>
+    <button class="knopf haupt" id="speichern">💾 Speichern</button>
+  </div></section>
+  <section class="spalte"><b>2. So steht es in der Liste</b><div class="handy">
+    <h2>📅 Termine</h2>
+    <h3>Meine Termine</h3>
+    <div class="eintrag"><i></i><div><b>Zahnarzt</b><small>Di., 08.06., 9:30 Uhr</small><small>🔒 nur du siehst ihn</small></div></div>
+    <div class="eintrag g"><i></i><div><b>Grillen im Garten</b><small>Sa., 12.06., 17:00 Uhr</small><small>👥 geteilt mit Innovation und Erika</small></div></div>
+    <h3>Mit mir geteilt</h3>
+    <div class="eintrag g"><i></i><div><b>Töpfe abholen</b><small>Mo., 14.06., 10:00 Uhr · von Paul</small><small>✏️ du darfst ändern</small></div></div>
+    <div class="eintrag g"><i></i><div><b>Chorkonzert</b><small>So., 20.06., 16:00 Uhr · von Erika</small><small>👁️ du kannst ansehen</small></div></div>
+  </div></section>
+  <section class="spalte"><b>3. So sieht es der Empfänger</b><div class="handy">
+    <h2>Mit ✏️ ändern</h2>
+    <div class="karte"><b>Töpfe abholen</b><p>📅 Mo., 14.06., 10:00 Uhr</p><p>📍 Lager</p><span class="marke">✏️ Du darfst ändern</span><p><small>von Paul · zuletzt geändert von Erika, 14:10 Uhr</small></p>
+      <button class="knopf haupt">✏️ Ändern</button><button class="knopf">⏰ Meine Erinnerung</button><button class="knopf">Bei mir ausblenden</button></div>
+    <h2>Mit 👁️ ansehen</h2>
+    <div class="karte"><b>Chorkonzert</b><p>📅 So., 20.06., 16:00 Uhr</p><span class="marke">👁️ Du kannst ansehen</span><p><small>von Erika</small></p>
+      <button class="knopf">⏰ Meine Erinnerung</button><button class="knopf">Bei mir ausblenden</button></div>
+  </div></section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const TASTEN = [["ich", "🔒 Nur ich"], ["alle", "👥 Alle"], ["gruppe", "💬 Gruppe"], ["person", "🙋 Einzelne"]];
+const WAHL = { gruppe: ["Innovation", "Küchenteam", "Leitung"], person: ["Erika", "Max", "Paul", "Uli"] };
+let offen = "person", ziele = [{ art: "gruppe", name: "Innovation", schreiben: false }, { art: "person", name: "Erika", schreiben: true }];
+const liste = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " und " + a.at(-1);
+const hat = (art, name) => ziele.some((z) => z.art === art && z.name === name);
+function satz() {
+  if (!ziele.length) return offen === "ich" ? "🔒 Nur du siehst den Termin." : "Noch niemand gewählt – bis dahin siehst nur du den Termin.";
+  if (ziele[0].art === "alle") return ziele[0].schreiben ? "Alle Mitglieder sehen den Termin und dürfen ihn ändern." : "Alle Mitglieder sehen den Termin. Ändern kannst nur du.";
+  const n = ziele.map((z) => z.name), s = ziele.filter((z) => z.schreiben).map((z) => z.name), mz = (a) => a.length > 1;
+  return `${liste(n)} ${mz(n) ? "sehen" : "sieht"} den Termin. ` + (s.length ? `${liste(s)} ${mz(s) ? "dürfen" : "darf"} ihn auch ändern.` : "Ändern kannst nur du.");
+}
+function malen() {
+  const alle = ziele[0]?.art === "alle";
+  $("wer").innerHTML = TASTEN.map(([k, t]) => `<button data-wer="${k}" aria-pressed="${k === "ich" ? !ziele.length && offen === "ich" : k === "alle" ? alle : offen === k || ziele.some((z) => z.art === k)}">${t}</button>`).join("");
+  $("auswahl").innerHTML = WAHL[offen] ? `<div class="chips">${WAHL[offen].map((n) => `<button data-name="${n}" aria-pressed="${hat(offen, n)}">${hat(offen, n) ? "✓ " : ""}${n}</button>`).join("")}</div>` : "";
+  $("ziele").innerHTML = ziele.map((z, i) => `<div class="ziel"><div class="kopf"><span>${{ alle: "👥", gruppe: "💬", person: "🙋" }[z.art]} ${z.name}</span><button class="weg" data-weg="${i}" aria-label="${z.name} entfernen">✕</button></div>
+    <div class="recht" role="group" aria-label="Recht für ${z.name}"><button data-recht="${i}" data-s="0" aria-pressed="${!z.schreiben}">👁️ ansehen</button><button data-recht="${i}" data-s="1" aria-pressed="${z.schreiben}">✏️ ändern</button></div></div>`).join("");
+  $("satz").textContent = satz(); $("bescheidZeile").style.display = ziele.length ? "" : "none";
+}
+document.addEventListener("click", (e) => {
+  const d = e.target.closest("button")?.dataset; if (!d) return;
+  if (d.wer) {
+    offen = d.wer;
+    if (d.wer === "ich") ziele = [];
+    else if (d.wer === "alle") { ziele = [{ art: "alle", name: "Alle Mitglieder", schreiben: false }]; $("bescheid").checked = false; }
+    else if (ziele[0]?.art === "alle") ziele = [];
+  } else if (d.name) {
+    if (!ziele.length) $("bescheid").checked = true;
+    ziele = hat(offen, d.name) ? ziele.filter((z) => !(z.art === offen && z.name === d.name)) : [...ziele, { art: offen, name: d.name, schreiben: false }];
+  } else if (d.weg) { ziele.splice(+d.weg, 1); if (!ziele.length) offen = "ich"; }
+  else if (d.recht) {
+    const z = ziele[+d.recht];
+    if (z.art === "alle" && d.s === "1" && !z.schreiben && !confirm("Wirklich alle dürfen ändern?")) return;
+    z.schreiben = d.s === "1";
+  } else return;
+  malen();
+});
+$("speichern").onclick = () => alert("Nur ein Entwurf – es wird nichts gespeichert.\n\n" + satz());
+$("bescheid").checked = true; malen();
+</script>
+</body>
+</html>
