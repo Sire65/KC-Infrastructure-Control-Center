@@ -38,10 +38,6 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .ort small { display: block; font-size: 29px; color: var(--grau); font-weight: 500; margin-top: 4px; }
 .ort .schloss { position: absolute; right: 18px; top: 14px; font-size: 52px; }
 .ort.breit { grid-column: 1 / -1; border: 6px solid var(--rot); }
-.saeulen { display: flex; gap: 70px; align-items: flex-end; height: 640px; border-bottom: 6px solid #9b968c; padding: 0 40px; }
-.saeule { width: 190px; text-align: center; }
-.saeule .s { background: #1baf7a; border-radius: 18px 18px 0 0; margin-top: 12px; }
-.saeule b { font-size: 54px; } .saeule small { display: block; font-size: 32px; color: var(--grau); margin-top: 14px; }
 .band { background: var(--orange); color: #fff; font-size: 48px; font-weight: 800; padding: 30px 40px; border-radius: 30px; width: 900px; text-align: center; }
 .liste { display: flex; flex-direction: column; gap: 24px; width: 860px; }
 .liste .karte { font-size: 48px; }
@@ -99,12 +95,13 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <section class="sz" data-id="schalter">
   <div class="h" style="font-size:62px" data-ab="0">Du bestimmst, was andere sehen</div>
   <div class="schalter">
-    <div class="sch" data-ab="1.6">📞 Telefonnummer <span class="knipser" id="k1"><i></i></span></div>
-    <div class="sch" data-ab="2.2">🏠 Adresse <span class="knipser" id="k2"><i></i></span></div>
-    <div class="sch" data-ab="2.8">🎂 Geburtstag <span class="knipser" id="k3"><i></i></span></div>
-    <div class="sch" data-ab="3.4">🟢 Online-Status <span class="knipser" id="k4"><i></i></span></div>
+    <div class="sch" data-ab="3.4">📞 Telefonnummer <span class="knipser" id="k1"><i></i></span></div>
+    <div class="sch" data-ab="4.2">🏠 Adresse <span class="knipser" id="k2"><i></i></span></div>
+    <div class="sch" data-ab="5.0">🎂 Geburtstag <span class="knipser" id="k3"><i></i></span></div>
+    <div class="stempel" style="align-self:center;margin:6px 0 14px;border-color:var(--gruen);color:var(--gruen)" data-ab="6.0" data-art="pop" id="abWerk">AB WERK: AUS</div>
+    <div class="sch" data-ab="7.6">🟢 Online-Status <span class="knipser" id="k4"><i></i></span></div>
   </div>
-  <div class="stempel" style="border-color:var(--gruen);color:var(--gruen)" data-ab="6.2" data-art="pop">AB WERK: AUS</div>
+  <div class="u" data-ab="9.4">Online: an – bis du es ausschaltest</div>
 </section>
 
 <section class="sz" data-id="chat">
@@ -120,7 +117,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <section class="sz" data-id="pass">
   <div class="karte" data-ab="0.2"><span class="ic">🪪</span><div>Notfallpass<small>Allergien · Medikamente · Blutgruppe</small></div></div>
   <div class="reihe" data-ab="1.8"><span class="gross">📱</span><span class="pfeil">→</span><span class="gross" style="opacity:.35">🗄️</span><span class="gross" style="color:#c0262d;margin-left:-150px;font-size:150px">✘</span></div>
-  <div class="chip" data-ab="3.2">bleibt nur auf deinem Handy</div>
+  <div class="chip" data-ab="3.2">liegt nur auf deinem Handy</div>
+  <div class="chip hell" data-ab="5.6">🗄️ Kopie ins Archiv: nur, wenn du willst</div>
 </section>
 
 <section class="sz" data-id="handy">
@@ -133,7 +131,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
   <div class="h" style="font-size:62px" data-ab="0">5 Orte passen auf</div>
   <div class="orte">
     <div class="ort breit" data-ab="2.6"><span class="ic">🗄️</span>Original<small>die Datenbank</small></div>
-    <div class="ort" data-ab="3.6"><span class="ic">🪞</span>Spiegel<small>alle 6 Stunden frisch</small></div>
+    <div class="ort" data-ab="3.6"><span class="ic">🪞</span>Spiegel<small>mehrmals am Tag frisch</small></div>
     <div class="ort" data-ab="6.4"><span class="schloss">🔒</span><span class="ic">💾</span>Tagessicherung<small>unveränderlich</small></div>
     <div class="ort" data-ab="7.0"><span class="schloss">🔒</span><span class="ic">💾</span>Sicherung Frankfurt<small>14 Tage</small></div>
     <div class="ort" data-ab="7.6"><span class="schloss">🔒</span><span class="ic">☁️</span>Zweitkopie<small>5 Wochen</small></div>
@@ -142,12 +140,12 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 
 <section class="sz" data-id="test">
   <div class="h" style="font-size:58px" data-ab="0">Wiederherstellung – jeden Morgen getestet</div>
-  <div class="saeulen">
-    <div class="saeule"><b id="s1z">240</b><div class="s" id="s1"></div><small>08.10.</small></div>
-    <div class="saeule"><b id="s2z">247</b><div class="s" id="s2"></div><small>13.10.</small></div>
-    <div class="saeule"><b id="s3z">273</b><div class="s" id="s3"></div><small>20.10.</small></div>
+  <div class="liste">
+    <div class="karte" data-ab="1.2"><span class="ic">🔓</span>Sicherung öffnen</div>
+    <div class="karte" data-ab="2.6"><span class="ic">🔎</span>jede Tabelle vergleichen</div>
+    <div class="karte" data-ab="4.2"><span class="check">✔</span> lässt sich zurückholen</div>
   </div>
-  <div class="chip" style="background:var(--gruen)" data-ab="5.4" data-art="pop">✔ 273 von 273 Tabellen in Ordnung</div>
+  <div class="chip" style="background:var(--gruen)" data-ab="6.0" data-art="pop">jeden Morgen – von selbst</div>
 </section>
 
 <section class="sz" data-id="not">
@@ -254,8 +252,7 @@ function einblenden(sz, lt) {
 const EXTRA = {
   titel(lt) { document.getElementById("titelSchloss").style.transform = `scale(${1 + 0.05 * Math.sin(lt * 3)})`; },
   tls(lt) { const p = document.getElementById("paket"), x = ((lt * 0.45) % 1); p.style.left = `calc(${x * 100}% - 50px)`; },
-  schalter(lt) { const an = lt > 4.6 && lt < 6.0; document.getElementById("k1").classList.toggle("an", an); },
-  test(lt) { [240, 247, 273].forEach((w, i) => { const k = sanft((lt - 1.2 - i * 0.9) / 1.2); document.getElementById("s" + (i + 1)).style.height = (k * w * 1.9) + "px"; document.getElementById("s" + (i + 1) + "z").textContent = Math.round(k * w); }); },
+  schalter(lt) { document.getElementById("k4").classList.toggle("an", lt < 10.6); },
   waechter(lt) { document.getElementById("auge").style.transform = `translateX(${Math.sin(lt * 1.6) * 60}px)`; },
   ki(lt) { document.getElementById("scan").style.top = (((lt * 0.35) % 1) * 380 - 60) + "px"; },
   ki2(lt) { const n = lt < 4.4 ? -1 : Math.floor((lt - 4.4) / 0.9) % 5; SZ.ki2.querySelectorAll(".schritt").forEach((d, i) => d.classList.toggle("jetzt", i === n)); },

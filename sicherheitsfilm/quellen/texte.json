@@ -21,7 +21,7 @@
  },
  {
   "id": "schalter",
-  "t": "Du bestimmst selbst, was andere Mitglieder von dir sehen: Telefonnummer, Adresse, Geburtstag, und ob du gerade online bist. Die heiklen Schalter stehen ab Werk auf aus."
+  "t": "Du bestimmst selbst, was andere Mitglieder von dir sehen. Telefonnummer, Adresse und Geburtstag stehen ab Werk auf aus. Dass du gerade online bist, sehen die anderen – bis du es ausschaltest."
  },
  {
   "id": "chat",
@@ -29,7 +29,7 @@
  },
  {
   "id": "pass",
-  "t": "Dein Notfallpass mit Allergien und Medikamenten bleibt nur auf deinem Handy. Er geht nie an den Server."
+  "t": "Dein Notfallpass mit Allergien und Medikamenten liegt nur auf deinem Handy. An den Server geht er nur, wenn du selbst eine Kopie in dein Archiv legst."
  },
  {
   "id": "handy",
@@ -37,11 +37,11 @@
  },
  {
   "id": "orte",
-  "t": "Und wenn einmal etwas kaputtgeht? Deine Daten liegen gut geschützt an fünf Orten: das Original, ein Spiegel, der alle sechs Stunden aufgefrischt wird, und drei getrennte Sicherungen – verschlüsselt und gegen Ändern gesperrt."
+  "t": "Und wenn einmal etwas kaputtgeht? Deine Daten liegen gut geschützt an fünf Orten: das Original, ein Spiegel, der mehrmals am Tag aufgefrischt wird, und drei getrennte Sicherungen – verschlüsselt und gegen Ändern gesperrt."
  },
  {
   "id": "test",
-  "t": "Jeden Morgen wird geprüft, ob sich die Sicherung wirklich zurückholen lässt – Tabelle für Tabelle. Zuletzt waren alle zweihundertdreiundsiebzig Tabellen in Ordnung."
+  "t": "Jeden Morgen wird geprüft, ob sich die Sicherung wirklich zurückholen lässt – Tabelle für Tabelle. So fällt ein Fehler früh auf."
  },
  {
   "id": "not",
@@ -61,7 +61,7 @@
  },
  {
   "id": "kichat",
-  "t": "Und ganz wichtig: Deine Chats liest die KI nie. Auch nicht, wenn sich jemand als Prüfer, als Behörde oder als Admin ausgibt. Solche Tricks blockt sie ab."
+  "t": "Und ganz wichtig: Deine Chats liest die KI nie. Auch nicht, wenn sich jemand als Prüfer oder als Behörde ausgibt. Solche Tricks blockt sie ab."
  },
  {
   "id": "rechte",
