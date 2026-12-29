@@ -22,10 +22,10 @@ Zum Ausdrucken: [`vorschau.html`](vorschau.html). Alle Namen und Zahlen sind erf
 | Anrede „Lieber/Liebe …“ | `kc_besuche_anrede` | fehlt sie: „Hallo …“ und Hinweis vor dem Druck |
 | Anschrift | Mitglieder-Stammdaten `kc_core_people` | fehlt sie: nur der Name |
 | 1. Stunden | geprüfte Stunden aus DP2, `kc_dp_konto_published` | Dienst am Stand, Sondereinsätze und Zeit aus Erstattungen; **nur bestätigte Stunden** |
-| Stundensatz | **neu** | mit „gilt ab“-Datum, vom Admin gepflegt |
-| 2. Fahrtkosten | Fahrten in den Anträgen `kc_club_erstattung` | km und Satz wie im Antrag; gelten zwei Sätze, stehen zwei Zeilen da |
+| Satz je Stunde | **neu**, Abschnitt 4a | je Veranstaltung aus dem Überschuss ermittelt, ein Satz für alle |
+| 2. Fahrtkosten | Fahrten in den Anträgen `kc_club_erstattung` | km und Satz wie im Antrag (Satz aus der Club-App); gelten zwei Sätze, stehen zwei Zeilen da |
 | 3. Auslagen | dieselben Anträge: Einkauf, Parken, Kraftstoff, Sonstiges | je Auslage eine Zeile, abgelehnte Anträge zählen nicht |
-| Vorschuss | Feld `vorschuss` im Antrag, **neu:** Nachtrag durch den Kassenwart | siehe Abschnitt 4 |
+| Vorschuss | **neu:** Vorschuss-Liste je Person, Abschnitt 4b | je Vorschuss eine Zeile mit Datum |
 | Bereits erstattet | Anträge mit Stand „erstattet“ | wird abgezogen, damit nichts doppelt ausgezahlt wird |
 
 ## 4. Rechenregeln
@@ -40,12 +40,48 @@ Zum Ausdrucken: [`vorschau.html`](vorschau.html). Alle Namen und Zahlen sind erf
 - Ein Antrag geht immer ganz in eine Abrechnung ein, nie geteilt. Maßgeblich ist das Datum seiner ersten Position.
 - Leere Blöcke bleiben mit 0,00 € stehen. Können Daten nicht geladen werden, gibt es **kein Blatt** statt einer falschen Null.
 
+## 4a. Satz aus dem Überschuss ermitteln
+
+Neue Seite **„🧮 Satz ermitteln“**, je Veranstaltung, für Kassenwart und Admin. Beispiel mit erfundenen Zahlen:
+
+| Zeile | Woher | Beispiel |
+|---|---|---|
+| Einnahmen | Finanzbericht der App (Kassenabschlüsse), änderbar mit Vermerk | 15.000 € |
+| − Ausgaben (Ware, Standmiete, …) | **trägt der Kassenwart ein** – die App kennt sie bisher nicht | 8.500 € |
+| − Fahrtkosten und Auslagen aller | rechnet die App aus den Anträgen | 700 € |
+| = Überschuss | | 5.800 € |
+| − bleibt im Club | legt die Clubleitung fest | 1.800 € |
+| = zu verteilen | | 4.000 € |
+| ÷ bestätigte Stunden aller | aus DP2 | 500 Std. |
+| **= Satz je Stunde** | auf volle Cent abgerundet | **8,00 €** |
+
+- Der Satz lässt sich **von Hand überschreiben**, z. B. auf einen glatten Betrag. Die App zeigt sofort, was das insgesamt kostet und was im Club bleibt.
+- Auslagen dürfen nicht doppelt zählen: Was ein Mitglied vorgestreckt hat, gehört nicht noch einmal in „Ausgaben“. Darauf weist die Seite hin.
+- Vorschüsse mindern den Überschuss nicht. Sie sind nur vorgezogene Auszahlung.
+- **„Satz freigeben“** erst, wenn alle Kassenabschlüsse da und keine Stunden mehr offen sind; sonst Warnung. Bei Überschuss 0 oder weniger gibt es keinen Satz.
+- Bis zur Freigabe steht auf jedem Blatt „Satz noch offen“, und es kann nicht festgeschrieben werden.
+- Nach dem ersten festgeschriebenen Blatt ist der Satz gesperrt, damit alle denselben bekommen.
+
+## 4b. Vorschuss zwischendurch eingeben
+
+**Büro → 💶 Aufwandsentschädigung → „➕ Vorschuss“**, jederzeit, auch lange vor der Abrechnung:
+
+- Mitglied wählen, Betrag, Datum (heute vorbelegt), bar oder Überweisung, Veranstaltung, kurze Notiz. Beliebig viele je Person, jeder Betrag frei.
+- Liste je Person mit Summe; auf Wunsch gleich ein kleiner Vorschuss-Beleg im Club-Design zum Unterschreiben.
+- Das Mitglied bekommt eine Mitteilung und sieht seine Vorschüsse. So fallen Tippfehler früh auf.
+- Bei der Abrechnung zieht die App alle noch nicht verrechneten Vorschüsse der Person ab. Jeder wird nur einmal verrechnet.
+- Falsch eingegeben: stornieren mit Grund, nicht löschen.
+- Das alte Vorschuss-Feld im Erstattungsantrag füllt das Mitglied selbst aus. Es wird nur als Hinweis gezeigt („Mitglied gibt 50 € an, in der Liste fehlt er“)
+  und nicht zusätzlich abgezogen.
+
 ## 5. Ablauf
+
+0. Während der Saison: Vorschüsse eintragen. Nach der Veranstaltung: Satz ermitteln und freigeben.
 
 1. **Büro → 💶 Aufwandsentschädigung**: Veranstaltung, Jahr oder von–bis wählen, dann ein Mitglied oder „alle“.
 2. **Prüfansicht** mit den drei Blöcken; ein Tipp auf einen Block zeigt die Einzelposten. Warnungen vor dem Druck:
    noch nicht bestätigte Stunden, noch nicht entschiedene Anträge, fehlende Anrede, Beleg fehlt.
-3. Kassenwart trägt bei Bedarf einen **Vorschuss mit Datum** nach.
+3. Vorschüsse der Person prüfen, fehlende ergänzen.
 4. **Festschreiben:** Das Blatt bekommt eine Nummer (AE-2026-001), die Zahlen ändern sich danach nicht mehr. Vorher steht „Entwurf“ darauf.
 5. **Drucken / PDF**, unterschreiben lassen, ablegen. Das Mitglied bekommt sein Blatt über den Eingangskorb in den eigenen Ordner.
 6. **„Ausgezahlt“** (bar oder Überweisung, Datum): Die enthaltenen Anträge werden in einem Schritt auf „erstattet“ gesetzt.
@@ -59,43 +95,51 @@ Korrektur nach dem Festschreiben: stornieren mit Grund und neu erstellen. Nichts
 - **Kein Parallelbau:** Blatt über das Druck-System (`DRUCKARTEN`, `cdKopf()`, `cdFuss()`), Stunden über `stundenkontoLaden()`, Anträge über
   die Logik der Buchungsliste. Neue Datei `teile/aufwand.js`.
 - Die vorhandene „📄 Abrechnung je Person“ (Buchungsliste) bleibt unverändert. Sie zeigt Anträge im Einzelnen, kennt aber weder Stunden noch Vorschuss.
-- **Zwei neue Tabellen**, beide mit RLS, Zugriff nur über den Server (`service_role`):
-  - `kc_club_stundensatz`: Satz, gilt ab (aufgebaut wie `kc_club_km_satz`)
-  - `kc_club_abrechnung`: Nummer, Person, Zeitraum, eingefrorene Positionen und Summen, Vorschuss, Stand, ausgezahlt am/wie, Storno
-- **Doppelt-Sperre:** Jede Stundenzeile und jeder Antrag kann nur in einer gültigen Abrechnung stehen. Solange ein Antrag darin steht, ist
+- **Drei neue Tabellen**, alle mit RLS, Zugriff nur über den Server (`service_role`):
+  - `kc_club_aufwand_satz`: je Veranstaltung Einnahmen, Ausgaben, Betrag für den Club, Stunden, Satz, freigegeben von/am
+  - `kc_club_vorschuss`: Person, Betrag, Datum, bar/Überweisung, Veranstaltung, Notiz, eingetragen von, verrechnet in, Storno
+  - `kc_club_abrechnung`: Nummer, Person, Zeitraum, eingefrorene Positionen und Summen, Stand, ausgezahlt am/wie, Storno
+- **Doppelt-Sperre:** Jede Stundenzeile, jeder Antrag und jeder Vorschuss kann nur in einer gültigen Abrechnung stehen. Solange ein Antrag darin steht, ist
   die Einzel-Auszahlung im Eingangskorb gesperrt.
-- Server-Aktionen: `aufwand_laden`, `aufwand_festschreiben`, `aufwand_auszahlen`, `aufwand_stornieren`, `stundensatz_setzen`.
+- Server-Aktionen: `aufwand_laden`, `aufwand_festschreiben`, `aufwand_auszahlen`, `aufwand_stornieren`, `aufwand_satz_speichern`,
+  `aufwand_satz_freigeben`, `vorschuss_speichern`, `vorschuss_stornieren`.
 - Keine fremden Dienste, keine Kosten. IBAN erscheint nicht auf dem Blatt.
 
-## 7. Vor dem ersten Einsatz klären: Steuer und Mindestlohn
+## 7. Vor dem ersten Einsatz klären: Steuer und Vereinsrecht
 
-Fahrtkosten und Auslagen ersetzen Kosten. Das **Stundengeld** ist etwas anderes, deshalb bitte vorher mit Steuerberater oder Finanzamt klären:
+Entscheidung Hansi: Es ist eine **Aufwandsentschädigung, kein Stundenlohn**. So heißt es auch auf dem Blatt. Der Name allein entscheidet rechtlich
+aber nicht, es zählt, wie gezahlt wird. Deshalb bitte vorher mit Steuerberater oder Finanzamt klären:
 
-- Die Ehrenamtspauschale (§ 3 Nr. 26a EStG) beträgt seit 2026 **960 € je Person und Jahr**, über alle Vereine zusammen. Bei 8 € sind das 120 Stunden.
-  Sie setzt eine Tätigkeit für eine gemeinnützige oder ähnlich begünstigte Einrichtung voraus. Ob das auf den Club und den Weihnachtsmarkt zutrifft, ist offen.
-- Bezahlung nach Stunden kann als Arbeitsverhältnis gewertet werden, dann gälte der Mindestlohn.
-- Vorschlag: Die Prüfansicht zeigt das Stundengeld je Person und Jahr und warnt ab 960 €. Die Grenze ist einstellbar.
+- **Überschuss an Mitglieder:** Ist der Club als gemeinnützig anerkannt, darf er Mitgliedern keine Gewinnanteile zahlen (§ 55 AO).
+  Ein Satz, der sich aus dem Überschuss errechnet, kann so gewertet werden. Ist er es nicht, stellt sich die Frage der Versteuerung beim Mitglied.
+- **Freibetrag:** Die Ehrenamtspauschale (§ 3 Nr. 26a EStG) beträgt seit 2026 960 € je Person und Jahr, über alle Vereine zusammen. Sie gilt nur für
+  Tätigkeiten bei gemeinnützigen oder ähnlich begünstigten Einrichtungen.
+- **Mindestlohn:** Eine Zahlung nach Stunden kann als Arbeitsverhältnis gewertet werden.
+- Vorschlag: Die Prüfansicht zeigt den Betrag aus Position 1 je Person und Jahr und warnt ab 960 € (einstellbar).
 
 Quellen: [Sparkasse](https://www.sparkasse.de/aktuelles/ehrenamtspauschale.html) ·
 [KKH-Informationsportal](https://www.informationsportal.de/kkh/ehrenamtspauschale-fuer-2026-angehoben/) ·
 [Haufe](https://www.haufe.de/personal/arbeitsrecht/ehrenamtliche-mitarbeiter-arbeitsrechtliche-einschaetzung_76_378832.html) ·
 [IWW, Mindestlohn im Ehrenamt (2015)](https://www.iww.de/vb/vereinsmanagement/mindestlohn-mindestlohn-im-ehrenamt-das-bundes-arbeitsministerium-hat-stellung-bezogen-f85164)
 
-## 8. Offene Entscheidungen
+## 8. Entscheidungen
 
-| Nr. | Frage | Vorschlag |
-|---|---|---|
-| 1 | Stundensatz: 8 € fest, ein Satz für alle? Gibt es einen Clubbeschluss? | 8 €, ein Satz für alle |
-| 2 | Welche Stunden zählen? | alle bestätigten: Stand, Sondereinsätze und Zeit aus Erstattungen |
-| 3 | Zeitraum | je Veranstaltung, beginnend mit dem Weihnachtsmarkt 2026 |
-| 4 | Unterschrift | auf Papier; Unterschrift auf dem Handy später |
+| Frage | Stand |
+|---|---|
+| Stundensatz | **Entschieden (29.12.):** wird je Veranstaltung aus Einnahmen und Überschuss ermittelt, siehe Abschnitt 4a |
+| Art der Zahlung | **Entschieden (29.12.):** Aufwandsentschädigung, kein Stundenlohn |
+| km-Satz | **Entschieden (29.12.):** der in der Club-App gepflegte Satz (`kc_club_km_satz`, zurzeit 0,30 €) |
+| Vorschuss | **Entschieden (29.12.):** jederzeit zwischendurch eingebbar, je Person unterschiedlich, siehe Abschnitt 4b |
+| Welcher Teil des Überschusses wird verteilt? | offen – Vorschlag: Die Clubleitung legt vorher einen Betrag fest, der im Club bleibt |
+| Welche Stunden zählen? | offen – Vorschlag: alle bestätigten (Stand, Sondereinsätze, Zeit aus Erstattungen) |
+| Unterschrift | offen – Vorschlag: auf Papier; auf dem Handy später |
 
 ## 9. Umsetzung und Definition of Done
 
-1. **Stufe 1:** Stundensatz, Prüfansicht, Blatt als „Entwurf“ – nur Admin-Test.
-2. **Stufe 2:** Festschreiben, Vorschuss-Nachtrag, Auszahlen, Storno, Doppelt-Sperre.
+1. **Stufe 1:** Vorschuss-Liste, weil sie sofort gebraucht wird – nur Admin-Test.
+2. **Stufe 2:** Satz ermitteln, Prüfansicht, Blatt, Festschreiben, Auszahlen, Storno, Doppelt-Sperre.
 3. **Stufe 3:** Sammeldruck für alle, Ansicht für Mitglieder, Hilfetext.
 
-Fertig ist es, wenn Tests abdecken: Rechnung und Rundung, zwei km-Sätze, Vorschuss höher als Gesamt, schon erstattete Anträge, abgelehnte Anträge,
+Fertig ist es, wenn Tests abdecken: Satz-Ermittlung (auch ohne Überschuss oder ohne Stunden), Rechnung und Rundung, zwei km-Sätze, mehrere Vorschüsse, Vorschuss höher als Gesamt, schon erstattete Anträge, abgelehnte Anträge,
 Kaution, unbestätigte Stunden, Doppelt-Sperre, Rechte, Ladefehler. Dazu CD-Vertragstest grün, Blatt auf einer A4-Seite (bei vielen Auslagen mit
 sauberem Umbruch) und eine Probe-Abrechnung, die der Kassenwart von Hand nachgerechnet hat.
