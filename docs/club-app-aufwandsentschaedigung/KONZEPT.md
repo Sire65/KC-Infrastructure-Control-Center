@@ -1,6 +1,6 @@
 # Club-App: Abrechnung Aufwandsentschädigung je Person – Konzept
 
-**Status:** Entwurf, wartet auf Entscheidungen (Abschnitt 8) · **Stand:** 29.12.2026
+**Status:** Stufe 1 (Vorschuss, nur Admin) gebaut auf dem Arbeitszweig in KC-Clubapp, nicht eingespielt · Rest Entwurf · **Stand:** 29.12.2026
 **Feature-ID:** `KC-CLUB-AUFWANDSENTSCHAEDIGUNG` (Repo KC-Clubapp)
 **Wunsch Hansi:** Abrechnung pro Person mit Anrede, Kopfbogen im CD, Betreff „Aufwandsentschädigung“, 1. Stunden (nur Summe × Satz),
 2. Fahrtkosten (Gesamt-km × 0,30 €), 3. Auslagen aus der App, ggf. abzüglich Vorschuss, unten Datum und Unterschrift „Betrag erhalten“.
@@ -42,6 +42,9 @@ Zum Ausdrucken: [`vorschau.html`](vorschau.html). Alle Namen und Zahlen sind erf
 
 ## 4a. Satz aus dem Überschuss ermitteln
 
+> **Zurückgestellt (Hansi 29.12.):** keine weiteren Betragseingaben in der App. Der Satz wird außerhalb ermittelt und von Hansi bekannt gegeben.
+> Die folgende Seite wird deshalb vorerst **nicht** gebaut.
+
 Neue Seite **„🧮 Satz ermitteln“**, je Veranstaltung, für Kassenwart und Admin. Beispiel mit erfundenen Zahlen:
 
 | Zeile | Woher | Beispiel |
@@ -64,11 +67,11 @@ Neue Seite **„🧮 Satz ermitteln“**, je Veranstaltung, für Kassenwart und 
 
 ## 4b. Vorschuss zwischendurch eingeben
 
-**Büro → 💶 Aufwandsentschädigung → „➕ Vorschuss“**, jederzeit, auch lange vor der Abrechnung:
+**Büro → 🎄 Weihnachtsmarkt → „2026 › Aufwandsentschädigungen“ → „➕ Vorschuss“** (Ort entschieden 29.12.), jederzeit, auch lange vor der Abrechnung:
 
 - Mitglied wählen, Betrag, Datum (heute vorbelegt), bar oder Überweisung, Veranstaltung, kurze Notiz. Beliebig viele je Person, jeder Betrag frei.
-- Liste je Person mit Summe; auf Wunsch gleich ein kleiner Vorschuss-Beleg im Club-Design zum Unterschreiben.
-- Das Mitglied bekommt eine Mitteilung und sieht seine Vorschüsse. So fallen Tippfehler früh auf.
+- Liste je Person mit Summe; später auf Wunsch ein kleiner Vorschuss-Beleg im Club-Design zum Unterschreiben.
+- Später, nicht in Stufe 1: Das Mitglied bekommt eine Mitteilung und sieht seine Vorschüsse. So fallen Tippfehler früh auf.
 - Bei der Abrechnung zieht die App alle noch nicht verrechneten Vorschüsse der Person ab. Jeder wird nur einmal verrechnet.
 - Falsch eingegeben: stornieren mit Grund, nicht löschen.
 - Das alte Vorschuss-Feld im Erstattungsantrag füllt das Mitglied selbst aus. Es wird nur als Hinweis gezeigt („Mitglied gibt 50 € an, in der Liste fehlt er“)
@@ -76,9 +79,9 @@ Neue Seite **„🧮 Satz ermitteln“**, je Veranstaltung, für Kassenwart und 
 
 ## 5. Ablauf
 
-0. Während der Saison: Vorschüsse eintragen. Nach der Veranstaltung: Satz ermitteln und freigeben.
+0. Während der Saison: Vorschüsse eintragen. Nach der Veranstaltung: Hansi gibt den Satz bekannt.
 
-1. **Büro → 💶 Aufwandsentschädigung**: Veranstaltung, Jahr oder von–bis wählen, dann ein Mitglied oder „alle“.
+1. **Büro → 🎄 Weihnachtsmarkt → „2026 › Aufwandsentschädigungen“**: ein Mitglied oder „alle“.
 2. **Prüfansicht** mit den drei Blöcken; ein Tipp auf einen Block zeigt die Einzelposten. Warnungen vor dem Druck:
    noch nicht bestätigte Stunden, noch nicht entschiedene Anträge, fehlende Anrede, Beleg fehlt.
 3. Vorschüsse der Person prüfen, fehlende ergänzen.
@@ -126,7 +129,7 @@ Quellen: [Sparkasse](https://www.sparkasse.de/aktuelles/ehrenamtspauschale.html)
 
 | Frage | Stand |
 |---|---|
-| Stundensatz | **Entschieden (29.12.):** wird je Veranstaltung aus Einnahmen und Überschuss ermittelt, siehe Abschnitt 4a |
+| Stundensatz | **Entschieden (29.12.):** wird aus Einnahmen und Überschuss ermittelt, außerhalb der App; Hansi gibt ihn noch bekannt |
 | Art der Zahlung | **Entschieden (29.12.):** Aufwandsentschädigung, kein Stundenlohn |
 | km-Satz | **Entschieden (29.12.):** der in der Club-App gepflegte Satz (`kc_club_km_satz`, zurzeit 0,30 €) |
 | Vorschuss | **Entschieden (29.12.):** jederzeit zwischendurch eingebbar, je Person unterschiedlich, siehe Abschnitt 4b |
