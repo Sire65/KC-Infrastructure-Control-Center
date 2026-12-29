@@ -1,6 +1,6 @@
 # Club-App: Abrechnung Aufwandsentschädigung je Person – Konzept
 
-**Status:** Stufe 1 (Vorschuss, nur Admin) gebaut auf dem Arbeitszweig in KC-Clubapp, nicht eingespielt · Rest Entwurf · **Stand:** 29.12.2026
+**Status:** Stufe 1 (Vorschuss, nur Admin) live seit Club-App 4.206.0 · Rest Entwurf · **Stand:** 29.12.2026
 **Feature-ID:** `KC-CLUB-AUFWANDSENTSCHAEDIGUNG` (Repo KC-Clubapp)
 **Wunsch Hansi:** Abrechnung pro Person mit Anrede, Kopfbogen im CD, Betreff „Aufwandsentschädigung“, 1. Stunden (nur Summe × Satz),
 2. Fahrtkosten (Gesamt-km × 0,30 €), 3. Auslagen aus der App, ggf. abzüglich Vorschuss, unten Datum und Unterschrift „Betrag erhalten“.
@@ -134,7 +134,7 @@ Quellen: [Sparkasse](https://www.sparkasse.de/aktuelles/ehrenamtspauschale.html)
 | km-Satz | **Entschieden (29.12.):** der in der Club-App gepflegte Satz (`kc_club_km_satz`, zurzeit 0,30 €) |
 | Vorschuss | **Entschieden (29.12.):** jederzeit zwischendurch eingebbar, je Person unterschiedlich, siehe Abschnitt 4b |
 | Welcher Teil des Überschusses wird verteilt? | offen – Vorschlag: Die Clubleitung legt vorher einen Betrag fest, der im Club bleibt |
-| Welche Stunden zählen? | offen – Vorschlag: alle bestätigten (Stand, Sondereinsätze, Zeit aus Erstattungen) |
+| Welche Stunden zählen? | **Entschieden (29.12.):** Sondereinsätze zählen genauso wie Standstunden, gleicher Satz; nur bestätigte Stunden. Offen: Zeit aus Erstattungen (Vorschlag: zählt mit) |
 | Unterschrift | offen – Vorschlag: auf Papier; auf dem Handy später |
 
 ## 9. Umsetzung und Definition of Done
