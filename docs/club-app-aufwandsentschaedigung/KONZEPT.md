@@ -1,6 +1,6 @@
 # Club-App: Abrechnung Aufwandsentschädigung je Person – Konzept
 
-**Status:** Stufe 1 (Vorschuss, nur Admin) live seit Club-App 4.206.0 · Rest Entwurf · **Stand:** 29.12.2026
+**Status:** Stufe 1 (Vorschuss, nur Admin) live seit Club-App 4.206.0 · Rest Entwurf · **Stand:** 30.12.2026
 **Feature-ID:** `KC-CLUB-AUFWANDSENTSCHAEDIGUNG` (Repo KC-Clubapp)
 **Wunsch Hansi:** Abrechnung pro Person mit Anrede, Kopfbogen im CD, Betreff „Aufwandsentschädigung“, 1. Stunden (nur Summe × Satz),
 2. Fahrtkosten (Gesamt-km × 0,30 €), 3. Auslagen aus der App, ggf. abzüglich Vorschuss, unten Datum und Unterschrift „Betrag erhalten“.
@@ -34,6 +34,12 @@ Zum Ausdrucken: [`vorschau.html`](vorschau.html). Alle Namen und Zahlen sind erf
     Auszahlung = Gesamt − Vorschuss − bereits ausgezahlt
 
 - Stunden werden in Minuten addiert und auf zwei Stellen gerundet. Gerechnet wird mit der gedruckten Zahl, damit jeder nachrechnen kann.
+- **Keine Zeit doppelt (Entscheidung 30.12.):** Zeit aus Erstattungen zählt mit, jede Minute aber nur einmal:
+  - Gehört eine DP2-Zeile zu einer gemeldeten Zeit (`hour_report_id`), zählt nur die DP2-Zeile. So rechnet das Stundenkonto schon heute.
+  - Überschneiden sich zwei Zeiten einer Person am selben Tag (Stand, Sondereinsatz, Erstattung), zählt die gemeinsame Zeit einmal. Die Prüfansicht
+    zeigt die Stelle. Heute prüft die App beim Antrag nur gegen andere Meldungen, nicht gegen den Dienst am Stand.
+  - Fehlt bei einer Zeile Von/Bis und liegt am selben Tag eine andere, wird nicht geraten: Der Admin muss sie vor dem Festschreiben klären.
+  - Zeit aus abgelehnten Anträgen zählt nicht. Zeit, die schon in einer gültigen Abrechnung steht, wird nicht noch einmal übernommen.
 - „Bereits ausgezahlt“ ist bei erstatteten Anträgen die Summe **minus** deren Vorschuss. So wird kein Vorschuss zweimal abgezogen.
 - Ergebnis unter 0 €: Dann steht „Rückzahlung an den Club“ da, und der Quittungstext wechselt auf „Betrag zurückgezahlt“.
 - Offene Kautionen zählen nicht zur Summe, sie stehen als Hinweis darunter (Regel wie bisher).
@@ -98,6 +104,8 @@ Korrektur nach dem Festschreiben: stornieren mit Grund und neu erstellen. Nichts
 - **Kein Parallelbau:** Blatt über das Druck-System (`DRUCKARTEN`, `cdKopf()`, `cdFuss()`), Stunden über `stundenkontoLaden()`, Anträge über
   die Logik der Buchungsliste. Neue Datei `teile/aufwand.js`.
 - Die vorhandene „📄 Abrechnung je Person“ (Buchungsliste) bleibt unverändert. Sie zeigt Anträge im Einzelnen, kennt aber weder Stunden noch Vorschuss.
+- **Abgleich mit „🧾 Stunden, km & Auslagen“ (KC-CLUB-EIN-WEG, seit 4.86.0, nur Admin-Test):** Dort reicht das Mitglied Fahrten und Auslagen gesammelt als
+  *einen* Antrag ein. Das Abrechnungsblatt nimmt diesen Antrag als Quelle, es berechnet Fahrten nicht ein zweites Mal selbst.
 - **Drei neue Tabellen**, alle mit RLS, Zugriff nur über den Server (`service_role`):
   - `kc_club_aufwand_satz`: je Veranstaltung Einnahmen, Ausgaben, Betrag für den Club, Stunden, Satz, freigegeben von/am
   - `kc_club_vorschuss`: Person, Betrag, Datum, bar/Überweisung, Veranstaltung, Notiz, eingetragen von, verrechnet in, Storno
@@ -113,12 +121,13 @@ Korrektur nach dem Festschreiben: stornieren mit Grund und neu erstellen. Nichts
 Entscheidung Hansi: Es ist eine **Aufwandsentschädigung, kein Stundenlohn**. So heißt es auch auf dem Blatt. Der Name allein entscheidet rechtlich
 aber nicht, es zählt, wie gezahlt wird. Deshalb bitte vorher mit Steuerberater oder Finanzamt klären:
 
-- **Überschuss an Mitglieder:** Ist der Club als gemeinnützig anerkannt, darf er Mitgliedern keine Gewinnanteile zahlen (§ 55 AO).
-  Ein Satz, der sich aus dem Überschuss errechnet, kann so gewertet werden. Ist er es nicht, stellt sich die Frage der Versteuerung beim Mitglied.
-- **Freibetrag:** Die Ehrenamtspauschale (§ 3 Nr. 26a EStG) beträgt seit 2026 960 € je Person und Jahr, über alle Vereine zusammen. Sie gilt nur für
-  Tätigkeiten bei gemeinnützigen oder ähnlich begünstigten Einrichtungen.
+**Der Club ist nicht als gemeinnützig anerkannt (Hansi, 30.12.).** Daraus folgt nach unserem Stand, bitte bestätigen lassen:
+
+- **Freibetrag:** Die Ehrenamtspauschale (§ 3 Nr. 26a EStG, 960 € seit 2026) setzt eine gemeinnützige oder ähnlich begünstigte Einrichtung voraus.
+  Sie gilt hier also voraussichtlich **nicht**. Die geplante Warnung ab 960 € entfällt, das Blatt nennt keinen Freibetrag und nirgends „steuerfrei“.
+- **Versteuerung:** Der Betrag für die Stunden kann beim Mitglied steuerpflichtig sein. Zu klären: ab welchem Betrag, und ob der Club etwas melden muss.
+- **Überschuss an Mitglieder:** Das Verbot für gemeinnützige Vereine (§ 55 AO) greift nicht. Es bleibt zu prüfen, was die eigene Satzung erlaubt.
 - **Mindestlohn:** Eine Zahlung nach Stunden kann als Arbeitsverhältnis gewertet werden.
-- Vorschlag: Die Prüfansicht zeigt den Betrag aus Position 1 je Person und Jahr und warnt ab 960 € (einstellbar).
 
 Quellen: [Sparkasse](https://www.sparkasse.de/aktuelles/ehrenamtspauschale.html) ·
 [KKH-Informationsportal](https://www.informationsportal.de/kkh/ehrenamtspauschale-fuer-2026-angehoben/) ·
@@ -134,7 +143,8 @@ Quellen: [Sparkasse](https://www.sparkasse.de/aktuelles/ehrenamtspauschale.html)
 | km-Satz | **Entschieden (29.12.):** der in der Club-App gepflegte Satz (`kc_club_km_satz`, zurzeit 0,30 €) |
 | Vorschuss | **Entschieden (29.12.):** jederzeit zwischendurch eingebbar, je Person unterschiedlich, siehe Abschnitt 4b |
 | Welcher Teil des Überschusses wird verteilt? | offen – Vorschlag: Die Clubleitung legt vorher einen Betrag fest, der im Club bleibt |
-| Welche Stunden zählen? | **Entschieden (29.12.):** Sondereinsätze zählen genauso wie Standstunden, gleicher Satz; nur bestätigte Stunden. Offen: Zeit aus Erstattungen (Vorschlag: zählt mit) |
+| Welche Stunden zählen? | **Entschieden (29.12.):** Sondereinsätze zählen genauso wie Standstunden, gleicher Satz; nur bestätigte Stunden. Zeit aus Erstattungen zählt mit, aber nie doppelt (30.12., Regeln in Abschnitt 4) |
+| Gemeinnützig? | **Beantwortet (30.12.):** nein, nicht anerkannt, siehe Abschnitt 7 |
 | Unterschrift | offen – Vorschlag: auf Papier; auf dem Handy später |
 
 ## 9. Umsetzung und Definition of Done
@@ -144,5 +154,5 @@ Quellen: [Sparkasse](https://www.sparkasse.de/aktuelles/ehrenamtspauschale.html)
 3. **Stufe 3:** Sammeldruck für alle, Ansicht für Mitglieder, Hilfetext.
 
 Fertig ist es, wenn Tests abdecken: Satz-Ermittlung (auch ohne Überschuss oder ohne Stunden), Rechnung und Rundung, zwei km-Sätze, mehrere Vorschüsse, Vorschuss höher als Gesamt, schon erstattete Anträge, abgelehnte Anträge,
-Kaution, unbestätigte Stunden, Doppelt-Sperre, Rechte, Ladefehler. Dazu CD-Vertragstest grün, Blatt auf einer A4-Seite (bei vielen Auslagen mit
+Kaution, unbestätigte Stunden, überschneidende Zeiten, Doppelt-Sperre, Rechte, Ladefehler. Dazu CD-Vertragstest grün, Blatt auf einer A4-Seite (bei vielen Auslagen mit
 sauberem Umbruch) und eine Probe-Abrechnung, die der Kassenwart von Hand nachgerechnet hat.
