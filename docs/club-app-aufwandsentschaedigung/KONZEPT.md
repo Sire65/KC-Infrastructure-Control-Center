@@ -1,6 +1,6 @@
 # Club-App: Abrechnung Aufwandsentschädigung je Person – Konzept
 
-**Status:** Stufe 1 (Vorschuss, nur Admin) live seit Club-App 4.206.0 · Rest Entwurf · **Stand:** 30.12.2026
+**Status:** Stufe 1 (Vorschuss, nur Admin) live seit Club-App 4.206.0 · Stufe 2a (Blatt als Entwurf, Betrag je Stunde) gebaut auf dem Arbeitszweig, nicht eingespielt · Rest Entwurf · **Stand:** 30.12.2026
 **Feature-ID:** `KC-CLUB-AUFWANDSENTSCHAEDIGUNG` (Repo KC-Clubapp)
 **Wunsch Hansi:** Abrechnung pro Person mit Anrede, Kopfbogen im CD, Betreff „Aufwandsentschädigung“, 1. Stunden (nur Summe × Satz),
 2. Fahrtkosten (Gesamt-km × 0,30 €), 3. Auslagen aus der App, ggf. abzüglich Vorschuss, unten Datum und Unterschrift „Betrag erhalten“.
@@ -49,6 +49,7 @@ Zum Ausdrucken: [`vorschau.html`](vorschau.html). Alle Namen und Zahlen sind erf
 ## 4a. Satz aus dem Überschuss ermitteln
 
 > **Zurückgestellt (Hansi 29.12.):** keine weiteren Betragseingaben in der App. Der Satz wird außerhalb ermittelt und von Hansi bekannt gegeben.
+> **Neu (30.12.):** ein Eingabefeld „Betrag je Stunde“, jederzeit änderbar, gilt für alle (`kc_club_aufwand_satz`, jede Änderung bleibt nachlesbar).
 > Die folgende Seite wird deshalb vorerst **nicht** gebaut.
 
 Neue Seite **„🧮 Satz ermitteln“**, je Veranstaltung, für Kassenwart und Admin. Beispiel mit erfundenen Zahlen:
@@ -150,7 +151,8 @@ Quellen: [Sparkasse](https://www.sparkasse.de/aktuelles/ehrenamtspauschale.html)
 ## 9. Umsetzung und Definition of Done
 
 1. **Stufe 1:** Vorschuss-Liste, weil sie sofort gebraucht wird – nur Admin-Test.
-2. **Stufe 2:** Satz ermitteln, Prüfansicht, Blatt, Festschreiben, Auszahlen, Storno, Doppelt-Sperre.
+2. **Stufe 2a (gebaut 30.12.):** Betrag je Stunde, Prüfansicht mit Hinweisen, Blatt als Entwurf – nur Admin.
+   **Stufe 2b (offen):** Festschreiben mit Nummer, Auszahlen, Storno, Doppelt-Sperre gegen die Einzel-Auszahlung.
 3. **Stufe 3:** Sammeldruck für alle, Ansicht für Mitglieder, Hilfetext.
 
 Fertig ist es, wenn Tests abdecken: Satz-Ermittlung (auch ohne Überschuss oder ohne Stunden), Rechnung und Rundung, zwei km-Sätze, mehrere Vorschüsse, Vorschuss höher als Gesamt, schon erstattete Anträge, abgelehnte Anträge,
