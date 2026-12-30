@@ -1,6 +1,6 @@
 # Club-App: Abrechnung Aufwandsentschädigung je Person – Konzept
 
-**Status:** Stufe 1 (Vorschuss, nur Admin) live seit Club-App 4.206.0 · Stufe 2a (Blatt als Entwurf, Betrag je Stunde) gebaut auf dem Arbeitszweig, nicht eingespielt · Rest Entwurf · **Stand:** 30.12.2026
+**Status:** Stufe 1 (Vorschuss, nur Admin) live seit Club-App 4.206.0 · Stufe 2a (Blatt als Entwurf, Betrag je Stunde) live seit 4.208.0 · Rest Entwurf · **Stand:** 30.12.2026
 **Feature-ID:** `KC-CLUB-AUFWANDSENTSCHAEDIGUNG` (Repo KC-Clubapp)
 **Wunsch Hansi:** Abrechnung pro Person mit Anrede, Kopfbogen im CD, Betreff „Aufwandsentschädigung“, 1. Stunden (nur Summe × Satz),
 2. Fahrtkosten (Gesamt-km × 0,30 €), 3. Auslagen aus der App, ggf. abzüglich Vorschuss, unten Datum und Unterschrift „Betrag erhalten“.
