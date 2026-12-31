@@ -1,6 +1,6 @@
 # Club-App: Mein Club-Jahr – Konzept
 
-**Status:** gebaut und getestet (App 4.222.0, Server 4.120.0, KC-Clubapp-Zweig `claude/elegant-gauss-otio00`), noch nicht eingespielt · **Stand:** 31.12.2026
+**Status:** eingespielt am 31.12.2026 (App 4.222.0, Server 4.120.0) · **Stand:** 31.12.2026
 **Feature-ID:** `KC-CLUB-MEIN-JAHR` (Repo KC-Clubapp)
 **Wunsch Hansi 31.12.:** „Eine personalisierte Statistik. Hallo Manfred, so war dein Jahr 2026 mit der Köcheclub-App … auf Kopfbogen mit Logo und CD.“
 
@@ -66,7 +66,7 @@ Dafür gibt es unter Technik „Club-Jahr: alle im Vergleich“ (nur Admin): Lis
 - [x] Entwurf und offene Punkte freigegeben
 - [x] Tests aus Abschnitt 5 und vorhandene Tests grün, Sichtprüfung im abgeschirmten Browser
 - [x] Hilfetext, `CHANGELOG.md`, Version nach Versionsvertrag
-- [ ] Eingespielt zum regulären Termin oder auf „Einspielen“
+- [x] Eingespielt zum regulären Termin oder auf „Einspielen“
 
 ## 7. Entscheidungen
 
