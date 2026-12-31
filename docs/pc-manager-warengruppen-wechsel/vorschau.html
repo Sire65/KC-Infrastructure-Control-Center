@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vorschau: Wechsel der Warengruppe (PC-Manager)</title>
+<style>
+:root{color-scheme:light;--flaeche:#fff;--grund:#eceff3;--text:#172033;--leise:#5b6577;--linie:#d3d9df;--gitter:#e6eaee;--k1:#257de0;--k2:#f47230;--navy:#173765}
+*{box-sizing:border-box}body{margin:0;background:var(--grund);color:var(--text);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 40px}h1{font-size:1.6rem;margin:0}h2{font-size:1.05rem;margin:22px 0 6px}p{margin:4px 0}
+.leise{color:var(--leise);font-size:.87rem}.beispiel{display:inline-block;background:#fff3cd;border:1px solid #d9b84a;border-radius:8px;padding:5px 10px;margin:8px 0;font-weight:600}
+.filter{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--flaeche);border:1px solid var(--linie);border-radius:10px;padding:10px 12px;margin-top:8px}
+.filter label{display:grid;gap:3px;font-size:.8rem;font-weight:600}.filter input,.filter select,button{font:inherit;padding:6px 8px;border:1px solid #bfc8d1;border-radius:7px;background:#fff;color:var(--text)}
+button{cursor:pointer;font-weight:700}.karte{background:var(--flaeche);border:1px solid var(--linie);border-radius:10px;padding:10px 12px;position:relative}
+.fazit{margin-top:10px;font-size:1.02rem}.leg{display:flex;gap:16px;font-size:.87rem}.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+svg{display:block;width:100%;height:auto}svg text{font:12px "Segoe UI",system-ui,sans-serif;fill:var(--leise)}
+.bal{display:grid;grid-template-columns:minmax(150px,290px) 1fr;gap:6px 10px;align-items:center;font-size:.92rem}.bal .b{display:flex;gap:8px;align-items:center}.bal .b i{height:16px;background:var(--k1);border-radius:0 4px 4px 0;min-width:2px}
+.tab{overflow-x:auto;padding:0}table{border-collapse:collapse;width:100%;font-size:.84rem}th,td{padding:6px 7px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--linie)}th button{border:0;background:none;padding:0;font-size:.85rem}td.z{text-align:right;font-variant-numeric:tabular-nums}
+#tip{position:fixed;pointer-events:none;background:#10243a;color:#fff;border-radius:8px;padding:7px 10px;font-size:.84rem;max-width:300px;display:none;z-index:9}.seiten{display:flex;gap:10px;align-items:center;margin-top:8px}
+</style></head><body><main>
+<h1>Live-Monitor › 📈 Statistik › Wechsel der Warengruppe</h1>
+<div class="beispiel">⚠️ Vorschau mit erfundenen Beispieldaten, keine Messwerte vom Stand</div>
+<div class="filter" id="filter">
+<label>Tag von<input type="date" id="von" value="2026-12-12" min="2026-12-12" max="2026-12-13"></label><label>bis<input type="date" id="bis" value="2026-12-12" min="2026-12-12" max="2026-12-13"></label>
+<label>Uhrzeit von<input type="time" id="uv" value="11:00"></label><label>bis<input type="time" id="ub" value="21:00"></label>
+<label>Kasse<select id="kasse"><option value="">alle</option><option>Kasse 1</option><option>Kasse 2</option></select></label>
+<label>Warengruppe<select id="gruppe"><option value="">alle</option></select></label>
+<label>Dauer<select id="dauer"><option value="0">alle</option><option value="1000">ab 1 s (langsam)</option><option value="3000">ab 3 s (sehr langsam)</option></select></label>
+<label>Ursache<select id="ursache"><option value="">alle</option></select></label><button id="reset">Zurücksetzen</button></div>
+<div class="karte fazit" id="fazit"></div>
+<h2>Dauer je Wechsel</h2><div class="karte"><div class="leg"><span><i style="background:var(--k1)"></i>Kasse 1</span><span><i style="background:var(--k2)"></i>Kasse 2</span></div><div id="g"></div></div>
+<h2>Was war zur selben Zeit los?</h2><p class="leise">Gleiche Zeitachse wie oben. Höchster Wert der gewählten Kassen und Tage je 5 Minuten.</p><div class="karte" id="s"></div>
+<h2>Wahrscheinliche Ursache der langsamen Wechsel (ab 1 s)</h2><div class="karte bal" id="u"></div>
+<h2>Alle Werte</h2><div class="karte tab"><table><thead><tr id="kopf"></tr></thead><tbody id="t"></tbody></table></div><div class="seiten"><button id="zur">‹</button><span id="seite"></span><button id="vor">›</button></div>
+</main><div id="tip"></div>
+<script>
+const $=i=>document.getElementById(i);let z=7;const r=()=>(z=(z*16807)%2147483647)/2147483647;
+const GR=[['Getränke',9],['Speisen',7],['Pfand',4],['Favoriten',8],['Kombi',12]],KA=['Kasse 1','Kasse 2'],TAGE=['2026-12-12','2026-12-13'];
+const U={wach:'Tablet gerade aufgewacht',bon:'Bon wurde gerade gespeichert',schlange:'Warteschlange wird nachgereicht',stamm:'Neue Artikeldaten kamen an',last:'Tablet überlastet, Auslöser unbekannt',bild:'Bilder kamen spät (WLAN)',zeichnen:'Bildaufbau dauert (viele Artikel)',offen:'Unbekannt'};
+// Umfeld je Tag, Kasse und 5 Minuten (erfunden)
+const um={};for(const d of TAGE)for(const k of KA)for(let m=660;m<1260;m+=5){const b=Math.exp(-(((m-780)/45)**2))*7+Math.exp(-(((m-1110)/70)**2))*14,weg=d===TAGE[0]&&m>=1065&&m<1085;
+ um[d+k+m]={buch:Math.round(b*(.6+r()*.7)),antwort:weg?9000+r()*9000:90+r()*160+(r()<.03?1600:0),schlange:weg?Math.round((m-1060)*1.6):m>=1085&&m<1095&&d===TAGE[0]?26:0}}
+function ursache(w){if(w.dauer<1000)return'';if(w.vorher==='wach')return'wach';if(w.bilder>=w.dauer/2)return'bild';if(w.warten>=w.dauer/2)return U[w.vorher]?w.vorher:'last';if(w.zeichnen>=w.dauer/2)return'zeichnen';return'offen'}
+const D=[];for(const d of TAGE)for(const k of KA)for(let m=660;m<1260;m+=5){const e=um[d+k+m],n=Math.round(e.buch*.35+r());for(let i=0;i<n;i++){const g=GR[Math.floor(r()*5)];
+ const w={tag:d,kasse:k,min:m+Math.floor(r()*5),gruppe:g[0],artikel:g[1],warten:5+r()*20,rechnen:15+r()*30,zeichnen:15+r()*45+g[1]*2,bilder:0,vorher:'',buch:e.buch,antwort:e.antwort,schlange:e.schlange};
+ const x=r();if(e.schlange>=20&&x<.55){w.vorher='schlange';w.warten=900+r()*2600}else if(e.buch>=8&&x<.05){w.vorher='bon';w.warten=700+r()*900}else if(x<.012){w.vorher='wach';w.warten=1200+r()*1500}else if(x<.02){w.vorher='stamm';w.warten=900+r()*700}else if(x<.027)w.warten=1100+r()*900;else if(e.antwort>1000&&x>.9)w.bilder=1500+r()*2500;else if(g[0]==='Kombi'&&x>.96)w.zeichnen=1000+r()*400;
+ for(const f of['warten','rechnen','zeichnen','bilder','antwort'])w[f]=Math.round(w[f]);w.dauer=w.warten+w.rechnen+w.zeichnen+w.bilder;w.u=ursache(w);D.push(w)}}
+GR.forEach(g=>$('gruppe').add(new Option(g[0])));Object.entries(U).forEach(([k,v])=>$('ursache').add(new Option(v,k)));
+const ms=v=>v>=1000?(v/1000).toLocaleString('de-DE',{maximumFractionDigits:1})+' s':v+' ms',uhr=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),mz=s=>{const[a,b]=(s||'0:0').split(':');return a*60+ +b},dat=t=>t.split('-').reverse().join('.');
+const marke=v=>v>=3000?'❌ ':v>=1000?'⚠️ ':'';let sort=['zeit',1],seite=0;const PRO=15;
+const SP=[['zeit','Tag und Uhrzeit',w=>dat(w.tag)+' '+uhr(w.min),w=>w.tag+uhr(w.min)],['kasse','Kasse',w=>w.kasse],['gruppe','Warengruppe',w=>w.gruppe],['dauer','Dauer',w=>marke(w.dauer)+ms(w.dauer),w=>w.dauer,1],['warten','Warten',w=>ms(w.warten),w=>w.warten,1],['rechnen','Rechnen',w=>ms(w.rechnen),w=>w.rechnen,1],['zeichnen','Zeichnen',w=>ms(w.zeichnen),w=>w.zeichnen,1],['bilder','Bilder',w=>w.bilder?ms(w.bilder):'–',w=>w.bilder,1],['u','Wahrscheinliche Ursache',w=>w.u?U[w.u]:'–',w=>w.u?U[w.u]:'zz'],['buch','Buchungen',w=>w.buch,w=>w.buch,1],['antwort','WLAN',w=>marke(w.antwort)+ms(w.antwort),w=>w.antwort,1],['schlange','Schlange',w=>w.schlange,w=>w.schlange,1]];
+function auswahl(){const f=Object.fromEntries(['von','bis','uv','ub','kasse','gruppe','dauer','ursache'].map(i=>[i,$(i).value]));return{f,l:D.filter(w=>w.tag>=f.von&&w.tag<=f.bis&&w.min>=mz(f.uv)&&w.min<=mz(f.ub)&&(!f.kasse||w.kasse===f.kasse)&&(!f.gruppe||w.gruppe===f.gruppe)&&w.dauer>=+f.dauer&&(!f.ursache||w.u===f.ursache))}}
+let punkte=[];
+function zeichne(){const{f,l}=auswahl(),W=1120,L=62,R=16,a=mz(f.uv),e=Math.max(a+30,mz(f.ub)),X=m=>L+(m-a)/(e-a)*(W-L-R);
+ const lang=l.filter(w=>w.dauer>=1000),zz={};lang.forEach(w=>zz[w.u]=(zz[w.u]||0)+1);const ur=Object.entries(zz).sort((x,y)=>y[1]-x[1]),so=l.map(w=>w.dauer).sort((x,y)=>x-y);
+ $('fazit').innerHTML=!l.length?'⚪ <b>Keine Werte für diese Auswahl.</b> Das heißt nicht, dass alles schnell war.':`${lang.length?'🟡':'🟢'} <b>${l.length} Wechsel, davon ${lang.length} langsam (ab 1 s).</b> Normal dauert ein Wechsel ${ms(so[so.length>>1])}, der längste ${ms(so[so.length-1])}.${ur.length?` Häufigste Ursache: <b>${U[ur[0][0]]}</b> (${ur[0][1]} von ${lang.length}).`:''}`;
+ const schritt=e-a>360?60:e-a>120?30:10,ti=[];for(let m=Math.ceil(a/schritt)*schritt;m<=e;m+=schritt)ti.push(m);
+ const H=270,o=14,un=H-26,lo=Math.log10(30),hi=Math.log10(10000),Y=v=>un-(Math.log10(Math.max(30,v))-lo)/(hi-lo)*(un-o);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dauer je Wechsel über die Uhrzeit">`;
+ for(const v of[30,100,300,10000])s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6eaee"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${ms(v)}</text>`;
+ for(const[v,n]of[[1000,'langsam ab 1 s'],[3000,'sehr langsam ab 3 s']])s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#5b6577" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${L+6}" y="${Y(v)-5}">${n}</text><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${ms(v)}</text>`;
+ ti.forEach(m=>s+=`<text x="${X(m)}" y="${H-6}" text-anchor="middle">${uhr(m)}</text>`);
+ punkte=l;l.forEach((w,i)=>s+=`<circle data-i="${i}" cx="${X(w.min)}" cy="${Y(w.dauer)}" r="4.5" fill="var(--k${w.kasse==='Kasse 1'?1:2})" stroke="#fff" stroke-width="1.5"/>`);$('g').innerHTML=s+'</svg>';
+ const tage=TAGE.filter(t=>t>=f.von&&t<=f.bis),kk=KA.filter(k=>!f.kasse||k===f.kasse);let q='';
+ for(const[feld,name,fm]of[['buch','Buchungen je 5 Min.',v=>v],['antwort','Antwortzeit über WLAN',ms],['schlange','Warteschlange (nicht gesicherte Bons)',v=>v]]){const w=[];for(let m=660;m<1260;m+=5)if(m>=a&&m<=e)w.push([m,Math.max(0,...tage.flatMap(t=>kk.map(k=>um[t+k+m][feld])))]);const mx=Math.max(1,...w.map(x=>x[1])),h=78,bw=Math.max(1.5,Math.min(24,(W-L-R)/(e-a)*5-2));
+  q+=`<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${name}"><text x="${L}" y="13" style="fill:var(--text);font-weight:600">${name}</text><text x="${L-8}" y="27" text-anchor="end">${fm(Math.round(mx))}</text><text x="${L-8}" y="${h-4}" text-anchor="end">0</text><line x1="${L}" x2="${W-R}" y1="${h-8}" y2="${h-8}" stroke="#d3d9df"/>`+w.map(([m,v])=>{const hh=v/mx*(h-30);return`<rect data-tip="${uhr(m)}–${uhr(m+5)}: ${fm(Math.round(v))}" x="${X(m)+1}" y="${h-8-hh}" width="${bw}" height="${hh}" fill="#7f93ab"/>`}).join('')+'</svg>'}$('s').innerHTML=q;
+ $('u').innerHTML=ur.length?ur.map(([k,n])=>`<span>${U[k]}</span><span class="b"><i style="width:${n/ur[0][1]*75}%"></i>${n}</span>`).join(''):'<span>Keine langsamen Wechsel in dieser Auswahl.</span>';
+ const sp=SP.find(x=>x[0]===sort[0]),wert=sp[3]||sp[2],T=[...l].sort((x,y)=>(wert(x)>wert(y)?1:wert(x)<wert(y)?-1:0)*sort[1]),n=Math.max(1,Math.ceil(T.length/PRO));seite=Math.max(0,Math.min(seite,n-1));
+ $('kopf').innerHTML=SP.map(x=>`<th><button data-s="${x[0]}">${x[1]}${sort[0]===x[0]?sort[1]>0?' ▲':' ▼':''}</button></th>`).join('');
+ $('t').innerHTML=T.slice(seite*PRO,seite*PRO+PRO).map(w=>'<tr>'+SP.map(x=>`<td${x[4]?' class="z"':''}>${x[2](w)}</td>`).join('')+'</tr>').join('');$('seite').textContent=`Seite ${seite+1} von ${n} (${T.length} Wechsel)`}
+$('filter').oninput=()=>{seite=0;zeichne()};$('reset').onclick=()=>{$('von').value=$('bis').value=TAGE[0];$('uv').value='11:00';$('ub').value='21:00';for(const i of['kasse','gruppe','ursache'])$(i).value='';$('dauer').value='0';seite=0;zeichne()};
+$('kopf').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sort=[b.dataset.s,sort[0]===b.dataset.s?-sort[1]:b.dataset.s==='dauer'?-1:1];seite=0;zeichne()};$('zur').onclick=()=>{seite--;zeichne()};$('vor').onclick=()=>{seite++;zeichne()};
+document.onmousemove=e=>{const c=e.target.closest?.('circle,[data-tip]'),t=$('tip');if(!c){t.style.display='none';return}if(c.dataset.tip)t.textContent=c.dataset.tip;else{const w=punkte[c.dataset.i];t.innerHTML=`<b>${ms(w.dauer)}</b> · ${w.kasse} · ${w.gruppe}<br>${dat(w.tag)} ${uhr(w.min)}<br>${w.u?U[w.u]:'normal'}`}t.style.display='block';t.style.left=Math.min(innerWidth-310,e.clientX+14)+'px';t.style.top=e.clientY+14+'px'};
+zeichne();
+</script></body></html>
