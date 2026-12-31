@@ -1,6 +1,6 @@
 # PC-Manager: Wechsel der Warengruppe – Grafik, Tabelle, Ursachen (Konzept)
 
-**Status:** Konzept, noch nichts umgebaut · **Stand:** 31.12.2026
+**Status:** beide Stufen gebaut im Repo Kasse (r202, Branch `claude/nifty-knuth-rrlgu8`), noch nicht eingespielt · **Stand:** 31.12.2026
 **Feature-ID:** `KC-PCM-WECHSEL-ANALYSE` (Umsetzung im Repo Kasse, geprüfter Stand r201)
 **Wunsch:** Grafik zur Dauer des Warengruppen-Wechsels, darunter eine Tabelle mit Filtern (Tag, Uhrzeit usw.), dazu die Gründe,
 warum ein Wechsel gerade lange dauert.
@@ -76,7 +76,7 @@ keine Ursache beweisen.
 
 ## 5. So sieht es aus
 
-Ort: der vorhandene Reiter **📈 Statistik** im Live-Monitor (Festlegung vom 05.12.: kein eigener Menüpunkt). Der neue Abschnitt ersetzt dort die Wechsel-Spalten; Hänger und Bon-Speicherung bleiben.
+**Überholt, siehe Abschnitt 8:** Ort: der vorhandene Reiter **📈 Statistik** im Live-Monitor (Festlegung vom 05.12.: kein eigener Menüpunkt). Der neue Abschnitt ersetzt dort die Wechsel-Spalten; Hänger und Bon-Speicherung bleiben.
 
 1. **Filterzeile:** Tag von/bis, Uhrzeit von/bis, Kasse, Warengruppe, Dauer (alle, ab 1 s, ab 3 s), Ursache. Sie gilt für alles darunter.
 2. **Fazit in einem Satz:** wie viele Wechsel, wie viele langsam, häufigste Ursache.
@@ -118,8 +118,11 @@ Naheliegend ist, alle Artikelbilder gleich nach dem Start im Hintergrund zu lade
 - [ ] Stand hochgezählt, keine Zusatzkosten, Rückweg beschrieben
 - [ ] Mit einem echten Tablet am Stand gesehen
 
-## 8. Zu entscheiden
+## 8. Entschieden (Betreiber, 31.12.2026)
 
-1. **Beide Stufen oder erst nur Stufe 1?** Empfehlung: beide. Stufe 1 allein kann WLAN, Warteschlange und Überlastung nicht sicher trennen.
-2. **Darf die Kasse die Warengruppe mitschreiben?** Am 15.12. wurde festgelegt, dass sie nicht festgehalten wird. Empfehlung: ja, sonst gibt es keinen Filter danach und man sieht nicht,
-   ob immer dieselbe Gruppe langsam ist. Es ist nur der Gruppenname, ohne Person oder Verkauf.
+1. **Beide Stufen bauen.**
+2. **Die Kasse darf die Warengruppe mitschreiben** (nur den Namen, ohne Person oder Verkauf).
+3. **Ort:** eigenes Register oben im Dashboard, „⏱️ Warengruppen-Wechsel“. Das ersetzt den oben genannten Platz im Live-Monitor; die Tabelle „Bedienung am Tablet“ dort bleibt unverändert.
+4. **An der laufenden Kasse nichts verändern, nichts blockieren, sie nicht langsamer machen.** Vergleich r201 gegen r202: kein messbarer Unterschied.
+
+Was gebaut wurde, Regeln für die Ursachen und Rückweg: `WARENGRUPPEN_WECHSEL_ANALYSE.md` im Repo Kasse.
