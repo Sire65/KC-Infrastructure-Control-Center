@@ -1,6 +1,6 @@
 # PC-Manager: Wechsel der Warengruppe – Grafik, Tabelle, Ursachen (Konzept)
 
-**Status:** beide Stufen gebaut im Repo Kasse (r202, Branch `claude/nifty-knuth-rrlgu8`), noch nicht eingespielt · **Stand:** 31.12.2026
+**Status:** beide Stufen gebaut im Repo Kasse und eingespielt (r202, PR #298, 31.12.2026) · **Stand:** 31.12.2026
 **Feature-ID:** `KC-PCM-WECHSEL-ANALYSE` (Umsetzung im Repo Kasse, geprüfter Stand r201)
 **Wunsch:** Grafik zur Dauer des Warengruppen-Wechsels, darunter eine Tabelle mit Filtern (Tag, Uhrzeit usw.), dazu die Gründe,
 warum ein Wechsel gerade lange dauert.
