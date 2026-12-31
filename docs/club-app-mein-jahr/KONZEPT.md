@@ -1,6 +1,6 @@
 # Club-App: Mein Club-Jahr – Konzept
 
-**Status:** Vorschlag, wartet auf Freigabe · **Stand:** 31.12.2026
+**Status:** gebaut und getestet (App 4.222.0, Server 4.120.0, KC-Clubapp-Zweig `claude/elegant-gauss-otio00`), noch nicht eingespielt · **Stand:** 31.12.2026
 **Feature-ID:** `KC-CLUB-MEIN-JAHR` (Repo KC-Clubapp)
 **Wunsch Hansi 31.12.:** „Eine personalisierte Statistik. Hallo Manfred, so war dein Jahr 2026 mit der Köcheclub-App … auf Kopfbogen mit Logo und CD.“
 
@@ -12,6 +12,11 @@ Jedes Mitglied bekommt im Januar seinen persönlichen Jahresrückblick: erst kur
 ![Am Handy](app.png)
 
 Alle Zahlen in den Bildern sind ausgedacht. PDF: [`Mein-Club-Jahr-Entwurf.pdf`](Mein-Club-Jahr-Entwurf.pdf)
+
+Gebaute Fassung mit Musterzahlen: [Einzelblatt](Muster-Einzelblatt.pdf), [Übersicht aller](Muster-Uebersicht-alle.pdf), [Handy](Muster-Handy.png)
+
+**Ergänzung Hansi 31.12.:** „Als Vergleich will ich die Blätter der anderen sehen als Statistik. Alle gesamten auf ein Blatt oder mehrere Blätter.“
+Dafür gibt es unter Technik „Club-Jahr: alle im Vergleich“ (nur Admin): Liste nach neun Werten sortierbar, jedes Blatt einzeln, Druck als Übersicht, Einzelblätter oder beides.
 
 ## 2. Ablauf
 
@@ -35,17 +40,17 @@ Alle Zahlen in den Bildern sind ausgedacht. PDF: [`Mein-Club-Jahr-Entwurf.pdf`](
 - „Von x Menüpunkten“ zählt nur Bereiche, die das Mitglied öffnen darf (Büro und Sicherheits-Check sieht nicht jeder).
 - Gelöschte und selbstlöschende Nachrichten sind nicht mehr zählbar. Das Blatt nennt also die Nachrichten, die am Stichtag noch da sind.
 - Ist ein Wert 0, entfällt das Feld („0 Anrufe“ wirkt wie ein Vorwurf). Bei sehr wenig Nutzung kommt eine kurze, freundliche Fassung.
-- Keine Rangliste und kein Vergleich mit namentlich genannten Mitgliedern.
+- Mitglieder sehen nur ihr eigenes Blatt. Den Vergleich mit Namen sieht nur der Admin; das steht für die Mitglieder unter ihrem Blatt und in der Hilfe.
 
 ## 4. Technik
 
 - Neues Teil `teile/meinjahr.js` (lädt erst beim Öffnen), Druckart `DRUCKARTEN.mein_jahr` über das vorhandene Druck-System. Kopf und Fuß nur aus `cdKopf()`/`cdFuss()`.
-- Neue Server-Aktion `mein_jahr`: liefert nur die eigenen Zahlen und die Club-Summen.
+- Neue Server-Aktion `mein_jahr`: liefert die eigenen Zahlen und die Club-Summen, mit `alle` (nur Admin) die Zahlen aller. Vor dem Festschreiben bekommt nur der Admin vorläufige Zahlen.
 - Neue Tabelle `kc_club_jahresrueckblick` (Mitglied, Jahr, Zahlen): Einmal nach dem Jahreswechsel berechnet und festgeschrieben, damit das Blatt immer gleich bleibt, auch wenn Nachrichten gelöscht werden. RLS an, Rechte nur für `service_role`, in Spiegel und Sicherung.
-- Berechnung nachts, außerhalb von Spiegel und Sicherung. Kein neuer Dienst, keine Kosten.
+- Festschreiben am 2. Januar um 4 Uhr in der vorhandenen Wartung (bei Ausfall an den folgenden Januartagen). Kein neuer Dienst, keine Kosten.
 - Nur Anzahlen und Dauer, nie Inhalte (AGENTS Regel 19). Entwicklung und Tests nur mit Beispieldaten.
 - Nicht dabei: Probephase, Gäste, Aushilfen, Testkonten (dort wird auch heute nicht gezählt).
-- Schalter: Admin-Meldung für alle; jedes Mitglied kann die Karte wegklicken.
+- Die Karte kommt einmal je Gerät, „Später“ schließt sie. Ein eigener Schalter für alle wurde nicht gebaut.
 
 ## 5. Tests
 
@@ -58,12 +63,12 @@ Alle Zahlen in den Bildern sind ausgedacht. PDF: [`Mein-Club-Jahr-Entwurf.pdf`](
 
 ## 6. Definition of Done
 
-- [ ] Entwurf und offene Punkte freigegeben
-- [ ] Tests aus Abschnitt 5 und vorhandene Tests grün, Sichtprüfung im abgeschirmten Browser
-- [ ] Hilfetext, `CHANGELOG.md`, Version nach Versionsvertrag
+- [x] Entwurf und offene Punkte freigegeben
+- [x] Tests aus Abschnitt 5 und vorhandene Tests grün, Sichtprüfung im abgeschirmten Browser
+- [x] Hilfetext, `CHANGELOG.md`, Version nach Versionsvertrag
 - [ ] Eingespielt zum regulären Termin oder auf „Einspielen“
 
-## 7. Offene Punkte
+## 7. Entscheidungen
 
-1. 2026 schon ausgeben (mit Fußnoten) oder erst 2027 als volles Jahr? **Vorschlag:** 2026 ausgeben, als „erstes Club-Jahr mit der App“.
-2. Sieht der Admin die Blätter der anderen? **Vorschlag:** nein. Die Nutzungszahlen je Mitglied sieht er wie bisher unter Technik.
+1. 2026 wird ausgegeben, mit Fußnoten (Hansi 31.12.2026).
+2. Der Admin sieht die Zahlen aller im Vergleich (Hansi 31.12.2026).
