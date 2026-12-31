@@ -1,6 +1,6 @@
 # Club-App: Abrechnung Aufwandsentschädigung je Person – Konzept
 
-**Status:** Stufe 1 (Vorschuss, nur Admin) live seit Club-App 4.206.0 · Stufe 2a (Blatt als Entwurf, Betrag je Stunde) live seit 4.208.0 · Rest Entwurf · **Stand:** 30.12.2026
+**Status:** Stufe 1 (Vorschuss, nur Admin) live seit Club-App 4.206.0 · Stufe 2a (Blatt als Entwurf, Betrag je Stunde) live seit 4.208.0 · Stufe 2b (Festschreiben, Ausgezahlt, Doppelt-Sperre) gebaut und getestet, noch nicht eingespielt · Rest Entwurf · **Stand:** 31.12.2026
 **Feature-ID:** `KC-CLUB-AUFWANDSENTSCHAEDIGUNG` (Repo KC-Clubapp)
 **Wunsch Hansi:** Abrechnung pro Person mit Anrede, Kopfbogen im CD, Betreff „Aufwandsentschädigung“, 1. Stunden (nur Summe × Satz),
 2. Fahrtkosten (Gesamt-km × 0,30 €), 3. Auslagen aus der App, ggf. abzüglich Vorschuss, unten Datum und Unterschrift „Betrag erhalten“.
@@ -70,7 +70,7 @@ Neue Seite **„🧮 Satz ermitteln“**, je Veranstaltung, für Kassenwart und 
 - Vorschüsse mindern den Überschuss nicht. Sie sind nur vorgezogene Auszahlung.
 - **„Satz freigeben“** erst, wenn alle Kassenabschlüsse da und keine Stunden mehr offen sind; sonst Warnung. Bei Überschuss 0 oder weniger gibt es keinen Satz.
 - Bis zur Freigabe steht auf jedem Blatt „Satz noch offen“, und es kann nicht festgeschrieben werden.
-- Nach dem ersten festgeschriebenen Blatt ist der Satz gesperrt, damit alle denselben bekommen.
+- Der Satz bleibt änderbar (Wunsch Hansi 30.12.). Festgeschriebene Blätter behalten ihren Satz; die App warnt beim Ändern und nennt danach alle mit anderem Betrag.
 
 ## 4b. Vorschuss zwischendurch eingeben
 
@@ -152,7 +152,10 @@ Quellen: [Sparkasse](https://www.sparkasse.de/aktuelles/ehrenamtspauschale.html)
 
 1. **Stufe 1:** Vorschuss-Liste, weil sie sofort gebraucht wird – nur Admin-Test.
 2. **Stufe 2a (gebaut 30.12.):** Betrag je Stunde, Prüfansicht mit Hinweisen, Blatt als Entwurf – nur Admin.
-   **Stufe 2b (offen):** Festschreiben mit Nummer, Auszahlen, Storno, Doppelt-Sperre gegen die Einzel-Auszahlung.
+   **Stufe 2b (KC-CLUB-AUFWAND-ABSCHLUSS, gebaut 31.12.2026, noch nicht eingespielt):** Festschreiben mit Nummer, Auszahlen, Storno, Doppelt-Sperre.
+   Die Sperre sitzt in der Datenbank: je Person und Jahr eine gültige Abrechnung; Anträge darin und Vorschüsse der Person sind bis zum Storno gesperrt.
+   „Ausgezahlt“ setzt die Anträge im selben Schritt auf erstattet, ein Storno nimmt genau diese zurück. Spätere Anträge laufen einzeln. Nur Admin, keine Nachricht an Mitglieder.
+   Ablage im Ordner des Mitglieds ist noch offen.
 3. **Stufe 3:** Sammeldruck für alle, Ansicht für Mitglieder, Hilfetext.
 
 Fertig ist es, wenn Tests abdecken: Satz-Ermittlung (auch ohne Überschuss oder ohne Stunden), Rechnung und Rundung, zwei km-Sätze, mehrere Vorschüsse, Vorschuss höher als Gesamt, schon erstattete Anträge, abgelehnte Anträge,
