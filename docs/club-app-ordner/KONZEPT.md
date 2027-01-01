@@ -225,3 +225,5 @@ Keine neuen Dienste, keine Kosten.
 - **Privat:** 35 von 97 Dokumenten stehen in „Sonstiges“. Jedes Mitglied bekommt die Vorschläge nur im eigenen Ordner.
 
 **Druckstudio (4.243.0, Freigabe Hansi 01.01.2027):** „Schreiben & Drucken“ und der Drucker auf dem Schreibtisch sind jetzt ein Werkzeug „🖨️ Druckstudio“ mit vier Gruppen (Weihnachtsmarkt · Schilder & Gestaltung · Briefe & Karten · Listen & Vorlagen). Kein Weg und kein Recht ist weggefallen.
+
+**Umgelegt am 01.01.2027 (Auftrag Hansi):** die 8 falsch einsortierten Dokumente liegen jetzt am richtigen Platz. Sichtbarkeit unverändert (nur Clubleitung), nichts gelöscht, keine Datei geöffnet. Alter Platz für den Rückweg: `kc_club_archiv_umzug`, Etappe `umlegen-2027-01-01`.
