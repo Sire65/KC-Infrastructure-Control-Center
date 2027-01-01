@@ -1,6 +1,6 @@
 # Club-App: Ordner einfach machen – Konzept
 
-**Status:** Entschieden. Etappe 1 (4.238.0) wird eingespielt: Club-Server läuft, App-Seite wartet auf Ruhe, danach der Umzug der privaten Ordner. Etappe 2 ist gebaut und getestet (KC-Clubapp, Zweig `claude/beautiful-turing-jrtzch`), **noch nicht eingespielt** · **Stand:** 01.01.2027
+**Status:** Entschieden. Etappe 1 ist **eingespielt** (4.238.0, 01.01.2027: Club-Server, App und Umzug der privaten Ordner). Etappe 2 ist gebaut und getestet (KC-Clubapp, Zweig `claude/beautiful-turing-jrtzch`), **noch nicht eingespielt** · **Stand:** 01.01.2027
 **Feature-ID:** `KC-CLUB-ORDNER-EINFACH` (Repo KC-Clubapp)
 **Grundlage:** KC-Clubapp 4.235.0 (`app.js`, `teile/buero.js`, Club-Server `kc-club`) und der Bestand in der Datenbank (nur gelesen)
 **Wunsch Hansi 01.01.2027:** alle Ordner im Büro und die privaten nach demselben Muster ordnen, zusammenfassen, Dubletten und unnötige Versionen finden
