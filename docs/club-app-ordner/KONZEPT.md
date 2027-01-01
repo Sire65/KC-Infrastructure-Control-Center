@@ -1,6 +1,6 @@
 # Club-App: Ordner einfach machen – Konzept
 
-**Status:** Entschieden. Etappe 1 ist **eingespielt** (4.238.0, 01.01.2027: Club-Server, App und Umzug der privaten Ordner). Etappe 2 ist **eingespielt** (4.240.0, 01.01.2027: Jahr-Feld, Club-Server, App und Umzug der Club-Ordner). Etappe 3 ist **eingespielt** (4.241.0, 01.01.2027: nur App). Etappe 4 ist **gebaut und getestet, noch nicht eingespielt** (4.242.0) · **Stand:** 01.01.2027
+**Status:** Entschieden. Etappe 1 ist **eingespielt** (4.238.0, 01.01.2027: Club-Server, App und Umzug der privaten Ordner). Etappe 2 ist **eingespielt** (4.240.0, 01.01.2027: Jahr-Feld, Club-Server, App und Umzug der Club-Ordner). Etappe 3 ist **eingespielt** (4.241.0, 01.01.2027: nur App). Etappe 4 ist **eingespielt** (4.242.0, 01.01.2027: Datenbank, Club-Server und App) · **Stand:** 01.01.2027
 **Feature-ID:** `KC-CLUB-ORDNER-EINFACH` (Repo KC-Clubapp)
 **Grundlage:** KC-Clubapp 4.235.0 (`app.js`, `teile/buero.js`, Club-Server `kc-club`) und der Bestand in der Datenbank (nur gelesen)
 **Wunsch Hansi 01.01.2027:** alle Ordner im Büro und die privaten nach demselben Muster ordnen, zusammenfassen, Dubletten und unnötige Versionen finden
@@ -210,9 +210,9 @@ Keine neuen Dienste, keine Kosten.
 
 ## 12. Stand Etappe 4
 
-- **Gebaut** am 01.01.2027 (KC-Clubapp, 4.242.0): Migration `20270105_kc_club_archiv_fassungen.sql`, Club-Server, App.
+- **Eingespielt** am 01.01.2027 (KC-Clubapp, 4.242.0), freigegeben von Hansi: Migration `20270105_kc_club_archiv_fassungen.sql`, Club-Server, App.
 - **Wie in Abschnitt 5:** „Ersetzt das die alte Fassung?“, „Frühere Fassungen (n)“, Hinweis auf gleiche Dateien mit „Dorthin“, Vorschlag ab der 4. Fassung.
 - **Ergänzt:** „🧹 Aufräumen“ je Ordner zeigt auch gleiche Namen („Gehört das zusammen?“). So macht Hansi die Durchsicht der älteren Fassungen selbst in der App.
 - **Schutz:** Wird ein Dokument aus „nur Clubleitung“ in einen Ordner für alle verschoben, bleiben seine früheren Fassungen zurück.
 - **Reihenfolge beim Einspielen:** Migration zuerst, dann Server und App. Ohne die neue Spalte gingen Blättern und Verschieben im Archiv nicht.
-- **Offen:** Freigabe zum Einspielen, danach Durchsicht mit Hansi.
+- **Offen:** Durchsicht der älteren Fassungen durch Hansi über „🧹 Aufräumen“.
