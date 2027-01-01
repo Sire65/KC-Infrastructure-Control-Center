@@ -1,6 +1,6 @@
 # Club-App: Ordner einfach machen – Konzept
 
-**Status:** Entschieden. Etappe 1 und das neue Inhaltsverzeichnis sind gebaut und getestet (KC-Clubapp, Zweig `claude/beautiful-turing-jrtzch`), **noch nicht eingespielt** · **Stand:** 01.01.2027
+**Status:** Entschieden. Etappe 1 (4.238.0) wird eingespielt: Club-Server läuft, App-Seite wartet auf Ruhe, danach der Umzug der privaten Ordner. Etappe 2 ist gebaut und getestet (KC-Clubapp, Zweig `claude/beautiful-turing-jrtzch`), **noch nicht eingespielt** · **Stand:** 01.01.2027
 **Feature-ID:** `KC-CLUB-ORDNER-EINFACH` (Repo KC-Clubapp)
 **Grundlage:** KC-Clubapp 4.235.0 (`app.js`, `teile/buero.js`, Club-Server `kc-club`) und der Bestand in der Datenbank (nur gelesen)
 **Wunsch Hansi 01.01.2027:** alle Ordner im Büro und die privaten nach demselben Muster ordnen, zusammenfassen, Dubletten und unnötige Versionen finden
@@ -181,4 +181,16 @@ Keine neuen Dienste, keine Kosten.
 - Von der App abgelegte Schulungsnachweise gehen nach „Urkunden & Schulungen“. „Ausleihe“ entsteht weiter erst, wenn es gebraucht wird.
 - Umfasst eine Freigabe durch das Zusammenlegen mehr als vorher, wird sie auf die bisherigen Dokumente eingegrenzt. Zurzeit gibt es keine aktive.
 - Migration, zweiter Lauf und Rückweg sind in einer leeren lokalen Datenbank geprüft, an der echten wurde nichts geändert.
-- **Offen:** Einspielen (nur auf Hansis Wort), dann Etappen 2 bis 4.
+- **Einspielen:** freigegeben von Hansi am 01.01.2027 („Ja einspielen“).
+
+## 10. Stand Etappe 2
+
+- **Eine Registry:** `FESTE_ORDNER` im Club-Server. Die App bekommt sie mit `archiv_liste`, ein Test hält Server, App und Migration gleich.
+- **Jahr am Dokument** (neue Spalte `jahr`): leer heißt Jahr aus dem Datum. Im Ordner wählt man oben das Jahr, beim Ablegen und Ändern gibt es ein Jahr-Feld.
+- **Kennungen bleiben:** `personal` heißt jetzt „Mitglieder“, `besprechungen` „Sitzungen“. Neu sind `fahrten` und `chronik`.
+- **Selbst angelegte Register** in Club-Ordnern behalten ihren Namen. „Fotos & Presse“ geht nach „Preise & Werbung“, „Kreuzfahrt“ nach „Planung“ (bleibt als Stichwort).
+- **Einspielen in dieser Reihenfolge:** `20270103_kc_club_archiv_jahr.sql` → Club-Server und App → `20270104_kc_club_ordner_zusammen.sql`.
+  Der Umzug verschiebt nur, sichert den alten Stand, prüft Anzahl, Dateien und Sichtbarkeit und bricht sonst ab. Geprüft in einer lokalen Datenbank mit
+  Umzug, zweitem Lauf, Rückweg und Abbruch.
+- **Ältere Fassungen** bleiben alle liegen, bis Hansi sie durchgesehen hat.
+- **Offen:** Einspielen (nur auf Hansis Wort), dann Etappen 3 und 4.
