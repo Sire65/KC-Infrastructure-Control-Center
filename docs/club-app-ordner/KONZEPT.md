@@ -205,4 +205,5 @@ Keine neuen Dienste, keine Kosten.
 - **Archiv:** drei Blöcke, ein Ordner „Clubleben“, Jahresfilter. Das Jahr aus dem Regal gilt im geöffneten Ordner weiter.
 - **Ablegen in zwei Schritten** gab es schon („Wohin damit? Mein Vorschlag“), dort wurde nichts geändert.
 - **Hinweis:** Der Ordner „Protokolle“ erscheint nach dem ersten Jahresabschluss im Archiv, nicht im Aktenschrank. Im Büro stehen Protokolle beim Werkzeug „Sitzung“.
-- **Offen:** Einspielen (Freigabe Hansi), Durchsicht der älteren Fassungen, Etappe 4.
+- **Einspielen:** freigegeben von Hansi am 01.01.2027.
+- **Offen:** Durchsicht der älteren Fassungen, Etappe 4.
