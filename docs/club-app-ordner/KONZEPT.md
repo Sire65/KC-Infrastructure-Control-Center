@@ -221,7 +221,7 @@ Keine neuen Dienste, keine Kosten.
 
 - **Geprüft** am 01.01.2027: alle Club-Ordner nach Titel, Ordner und Register, kein Dokument geöffnet. Private Ordner nur nach Anzahl je Register.
 - **Ergebnis:** 8 Dokumente liegen nach dem Titel im falschen Register oder Ordner, 7 davon unter „Weihnachtsmarkt“. Der Rest passt.
-- **Gebaut** (4.243.0, nur App, noch nicht eingespielt): Live-Suche im Archiv, in jedem Ordner und im Büro; „Liegt vielleicht falsch“ in „🧹 Aufräumen“.
+- **Gebaut** (4.243.0, nur App, online seit 01.01.2027): Live-Suche im Archiv, in jedem Ordner und im Büro; „Liegt vielleicht falsch“ in „🧹 Aufräumen“.
 - **Privat:** 35 von 97 Dokumenten stehen in „Sonstiges“. Jedes Mitglied bekommt die Vorschläge nur im eigenen Ordner.
 
 **Druckstudio (4.243.0, Freigabe Hansi 01.01.2027):** „Schreiben & Drucken“ und der Drucker auf dem Schreibtisch sind jetzt ein Werkzeug „🖨️ Druckstudio“ mit vier Gruppen (Weihnachtsmarkt · Schilder & Gestaltung · Briefe & Karten · Listen & Vorlagen). Kein Weg und kein Recht ist weggefallen.
