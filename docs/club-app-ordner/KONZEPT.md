@@ -216,3 +216,10 @@ Keine neuen Dienste, keine Kosten.
 - **Schutz:** Wird ein Dokument aus „nur Clubleitung“ in einen Ordner für alle verschoben, bleiben seine früheren Fassungen zurück.
 - **Reihenfolge beim Einspielen:** Migration zuerst, dann Server und App. Ohne die neue Spalte gingen Blättern und Verschieben im Archiv nicht.
 - **Offen:** Durchsicht der älteren Fassungen durch Hansi über „🧹 Aufräumen“.
+
+## 13. Prüfung der Inhalte und Dokument-Suche
+
+- **Geprüft** am 01.01.2027: alle Club-Ordner nach Titel, Ordner und Register, kein Dokument geöffnet. Private Ordner nur nach Anzahl je Register.
+- **Ergebnis:** 8 Dokumente liegen nach dem Titel im falschen Register oder Ordner, 7 davon unter „Weihnachtsmarkt“. Der Rest passt.
+- **Gebaut** (4.243.0, nur App, noch nicht eingespielt): Live-Suche im Archiv, in jedem Ordner und im Büro; „Liegt vielleicht falsch“ in „🧹 Aufräumen“.
+- **Privat:** 35 von 97 Dokumenten stehen in „Sonstiges“. Jedes Mitglied bekommt die Vorschläge nur im eigenen Ordner.
