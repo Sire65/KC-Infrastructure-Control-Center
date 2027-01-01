@@ -1,6 +1,6 @@
 # Club-App: Ordner einfach machen – Konzept
 
-**Status:** Entschieden. Etappe 1 ist **eingespielt** (4.238.0, 01.01.2027: Club-Server, App und Umzug der privaten Ordner). Etappe 2 ist **eingespielt** (4.240.0, 01.01.2027: Jahr-Feld, Club-Server, App und Umzug der Club-Ordner). Etappe 3 ist **fertig und getestet, noch nicht eingespielt** (4.241.0, nur App) · **Stand:** 01.01.2027
+**Status:** Entschieden. Etappe 1 ist **eingespielt** (4.238.0, 01.01.2027: Club-Server, App und Umzug der privaten Ordner). Etappe 2 ist **eingespielt** (4.240.0, 01.01.2027: Jahr-Feld, Club-Server, App und Umzug der Club-Ordner). Etappe 3 ist **eingespielt** (4.241.0, 01.01.2027: nur App) · **Stand:** 01.01.2027
 **Feature-ID:** `KC-CLUB-ORDNER-EINFACH` (Repo KC-Clubapp)
 **Grundlage:** KC-Clubapp 4.235.0 (`app.js`, `teile/buero.js`, Club-Server `kc-club`) und der Bestand in der Datenbank (nur gelesen)
 **Wunsch Hansi 01.01.2027:** alle Ordner im Büro und die privaten nach demselben Muster ordnen, zusammenfassen, Dubletten und unnötige Versionen finden
@@ -199,7 +199,7 @@ Keine neuen Dienste, keine Kosten.
 
 ## 11. Stand Etappe 3
 
-- **Fertig auf dem Zweig** `claude/beautiful-turing-jrtzch` (KC-Clubapp, 4.241.0). Nur die App ändert sich, keine Migration, Server unverändert.
+- **Eingespielt** am 01.01.2027 (KC-Clubapp, 4.241.0). Nur die App ändert sich, keine Migration, Server unverändert.
 - **Aktenschrank:** 7 Ordner und das Inhaltsverzeichnis. **Werkzeuge:** 7, darunter. Jeder bisherige Weg und jedes Recht ist geprüft (`tests/ordner-buero.test.mjs`).
 - **Ergänzt gegenüber Abschnitt 6:** „Anleitungen ansehen und weitergeben“ steht unter „Schreiben & Drucken“. Es war ein Rücken im alten Schrank und fehlte in der Tabelle.
 - **Archiv:** drei Blöcke, ein Ordner „Clubleben“, Jahresfilter. Das Jahr aus dem Regal gilt im geöffneten Ordner weiter.
