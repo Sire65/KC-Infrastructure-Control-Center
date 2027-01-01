@@ -1,6 +1,6 @@
 # Club-App: Ordner einfach machen – Konzept
 
-**Status:** Entschieden. Etappe 1 ist **eingespielt** (4.238.0, 01.01.2027: Club-Server, App und Umzug der privaten Ordner). Etappe 2 ist **eingespielt** (4.240.0, 01.01.2027: Jahr-Feld, Club-Server, App und Umzug der Club-Ordner). Als Nächstes: Etappe 3 · **Stand:** 01.01.2027
+**Status:** Entschieden. Etappe 1 ist **eingespielt** (4.238.0, 01.01.2027: Club-Server, App und Umzug der privaten Ordner). Etappe 2 ist **eingespielt** (4.240.0, 01.01.2027: Jahr-Feld, Club-Server, App und Umzug der Club-Ordner). Etappe 3 ist **fertig und getestet, noch nicht eingespielt** (4.241.0, nur App) · **Stand:** 01.01.2027
 **Feature-ID:** `KC-CLUB-ORDNER-EINFACH` (Repo KC-Clubapp)
 **Grundlage:** KC-Clubapp 4.235.0 (`app.js`, `teile/buero.js`, Club-Server `kc-club`) und der Bestand in der Datenbank (nur gelesen)
 **Wunsch Hansi 01.01.2027:** alle Ordner im Büro und die privaten nach demselben Muster ordnen, zusammenfassen, Dubletten und unnötige Versionen finden
@@ -195,4 +195,14 @@ Keine neuen Dienste, keine Kosten.
 - **Ältere Fassungen** bleiben alle liegen, bis Hansi sie durchgesehen hat.
 - **Einspielen:** freigegeben von Hansi am 01.01.2027 („Ja, Etappe 2 einspielen“).
 - **Merke:** `db-einspielen.yml` nimmt nur Aufträge vom Hauptzweig an. Muss eine Migration vor dem Server laufen, kommt sie vorab allein mit `[skip ci]` auf `main`.
-- **Offen:** Durchsicht der älteren Fassungen mit Hansi, Etappen 3 und 4.
+- **Offen:** Durchsicht der älteren Fassungen mit Hansi.
+
+## 11. Stand Etappe 3
+
+- **Fertig auf dem Zweig** `claude/beautiful-turing-jrtzch` (KC-Clubapp, 4.241.0). Nur die App ändert sich, keine Migration, Server unverändert.
+- **Aktenschrank:** 7 Ordner und das Inhaltsverzeichnis. **Werkzeuge:** 7, darunter. Jeder bisherige Weg und jedes Recht ist geprüft (`tests/ordner-buero.test.mjs`).
+- **Ergänzt gegenüber Abschnitt 6:** „Anleitungen ansehen und weitergeben“ steht unter „Schreiben & Drucken“. Es war ein Rücken im alten Schrank und fehlte in der Tabelle.
+- **Archiv:** drei Blöcke, ein Ordner „Clubleben“, Jahresfilter. Das Jahr aus dem Regal gilt im geöffneten Ordner weiter.
+- **Ablegen in zwei Schritten** gab es schon („Wohin damit? Mein Vorschlag“), dort wurde nichts geändert.
+- **Hinweis:** Der Ordner „Protokolle“ erscheint nach dem ersten Jahresabschluss im Archiv, nicht im Aktenschrank. Im Büro stehen Protokolle beim Werkzeug „Sitzung“.
+- **Offen:** Einspielen (Freigabe Hansi), Durchsicht der älteren Fassungen, Etappe 4.
