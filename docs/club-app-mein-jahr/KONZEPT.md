@@ -41,7 +41,7 @@ Dafür gibt es unter Technik „Club-Jahr: alle im Vergleich“ (nur Admin): Lis
 - „Von x Menüpunkten“ zählt nur Bereiche, die das Mitglied öffnen darf (Büro und Sicherheits-Check sieht nicht jeder).
 - Gelöschte und selbstlöschende Nachrichten sind nicht mehr zählbar. Das Blatt nennt also die Nachrichten, die am Stichtag noch da sind.
 - Ist ein Wert 0, entfällt das Feld („0 Anrufe“ wirkt wie ein Vorwurf). Bei sehr wenig Nutzung kommt eine kurze, freundliche Fassung.
-- Mitglieder sehen nur ihr eigenes Blatt. Den Vergleich mit Namen sieht nur der Admin; das steht für die Mitglieder unter ihrem Blatt und in der Hilfe.
+- Mitglieder sehen nur ihr eigenes Blatt. Den Vergleich mit Namen sieht nur der Admin; das steht für die Mitglieder in der Hilfe (unter dem Blatt entfernt, Wunsch Hansi 02.01.2027, App 4.245.0).
 
 ## 4. Technik
 
