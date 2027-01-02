@@ -35,6 +35,7 @@ Dafür gibt es unter Technik „Club-Jahr: alle im Vergleich“ (nur Admin): Lis
 | Menüpunkte | `kc_club_nutzung_person.bereiche`, nur Hauptbereiche (`NZ_NAMEN`, `nzOber`) | **08.11.2026** |
 | Lieblingszeit | `kc_club_nutzung_person.stunden` | **08.11.2026** |
 | Tage, Termine, Abstimmungen, Fotos, Anrufe | `kc_club_nutzung_bericht` | Start der jeweiligen Funktion |
+| Blumen im Clubgarten, „x von 11“, auch 0 (Wunsch Hansi 02.01.2027, App 4.244.0) | `kc_club_garten.pflanzen`, nach Saatdatum, alle Arten | Start des Gartens, 11/2026 |
 
 - **2026 ist kein volles Jahr.** Die Fußnoten auf dem Blatt sagen das. Fehlende Zeiten werden nicht hochgerechnet.
 - „Von x Menüpunkten“ zählt nur Bereiche, die das Mitglied öffnen darf (Büro und Sicherheits-Check sieht nicht jeder).
