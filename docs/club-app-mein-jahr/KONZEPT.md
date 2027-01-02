@@ -1,6 +1,6 @@
 # Club-App: Mein Club-Jahr – Konzept
 
-**Status:** eingespielt am 31.12.2026 (App 4.222.0, Server 4.120.0) · **Stand:** 31.12.2026
+**Status:** eingespielt am 31.12.2026 (App 4.222.0, Server 4.120.0), zuletzt ergänzt am 02.01.2027 (App 4.245.0) · **Stand:** 31.12.2026
 **Feature-ID:** `KC-CLUB-MEIN-JAHR` (Repo KC-Clubapp)
 **Wunsch Hansi 31.12.:** „Eine personalisierte Statistik. Hallo Manfred, so war dein Jahr 2026 mit der Köcheclub-App … auf Kopfbogen mit Logo und CD.“
 
